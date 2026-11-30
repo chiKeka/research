@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject } from '../data/projects.mjs';
+import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:completionProject.id,name:completionProject.name,href:completionProject.publicUrl,art:completionProject.art,medium:"Interactive" as const,subtitle:completionProject.subtitle,description:completionProject.text,sourceUrl:completionProject.researchUrl,status:"User-supplied or fictional reference class; empirically derived thresholds and descriptive holdout diagnostics, not calibrated predictions."},
   {id:employmentProject.id,name:employmentProject.name,href:employmentProject.publicUrl,art:employmentProject.art,medium:"Interactive" as const,subtitle:employmentProject.subtitle,description:employmentProject.text,sourceUrl:employmentProject.researchUrl,status:"Conditional gross job-years using user coefficients; no measured employment effect."},
   {id:workforceProject.id,name:workforceProject.name,href:workforceProject.publicUrl,art:workforceProject.art,medium:"Interactive" as const,subtitle:workforceProject.subtitle,description:workforceProject.text,sourceUrl:workforceProject.researchUrl,status:"Educational FTE workload scenario; not a calibrated workforce forecast."},
   {id:vfmProject.id,name:vfmProject.name,href:vfmProject.publicUrl,art:vfmProject.art,medium:"Interactive" as const,subtitle:vfmProject.subtitle,description:vfmProject.text,sourceUrl:vfmProject.researchUrl,status:"Independent educational fiscal screen; synthetic assumptions, not an official procurement decision."},
