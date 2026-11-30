@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects, programmeAtlas, vfmProject } from '../data/projects.mjs';
+import { projects, programmeAtlas, vfmProject, workforceProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:workforceProject.id,name:workforceProject.name,href:workforceProject.publicUrl,art:workforceProject.art,medium:"Interactive" as const,subtitle:workforceProject.subtitle,description:workforceProject.text,sourceUrl:workforceProject.researchUrl,status:"Educational FTE workload scenario; not a calibrated workforce forecast."},
   {id:vfmProject.id,name:vfmProject.name,href:vfmProject.publicUrl,art:vfmProject.art,medium:"Interactive" as const,subtitle:vfmProject.subtitle,description:vfmProject.text,sourceUrl:vfmProject.researchUrl,status:"Independent educational fiscal screen; synthetic assumptions, not an official procurement decision."},
   {id:programmeAtlas.id,name:programmeAtlas.name,href:programmeAtlas.publicUrl,art:programmeAtlas.art,medium:"Interactive" as const,subtitle:programmeAtlas.subtitle,description:programmeAtlas.text,sourceUrl:programmeAtlas.researchUrl,status:"Frozen partial public evidence, separate fictional simulation; not validated causal prediction."},
   { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario, not a measured estimate or forecast.' },
