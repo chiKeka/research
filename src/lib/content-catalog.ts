@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject } from '../data/projects.mjs';
+import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:capitalNeedsProject.id,name:capitalNeedsProject.name,href:capitalNeedsProject.publicUrl,art:capitalNeedsProject.art,medium:"Interactive" as const,subtitle:capitalNeedsProject.subtitle,description:capitalNeedsProject.text,sourceUrl:capitalNeedsProject.researchUrl,status:"Synthetic capacity/budget scenario and transparent weighted greedy allocation; not an optimal or official portfolio."},
   {id:completionProject.id,name:completionProject.name,href:completionProject.publicUrl,art:completionProject.art,medium:"Interactive" as const,subtitle:completionProject.subtitle,description:completionProject.text,sourceUrl:completionProject.researchUrl,status:"User-supplied or fictional reference class; empirically derived thresholds and descriptive holdout diagnostics, not calibrated predictions."},
   {id:employmentProject.id,name:employmentProject.name,href:employmentProject.publicUrl,art:employmentProject.art,medium:"Interactive" as const,subtitle:employmentProject.subtitle,description:employmentProject.text,sourceUrl:employmentProject.researchUrl,status:"Conditional gross job-years using user coefficients; no measured employment effect."},
   {id:workforceProject.id,name:workforceProject.name,href:workforceProject.publicUrl,art:workforceProject.art,medium:"Interactive" as const,subtitle:workforceProject.subtitle,description:workforceProject.text,sourceUrl:workforceProject.researchUrl,status:"Educational FTE workload scenario; not a calibrated workforce forecast."},
@@ -61,6 +62,7 @@ export async function writingRecords(){
   return posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:'Essay',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url}));
 }
 export const majorRoutes = [
+  { name:'Major Programme Decision Laboratory',href:'/laboratory',description:'Interactive educational decision scenarios and evidence across the lifecycle.'},
   { name:'Research agenda',href:'/research',description:'Four published research lines.'},
   { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},
