@@ -4,7 +4,7 @@ import MuseumGallery from '../components/MuseumGallery.astro';
 import ExhibitDialog from '../components/ExhibitDialog.astro';
 import { projects } from '../data/projects.mjs';
 const groups=[{id:'research',name:'Research & interactive systems'},{id:'tools',name:'Software & tools'},{id:'civic',name:'Education, civic & ventures'}];
-const featured=projects.filter(p=>['programme-atlas','aiio-canada','ledger-project','programme-world-model','consequence-legibility'].includes(p.id));
+const featured=projects.filter(p=>['programme-atlas','p3-vfm','aiio-canada','ledger-project','programme-world-model','consequence-legibility'].includes(p.id));
 const items=featured.map(p=>({name:p.name,href:'#'+p.id,art:p.art,subtitle:p.subtitle,label:p.id==='programme-atlas'?'HS2 & CALIFORNIA':undefined}));
 const site=Astro.site!;
 const jsonLd={'@type':'CollectionPage',name:'Applied work',url:new URL('/projects',site).href,mainEntity:{'@type':'ItemList',itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:new URL('/projects#'+p.id,site).href}))}};
