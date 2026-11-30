@@ -29,10 +29,22 @@ export const gradient = {
   sourceUrl: '/research#governance',
   status: 'Conceptual illustration of the published research agenda; no measured scale.',
 };
+const consent = framework('Consent Horizon Model');
+const institutional = framework('Institutional Adaptation Lag');
+export const consentHorizon = {
+  id:'consent-horizon',name:consent.name,href:'/concepts/consent-horizon',art:'consent',medium:'Interactive' as const,subtitle:'Explore the temporal boundary',
+  description:consent.description,sourceUrl:consent.href,status:'Conceptual illustration of the framework; no measured horizon or project-specific assessment.',
+};
+export const adaptationLag = {
+  id:'institutional-adaptation-lag',name:institutional.name,href:'/concepts/institutional-adaptation-lag',art:'adaptation',medium:'Image' as const,subtitle:'Two different rates of change',
+  description:institutional.description,sourceUrl:institutional.href,status:'Conceptual illustration of the framework; no measured rates or actual institutional comparison.',
+};
 export const concepts = [
   sand,
   { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario, not a measured estimate or forecast.' },
   gradient,
+  consentHorizon,
+  adaptationLag,
   { id:'infrastructure-stack', name:stack.name, href:stack.href, art:'stack', medium:'Interactive' as const, subtitle:'Physical · digital · cognitive',description:stack.description, sourceUrl:stack.href,status:'Conceptual framework; select its layers.' },
   { id:'universal-basic-compute', name:ubc.name, href:ubc.href, art:'intelligence', medium:'Interactive' as const, subtitle:'Raw · usable · effective',description:ubc.description,sourceUrl:ubc.href,status:'Conceptual framework; select its layers.' },
   { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'Dated, public snapshot; check provenance and date on the atlas, not a live feed.' },
