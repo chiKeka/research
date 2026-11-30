@@ -11,7 +11,7 @@ const ld={'@type':'CollectionPage',name:laboratory.name,description:laboratory.d
 <section class="journey" aria-label="Decision lifecycle">
  {labStages.map(s=><article class="stage" id={'stage-'+s.number}><p class="stage-number">STAGE {s.number}</p><img src={'/exhibits/'+s.art+'.svg'} alt="" width="180" height="126"/><h2>{s.name}</h2><p>{s.question}</p><nav aria-label={s.name}>{s.tools.map(t=><a href={t.href}><span>{t.name}</span><span aria-hidden="true">→</span></a>)}</nav></article>)}
 </section>
-<aside class="validation-link"><div><p class="eyebrow">Validation record / Public evidence</p><h2>How well do the tools hold up?</h2><p>Inspect reproduced numerical benchmarks, sources and the exact limits of each claim. Predictive validation remains distinct.</p></div><a class="btn solid" href="/laboratory/validation">Inspect validation →</a></aside>
+<aside class="validation-link"><div><p class="eyebrow">Validation record / Public evidence</p><h2>How well do the tools hold up?</h2><p>Inspect reproduced numerical benchmarks and two retrospective temporal experiments. Sources and exact limits are disclosed; no prospective certification.</p></div><a class="btn solid" href="/laboratory/validation">Inspect validation →</a></aside>
 <p class="notice">Every interactive tool runs locally in your browser, uses clearly fictional defaults or user-supplied assumptions, and shows its limits and sources. This is an educational research collection, not a decision recommendation.</p>
 <p class="links"><a class="btn line" href="/reference">Source & machine-readable reference</a><a class="btn line" href="/concepts">Explore the wider concept collection</a></p>
 </div>
