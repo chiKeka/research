@@ -51,7 +51,7 @@ const mapHeight=groups.length*52+35;
 <div class="wrap">
 <section class="atlas-head">
   <div><p class="kicker">The public prediction ledger</p><h1>Forecast atlas.</h1></div>
-  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger-eosin-ten.vercel.app">Canonical ledger</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
+  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger-eosin-ten.vercel.app/observatory.html">Ledger observatory</a> · <a class="accent" href="https://ledger-eosin-ten.vercel.app">Canonical record</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
 </section>
 <div class="summary-strip">
  <div><b>{claims.length}</b><span>Forecast records</span></div><div><b>{scored.length}</b><span>Valid scored</span></div><div><b>{open.length}</b><span>Open</span></div><div><b>{brier.mean===null?'—':brier.mean.toFixed(3)}</b><span>Brier score · n={brier.n}</span></div>

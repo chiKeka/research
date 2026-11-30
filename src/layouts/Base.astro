@@ -67,7 +67,7 @@ const nav = [
   { href: '/', label: 'Home' },
   { href: '/research', label: 'Research' },
   { href: '/writing', label: 'Writing' },
-  { href: '/ledger', label: 'Ledger' },
+  { href: '/ledger', label: 'Forecast atlas (mirror)' },
   { href: '/frameworks', label: 'Frameworks' },
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
@@ -118,7 +118,7 @@ const year = new Date().getFullYear();
         <span class="museum-location">{title ?? 'Collection / entrance'}</span>
         <div class="museum-nav">
           {path !== '/' && <a class="museum-home" href="/">Collection</a>}
-          <a class="museum-ledger" href="/ledger">Ledger</a>
+          <a class="museum-ledger" href="https://ledger-eosin-ten.vercel.app/observatory.html">Ledger</a>
           <details class="museum-menu"><summary>Explore</summary><nav aria-label="Site navigation">
             {nav.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
           </nav></details>
