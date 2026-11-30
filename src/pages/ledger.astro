@@ -51,7 +51,7 @@ const mapHeight=groups.length*52+35;
 <div class="wrap">
 <section class="atlas-head">
   <div><p class="kicker">The public prediction ledger</p><h1>Forecast atlas.</h1></div>
-  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger-eosin-ten.vercel.app/observatory.html">Ledger observatory</a> · <a class="accent" href="https://ledger-eosin-ten.vercel.app">Canonical record</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
+  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger.brunochikeka.com/observatory.html">Ledger observatory</a> · <a class="accent" href="https://ledger.brunochikeka.com">Canonical record</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
 </section>
 <div class="summary-strip">
  <div><b>{claims.length}</b><span>Forecast records</span></div><div><b>{scored.length}</b><span>Valid scored</span></div><div><b>{open.length}</b><span>Open</span></div><div><b>{brier.mean===null?'—':brier.mean.toFixed(3)}</b><span>Brier score · n={brier.n}</span></div>
@@ -67,7 +67,7 @@ const mapHeight=groups.length*52+35;
 </section>
 <section class="records-section" aria-label="Forecast records">
  <div class="sec-rule"><h2>Records</h2><div class="ln"></div><span id="visible-count" class="more" aria-live="polite">{claims.length} forecast records</span></div>
- {ledger.experiments?.length>0&&<p>Separate methodology experiments: {ledger.experiments.length} (not included in forecast totals or score). <a class="accent" href="https://ledger-eosin-ten.vercel.app">View canonical ledger</a>.</p>}
+ {ledger.experiments?.length>0&&<p>Separate methodology experiments: {ledger.experiments.length} (not included in forecast totals or score). <a class="accent" href="https://ledger.brunochikeka.com">View canonical ledger</a>.</p>}
  <div class="filters" aria-label="Filter records"><button class="fbtn on" data-f="all" aria-pressed="true">All</button>{statuses.map(st=><button class="fbtn" data-f={st} aria-pressed="false">{statusLabels[st]}</button>)}</div>
  <label class="search-label">Search claim, ID or framework <input type="search" id="claim-search" placeholder="Search records…" autocomplete="off" /></label>
  <div class="records" id="records">{recs.map(({c,st,p,date,tier})=><a class="rec" data-status={st} data-claim={[c.claim,c.id,...(c.frameworks||[])].join(" ").toLowerCase()} data-topic={c.frameworks?.[0]||"No framework tag"} href={'/ledger/'+c.id}><div class="record-date"><span>{date}</span><span>{tier} · {attribution(c)}</span></div><div class="record-claim">{c.claim}</div><div class="record-prob"><span>{p}%</span><div class="bar-track"><i style={'width:'+p+'%'}></i></div></div><span class="status-badge" style={'--status-colour:'+colors[st]}>{statusLabels[st]}</span></a>)}</div>

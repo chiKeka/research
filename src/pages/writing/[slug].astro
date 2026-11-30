@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const platformLabel = (p) => (p === 'x' ? 'X' : p === 'linkedin' ? 'LinkedIn' : (p || 'Web'));
 
-const site = Astro.site ?? new URL('https://research-azure-omega.vercel.app');
+const site = Astro.site ?? new URL('https://brunochikeka.com');
 const canonical = new URL(`/writing/${post.id}`, site).href;
 const articleLd = {
   '@type': 'BlogPosting',

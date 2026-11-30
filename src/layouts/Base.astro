@@ -33,7 +33,7 @@ const desc =
   description ??
   'Systems-oriented technology research: AI infrastructure, institutions, and a public, score-kept prediction ledger.';
 
-const site = Astro.site ?? new URL('https://research-azure-omega.vercel.app');
+const site = Astro.site ?? new URL('https://brunochikeka.com');
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(path, site).href;
 const ogImageUrl = new URL(ogImage, site).href;
@@ -78,7 +78,7 @@ const additional = [
   {href:'/writing',label:'Reading room'},
   {href:'/methodology',label:'Methodology'},
   {href:'/reference',label:'Research reference'},
-  {href:'https://ledger-eosin-ten.vercel.app/observatory.html',label:'Ledger observatory ↗'},
+  {href:'https://ledger.brunochikeka.com/observatory.html',label:'Ledger observatory ↗'},
 ];
 const isCurrent = (href:string) => href==='/laboratory' ? (path==='/laboratory'||path.startsWith('/laboratory/'))||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
 const year = new Date().getFullYear();
