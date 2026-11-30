@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import MuseumGallery from '../components/MuseumGallery.astro';
+import { concepts } from '../lib/content-catalog';
+const items=concepts.map(c=>({name:c.name,href:c.href,art:c.art,label:c.medium.toUpperCase(),subtitle:c.subtitle}));
+const site=Astro.site!;
+const jsonLd={'@type':'CollectionPage',name:'Concept collection',url:new URL('/concepts',site).href,mainEntity:{'@type':'ItemList',itemListElement:concepts.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,url:new URL(c.href,site).href}))}};
+---
+<Base title="Concepts" description="Explore public research concepts through films, conceptual diagrams, interactive models and data." jsonLd={jsonLd}>
+<div class="wrap">
+  <MuseumGallery title="Ideas, made visible." kicker="The concept collection" hint="Watch, explore, or inspect an exhibit." items={items} footer="Film · Image · Interactive · Data"/>
+  <div class="collection-links"><a class="btn line" href="/writing">Reading room →</a><a class="btn line" href="/reference">Research reference →</a></div>
+</div>
+</Base>
+<style>.collection-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 30px}</style>

@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import MuseumGallery from '../components/MuseumGallery.astro';
 import frameworks from '../data/frameworks.json';
 import { projects } from '../data/projects.mjs';
-import { getCollection } from 'astro:content';
-const essays = (await getCollection('writing')).filter(w=>w.data.published!==false);
+import { concepts, writingRecords } from '../lib/content-catalog';
+const essays = await writingRecords();
 const items=[
   {name:'Research agenda',href:'/research',art:'research',subtitle:'Four research lines'},
   {name:'Framework canon',href:'/frameworks',art:'frameworks',subtitle:frameworks.length+' named models'},
   {name:'Applied work',href:'/projects',art:'projects',subtitle:projects.length+' projects'},
-  {name:'Writing',href:'/writing',art:'writing',subtitle:essays.length+' essays · 1 film'},
+  {name:'Concepts & writing',href:'/concepts',art:'writing',subtitle:concepts.length+' visual concepts · '+essays.length+' essays'},
   {name:'Methodology',href:'/methodology',art:'method',subtitle:'Eight principles'},
   {name:'About',href:'/about',art:'about',subtitle:'The practice'},
 ];

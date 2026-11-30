@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { concepts, frameworkRecords, projectRecords, writingRecords, majorRoutes } from '../lib/content-catalog';
+import ledger from '../data/ledger.json';
+const writings=await writingRecords();
+const meta=ledger as {source?:{url:string;commit_short:string};snapshot?:{source_as_of?:string;id?:string};updated:string};
+const asOf=meta.snapshot?.source_as_of??meta.updated;
+---
+<Base title="Research reference" description="Clear source links, published concept descriptions and provenance for readers and software agents.">
+<div class="wrap reference">
+<a href="/concepts" class="accent">← Concept collection</a>
+<h1>Research reference.</h1>
+<p>Published materials by Bruno Chikeka, organized for reading, citation and programmatic discovery. Conceptual diagrams and scenarios are not empirical findings; public forecast records have their own dated provenance.</p>
+<p class="exports"><a class="btn line" href="/llms.txt">Plain-text index</a><a class="btn line" href="/reference.json">JSON reference</a></p>
+<h2>Concept collection</h2><dl>{concepts.map(c=><><dt><a href={c.href}>{c.name}</a> <span class="format">{c.medium}</span></dt><dd>{c.description} <span class="qualification">{c.status}</span> <a href={c.sourceUrl}>Source</a></dd></>)}</dl>
+<h2>Research & methodology</h2><dl>{majorRoutes.map(c=><><dt><a href={c.href}>{c.name}</a></dt><dd>{c.description}</dd></>)}</dl>
+<h2>Framework canon</h2><dl>{frameworkRecords.map(f=><><dt><a href={f.href}>{f.name}</a></dt><dd>{f.description}</dd></>)}</dl>
+<h2>Applied work</h2><dl>{projectRecords.map(p=><><dt><a href={p.href}>{p.name}</a></dt><dd>{p.description}{p.sourceUrl&&<> <a href={p.sourceUrl}>Public site</a></>}{p.repoUrl&&<> · <a href={p.repoUrl}>Source repository</a></>}</dd></>)}</dl>
+<h2>Published essays</h2><dl>{writings.map(p=><><dt><a href={p.href}>{p.fullTitle}</a></dt><dd>{p.date}{p.sourceUrl&&<> · <a href={p.sourceUrl}>Recorded external link</a></>}</dd></>)}</dl>
+<h2>Forecast record</h2><p>Research mirror as of <time datetime={asOf}>{asOf}</time>. {meta.source?<a href={meta.source.url}>Verified public source commit {meta.source.commit_short}</a>:'Public commit provenance not verified.'} For authoritative data and resolution criteria consult the <a href="https://github.com/chiKeka/ledger">canonical repository</a>, or explore the <a href="https://ledger-eosin-ten.vercel.app/observatory.html">dedicated ledger observatory</a>.</p>
+</div>
+</Base>
+<style>.reference{padding-top:32px;padding-bottom:60px;max-width:920px}.reference h1{font:400 clamp(38px,6vw,65px)/1 Georgia,serif;letter-spacing:-.04em;margin:26px 0 18px}.reference h2{font:400 30px Georgia,serif;margin:40px 0 12px;border-bottom:1px solid var(--rule);padding-bottom:8px}.reference p{line-height:1.64}.reference dt{font-weight:700;margin:14px 0 4px}.reference dd{margin:0 0 12px;line-height:1.55;font-size:15px}.reference a{color:var(--accent)}.exports{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.format{font:10px Arial,sans-serif;text-transform:uppercase;color:var(--dim);margin-left:8px}.qualification{color:var(--dim)}</style>

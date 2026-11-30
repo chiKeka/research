@@ -7,11 +7,13 @@ import frameworks from '../data/frameworks.json';
 const domains=[
   ['infrastructure_systems','Infrastructure','stack'],['intelligence_systems','Intelligence','intelligence'],['institutional_systems','Institutions','institution'],['cultural_technology','Culture','culture'],['opportunity_systems','Opportunity','opportunity'],['epistemics','Epistemics','epistemics']
 ];
+const site=Astro.site!;
+const jsonLd={'@type':'DefinedTermSet',name:'Framework canon',url:new URL('/frameworks',site).href,hasDefinedTerm:frameworks.map((f,i)=>({'@type':'DefinedTerm',name:f.name,description:f.description,url:new URL('/frameworks#framework-'+i,site).href}))};
 const known=new Set(domains.map(d=>d[0]));
 for(const domain of [...new Set(frameworks.map(f=>f.domain))])if(!known.has(domain))domains.push([domain,(domain||'general').replace(/_/g,' '),'stack']);
 const items=domains.map(([id,name,art])=>({name,art,href:'#'+id,subtitle:frameworks.filter(f=>f.domain===id).length+(frameworks.filter(f=>f.domain===id).length===1?' framework':' frameworks')}));
 ---
-<Base title="Frameworks" description="Named conceptual frameworks for reasoning about technology, institutions, and infrastructure.">
+<Base title="Frameworks" description="Named conceptual frameworks for reasoning about technology, institutions, and infrastructure." jsonLd={jsonLd}>
 <div class="wrap">
 <MuseumGallery title="Explore the canon." kicker="Room 02 / Framework canon" hint="Select a domain to inspect the original registry." items={items} footer={frameworks.length+' named frameworks · registry domains, not inferred relationships'}/>
 {domains.map(([key,name,art])=><section class="framework-domain" id={key} aria-label={name}><header class="domain-head"><div><p>Framework canon</p><h2>{name}</h2></div><img src={'/exhibits/'+art+'.svg'} alt="" width="120" height="84"/></header><div class="framework-board">{frameworks.filter(f=>f.domain===key).map((f,i)=><a class="exhibit-object" href={"#framework-"+frameworks.indexOf(f)}><img src={"/exhibits/"+art+".svg"} alt="" width="150" height="105"/><span>{f.name}</span></a>)}</div><div class="framework-list">{frameworks.filter(f=>f.domain===key).map(f=><details class="record-disclosure" id={"framework-"+frameworks.indexOf(f)}><summary>{f.name}</summary><div class="exhibit-detail">{["Infrastructure Stack Model","Universal Basic Compute"].includes(f.name)&&<FrameworkLayer name={f.name}/>}<p>{f.description}</p></div></details>)}</div></section>)}

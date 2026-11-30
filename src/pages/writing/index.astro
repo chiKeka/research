@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import MuseumGallery from '../../components/MuseumGallery.astro';
-import { getCollection } from 'astro:content';
-const posts=(await getCollection('writing')).filter(w=>w.data.published!==false).sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
-const items=[{name:'Sand as a Stakeholder',href:'/writing/sand-as-a-stakeholder',art:'sand',label:'FILM & REFLECTION',subtitle:'6½ minute explainer'},...posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,href:'/writing/'+p.id,art:'book',label:p.data.platform?.toUpperCase()??'ESSAY',subtitle:p.data.date}))];
+import { sand, writingRecords } from '../../lib/content-catalog';
+const posts=await writingRecords();
+const items=[{...sand,label:'FILM & REFLECTION'},...posts.map(p=>({...p,label:p.platform?.toUpperCase()??'ESSAY',subtitle:p.date}))];
 ---
 <Base title="Writing" description="Films, essays and posts on AI infrastructure, agentic systems, and governance — published in the open.">
-<div class="wrap">{items.length ? <MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/> : <section class="page-intro"><h1>Nothing published yet.</h1></section>}</div>
+<div class="wrap"><MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/><p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a></p></div>
 </Base>

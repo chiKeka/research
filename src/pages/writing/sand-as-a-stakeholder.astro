@@ -1,23 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-const title='Sand as a Stakeholder';
-const summary='A personal reflection and AI-generated visual explainer about the hidden assumptions in stakeholder models for major programmes.';
-const external='https://www.linkedin.com/pulse/sand-became-key-stakeholder-community-secondary-bruno-chikeka-gnpqc/';
+import { sand } from '../../lib/content-catalog';
+const title=sand.name,summary=sand.description,external=sand.sourceUrl;
+const site=Astro.site!;
+const video={'@type':'VideoObject','@id':new URL(sand.href+'#video',site).href,name:sand.name,description:sand.description,thumbnailUrl:new URL(sand.poster,site).href,contentUrl:new URL(sand.contentUrl,site).href,duration:sand.duration,uploadDate:sand.publishedHere,inLanguage:'en',url:new URL(sand.href,site).href,creator:{'@id':site.origin+'/#person'}};
+
 ---
-<Base title={title} description={summary}>
+<Base title={title} description={summary} jsonLd={video} ogImage={sand.poster} ogImageWidth={960} ogImageHeight={540}>
   <div class="wrap film-room">
     <a class="return" href="/writing">← Reading room</a>
-    <header><div><p class="kicker">Screening room / Film & reflection</p><h1>{title}</h1></div><p class="film-note">06:32 · Film<br/>AI-generated visual explainer</p></header>
+    <header><div><p class="kicker">Screening room / Film & reflection</p><h1>{title}</h1></div><p class="film-note">{sand.durationLabel} · Film<br/>AI-generated visual explainer</p></header>
     <figure class="film">
-      <video controls playsinline preload="metadata" poster="/media/sand-stakeholder-poster.webp" aria-label="Sand as a Stakeholder visual explainer" aria-describedby="video-context">
-        <source src="/media/sand-stakeholder.mp4" type="video/mp4" />
-        Your browser does not support embedded video. <a href="/media/sand-stakeholder.mp4">Download the MP4</a>.
+      <video controls playsinline preload="metadata" poster={sand.poster} aria-label="Sand as a Stakeholder visual explainer" aria-describedby="video-context">
+        <source src={sand.contentUrl} type="video/mp4" />
+        Your browser does not support embedded video. <a href={sand.contentUrl}>Download the MP4</a>.
       </video>
-      <figcaption id="video-context"><span>A companion film to Bruno Chikeka's personal learning reflection. No institutional endorsement is implied.</span><a href="#reflection">Explore the idea ↓</a></figcaption>
+      <figcaption id="video-context"><span>A companion film to Bruno Chikeka's personal learning reflection. Published here on 30 November 2026. No institutional endorsement is implied.</span><a href="#reflection">Explore the idea ↓</a></figcaption>
     </figure>
     <section id="reflection" class="reading">
-      <div class="reading-head"><p class="kicker">Personal learning reflection · 2026</p><h2>The idea</h2><p class="dim">What happens when we treat sand as a stakeholder in a major programme?</p><a class="btn line" href={external}>Related LinkedIn article ↗</a></div>
-      <div class="prose"><p>This classroom provocation challenges the assumptions behind familiar definitions of impact and stakeholders. The reflection explores four lenses: conscious and subconscious assumptions, education versus training, architectural versus execution-oriented thinking, and the context in which practitioners apply knowledge.</p><p>It invites programme leaders to question inherited categories and switch perspectives when established processes obscure new possibilities.</p></div>
+      <div class="reading-head"><p class="kicker">Personal learning reflection · 2026</p><h2>The idea</h2><p class="dim">{sand.question}</p><a class="btn line" href={external}>Related LinkedIn article ↗</a></div>
+      <div class="prose"><p>{sand.summary}</p><p>{sand.conclusion}</p></div>
     </section>
     <p><a class="btn line" href="/writing">← All writing</a></p>
   </div>

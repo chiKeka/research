@@ -1,0 +1,55 @@
+import { getCollection } from 'astro:content';
+import frameworks from '../data/frameworks.json';
+import { projects } from '../data/projects.mjs';
+
+const framework = (name: string) => {
+  const index = frameworks.findIndex(f => f.name === name);
+  if (index < 0) throw new Error('Missing public framework: ' + name);
+  return { ...frameworks[index], href: '/frameworks#framework-' + index };
+};
+
+export const sand = {
+  id: 'sand-as-a-stakeholder', name: 'Sand as a Stakeholder', href: '/writing/sand-as-a-stakeholder',
+  art: 'sand', medium: 'Film' as const, subtitle: '6½ minute explainer',
+  description: 'A personal reflection and AI-generated visual explainer about the hidden assumptions in stakeholder models for major programmes.',
+  question: 'What happens when we treat sand as a stakeholder in a major programme?',
+  summary: 'This classroom provocation challenges the assumptions behind familiar definitions of impact and stakeholders. The reflection explores four lenses: conscious and subconscious assumptions, education versus training, architectural versus execution-oriented thinking, and the context in which practitioners apply knowledge.',
+  conclusion: 'It invites programme leaders to question inherited categories and switch perspectives when established processes obscure new possibilities.',
+  sourceUrl: 'https://www.linkedin.com/pulse/sand-became-key-stakeholder-community-secondary-bruno-chikeka-gnpqc/',
+  contentUrl: '/media/sand-stakeholder.mp4', poster: '/media/sand-stakeholder-poster.webp',
+  duration: 'PT6M32S', durationLabel: '06:32', publishedHere: '2026-11-30',
+  status: 'AI-generated visual explainer of a personal reflection; no institutional endorsement.',
+};
+const stack = framework('Infrastructure Stack Model');
+const ubc = framework('Universal Basic Compute');
+export const gradient = {
+  id: 'knowledge-gradient', name: 'Knowledge gradient', href: '/concepts/knowledge-gradient',
+  art: 'governance', medium: 'Image' as const, subtitle: 'A conceptual diagram',
+  description: 'A knowledge gradient is the gap between those who can shape a system and those who can only use it.',
+  sourceUrl: '/research#governance',
+  status: 'Conceptual illustration of the published research agenda; no measured scale.',
+};
+export const concepts = [
+  sand,
+  { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario, not a measured estimate or forecast.' },
+  gradient,
+  { id:'infrastructure-stack', name:stack.name, href:stack.href, art:'stack', medium:'Interactive' as const, subtitle:'Physical · digital · cognitive',description:stack.description, sourceUrl:stack.href,status:'Conceptual framework; select its layers.' },
+  { id:'universal-basic-compute', name:ubc.name, href:ubc.href, art:'intelligence', medium:'Interactive' as const, subtitle:'Raw · usable · effective',description:ubc.description,sourceUrl:ubc.href,status:'Conceptual framework; select its layers.' },
+  { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'Dated, public snapshot; check provenance and date on the atlas, not a live feed.' },
+];
+export const frameworkRecords = frameworks.map((f,index)=>({...f,href:'/frameworks#framework-'+index}));
+export const projectRecords = projects.map(p=>({name:p.name,description:p.text,href:'/projects#'+p.id,...('publicUrl' in p?{sourceUrl:p.publicUrl}:{}),...('repoUrl' in p?{repoUrl:p.repoUrl}:{})}));
+export async function writingRecords(){
+  const posts=(await getCollection('writing')).filter(w=>w.data.published!==false).sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
+  return posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:'Essay',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url}));
+}
+export const majorRoutes = [
+  { name:'Research agenda',href:'/research',description:'Four published research lines.'},
+  { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
+  { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},
+  { name:'Concept collection',href:'/concepts',description:'Visual explainers, interactive models and public data.'},
+  { name:'Writing',href:'/writing',description:'Published essays and personal reflection film.'},
+  { name:'Methodology',href:'/methodology',description:'Public forecasting and scoring rules.'},
+  { name:'Forecast atlas',href:'/ledger',description:'Dated mirror of the canonical public prediction ledger.'},
+  { name:'About',href:'/about',description:'Bruno Chikeka and his research practice.'},
+];
