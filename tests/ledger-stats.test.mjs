@@ -10,7 +10,7 @@ import {
   confidenceBuckets,
   groupCount,
   horizonByMonth,
-  attribution,
+  attribution, outcomeValue, recordStatus, frameLabel,
 } from '../src/lib/ledger-stats.mjs';
 
 const fixtures = [
@@ -80,11 +80,40 @@ test('horizonByMonth groups open resolve_by months sorted', () => {
   ]);
 });
 
-test('attribution reads committed_by (the bug fix), defaulting to twin', () => {
+test('attribution reads committed_by (the bug fix), unknown stays unknown', () => {
   assert.equal(attribution({ committed_by: 'bruno' }), 'bruno');
   assert.equal(attribution({ committed_by: 'twin' }), 'twin');
   // The old code keyed on confidence_source==='bruno-stated'; ensure that no
   // longer drives attribution:
   assert.equal(attribution({ committed_by: 'bruno', confidence_source: 'twin-estimated' }), 'bruno');
-  assert.equal(attribution({}), 'twin');
+  assert.equal(attribution({}), 'unknown');
+});
+
+test('canonical partial score, unresolvable and withdrawn status, frame semantics', () => {
+  const partial = {status:'resolved', confidence:0.2,resolution:{outcome:'partial'}};
+  assert.equal(outcomeValue(partial),0.5);
+  assert.equal(recordStatus(partial),'partial');
+  assert.equal(brierContribution(partial),0.09);
+  assert.equal(recordStatus({status:'unresolvable'}),'unresolvable');
+  assert.equal(recordStatus({status:'withdrawn'}),'withdrawn');
+  assert.equal(recordStatus({status:'resolved'}),'unscored');
+  assert.equal(brierContribution({...partial,status:'open'}),null);
+  assert.equal(brierContribution({...partial,validity:{status:'invalid'}}),null);
+  assert.equal(frameLabel({frame:'in'}),'Worldview');
+  assert.equal(frameLabel({frame:'out'}),'World');
+});
+
+test('public snapshot scoring and attribution agree with canonical aggregates', async () => {
+  const { readFileSync } = await import('node:fs');
+  const snapshot = JSON.parse(readFileSync(new URL('../src/data/ledger.json',import.meta.url),'utf8'));
+  const claims = snapshot.claims;
+  const count = key => claims.filter(c => recordStatus(c) === key).length;
+  assert.equal(count('open'),classify(claims).open.length);
+  assert.equal(count('unresolvable'),classify(claims).unresolvable.length);
+  assert.equal(Number(brierScore(claims).mean.toFixed(4)), snapshot.stats.brier);
+  for (const who of ['twin','bruno']) {
+    const b = brierScore(claims.filter(c => attribution(c) === who));
+    assert.equal(b.n,snapshot.stats.committers[who].n);
+    assert.equal(b.mean === null ? null : Number(b.mean.toFixed(4)),snapshot.stats.committers[who].brier);
+  }
 });

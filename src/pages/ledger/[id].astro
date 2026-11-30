@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ledger from '../../data/ledger.json';
-import { isInvalid, isWithdrawn, attribution, brierContribution, outcomeBinary, truncate } from '../../lib/ledger-stats.mjs';
+import { isInvalid, isWithdrawn, attribution, brierContribution, truncate, recordStatus, statusLabels, frameLabel } from '../../lib/ledger-stats.mjs';
 import { sanitizeUrl } from '../../../scripts/lib/prep-transforms.mjs';
 
 export function getStaticPaths() {
@@ -10,18 +10,20 @@ export function getStaticPaths() {
 }
 
 const { claim } = Astro.props;
-const source = (ledger as { source?: { url: string; commit_short: string } }).source ?? null;
-const st = isInvalid(claim) ? 'invalid' : isWithdrawn(claim) ? 'withdrawn' : claim.status === 'resolved' ? (outcomeBinary(claim) === 0 ? 'miss' : 'hit') : 'open';
-const stLabel = { open: 'Open', hit: 'Resolved · hit', miss: 'Resolved · miss', invalid: 'Invalidated', withdrawn: 'Withdrawn' }[st];
+const meta = ledger as {source?: {url:string;commit_short:string}; snapshot?: {source_as_of?:string;id?:string}};
+const source = meta.source ?? null;
+const asOf = meta.snapshot?.source_as_of ?? ledger.updated;
+const st = recordStatus(claim);
+const stLabel = statusLabels[st];
 const p = Math.round((claim.confidence ?? 0) * 100);
 const brier = brierContribution(claim);
-const frame = claim.frame === 'in' ? 'will happen' : claim.frame === 'out' ? 'will not happen' : claim.frame;
+const frame = frameLabel(claim);
 const fmtDate = (d) => (d ? d.slice(0, 10) : '');
 const desc = claim.claim.length > 155 ? claim.claim.slice(0, 152) + '…' : claim.claim;
-const scored = !isInvalid(claim) && !isWithdrawn(claim);
+const scored = brier !== null;
 ---
 
-<Base title={truncate(claim.claim, 70)} description={desc} tagline="● One record · no edits, no deletes">
+<Base title={truncate(claim.claim, 70)} description={desc} tagline="● One record · corrections appended">
   <div class="wrap">
     <section class="page-intro" style="padding-bottom:30px">
       <div class="kicker"><a class="accent" href="/ledger">← The prediction ledger</a></div>
@@ -30,19 +32,22 @@ const scored = !isInvalid(claim) && !isWithdrawn(claim);
 
     <div class="rec-grid">
       <div>
-        <div class="terminal barscope" style="margin-bottom:30px">
-          <div class="thead"><span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span><span class="fname">ledger — {claim.id}</span><span class="tlive" style={`color:${st === 'open' ? 'var(--term-amb)' : st === 'hit' ? 'var(--term-grn)' : st === 'miss' ? 'var(--term-red)' : 'var(--term-dim)'}`}><span class={`stt ${st}`}>{stLabel}</span></span></div>
-          <div class="tbody"><span class="c"># registered {fmtDate(claim.registered_at)} · {claim.tier} · {claim.committed_by}</span>
-<span class="k">resolves</span>: <span class="s">{claim.resolve_by}</span>
-<span class="k">falsifier</span>: <span class="r">"{claim.update_test}"</span>
-<div class="tbar"><span class="lab">probability</span><span class="track"><i style={`width:${p}%`}></i></span><span class="pv">{claim.confidence?.toFixed(2)}</span></div>{claim.status === 'resolved' && scored && (<span><span class="k">outcome</span>: <span class={outcomeBinary(claim) === 0 ? 'r' : 'g'}>{(claim.resolution?.outcome || 'resolved').toUpperCase()}</span></span>)}{isInvalid(claim) && (<span><span class="k">outcome</span>: <span class="c">VOID · not scored</span></span>)}</div>
-        </div>
+        <section class="claim-exhibit" aria-label="Forecast commitment">
+          <div class="commit-top"><span>{claim.id} · {fmtDate(claim.registered_at)}</span><b>{stLabel}</b></div>
+          <div class="commit-prob"><strong>{p}%</strong><span>Locked probability</span></div>
+          <div class="prob-track" aria-label={'Locked probability '+p+'%'}><i style={'width:'+p+'%'}></i></div>
+          <div class="prob-scale"><span>0%</span><span>100%</span></div>
+          <p><b>Resolve by:</b> {claim.resolve_by}</p><p><b>Written test:</b> {claim.update_test}</p>
+          {['resolved','unresolvable'].includes(claim.status) && !isInvalid(claim) && !isWithdrawn(claim) && <p><b>Outcome:</b> {(claim.resolution?.outcome || 'resolved').toUpperCase()}</p>}
+          {isInvalid(claim) && <p><b>Invalidated</b> · not scored</p>}
+        </section>
 
         <div class="prose">
           {claim.confidence_rationale && (<><h2>Why this probability</h2><p>{claim.confidence_rationale}</p></>)}
           {claim.grounding && (<><h2>Grounding</h2><p>{claim.grounding}</p></>)}
+          {isWithdrawn(claim) && claim.withdrawal && (<><h2>Withdrawal · not scored</h2><p>{fmtDate(claim.withdrawal.date)} · {claim.withdrawal.reason}</p></>)}
           {isInvalid(claim) && claim.validity?.reason && (<><h2>Why it was invalidated</h2><p>{claim.validity.reason}</p></>)}
-          {claim.status === 'resolved' && scored && claim.resolution && (
+          {['resolved','unresolvable'].includes(claim.status) && !isInvalid(claim) && !isWithdrawn(claim) && claim.resolution && (
             <>
               <h2>Resolution</h2>
               <p><b>{(claim.resolution.outcome || 'resolved').toUpperCase()}</b>{claim.resolution.date && <span> · {fmtDate(claim.resolution.date)}</span>}</p>
@@ -80,7 +85,7 @@ const scored = !isInvalid(claim) && !isWithdrawn(claim);
             </>
           )}
           <hr />
-          <p class="mono" style="font-size:12px;color:var(--dim)">Machine-readable: <a href="https://github.com/chiKeka/ledger/blob/main/ledger.json">ledger.json</a>{source && (<> · rendered from <a href={source.url}>chiKeka/ledger@{source.commit_short}</a></>)}</p>
+          <p class="mono" style="font-size:12px;color:var(--dim)"><span id="ledger-freshness" data-updated={asOf} role="status">Snapshot as of {asOf} UTC.</span> {meta.snapshot?.id && <>Snapshot ID: {meta.snapshot.id}. </>}{!source && <>Public commit provenance not verified. </>}Machine-readable: <a href="https://github.com/chiKeka/ledger/blob/main/ledger.json">ledger.json</a>{source && (<> · rendered from <a href={source.url}>chiKeka/ledger@{source.commit_short}</a></>)}</p>
         </div>
       </div>
 
@@ -90,7 +95,7 @@ const scored = !isInvalid(claim) && !isWithdrawn(claim);
           <div class="row"><span>Status</span><b>{stLabel}</b></div>
           <div class="row"><span>Locked probability</span><b style="color:var(--accent)">{p}%</b></div>
           <div class="row"><span>Committed by</span><b>{attribution(claim)}</b></div>
-          <div class="row"><span>Direction</span><b>{frame}</b></div>
+          <div class="row"><span>Frame</span><b>{frame}</b></div>
           <div class="row"><span>Tier</span><b>{claim.tier}</b></div>
           {typeof claim.base_rate === 'number' && <div class="row"><span>Base rate</span><b>{Math.round(claim.base_rate * 100)}%</b></div>}
           <div class="row"><span>Registered</span><b>{fmtDate(claim.registered_at)}</b></div>
@@ -104,22 +109,27 @@ const scored = !isInvalid(claim) && !isWithdrawn(claim);
       </aside>
     </div>
   </div>
+<script is:inline>
+    const freshness = document.getElementById('ledger-freshness');
+    if (freshness && (Date.now() - Date.parse(freshness.dataset.updated)) / 86400000 > 8) freshness.textContent += ' Snapshot is stale (over 8 days old).';
+  </script>
 </Base>
 
 <style>
   .rec-grid{display:grid;grid-template-columns:1fr 320px;gap:48px;padding:40px 0 56px;align-items:start}
   @media(max-width:880px){.rec-grid{grid-template-columns:1fr;gap:30px}}
-  .facts{display:flex;flex-direction:column;gap:18px;position:sticky;top:210px}
-  .facts .card{border:1.5px solid var(--ink);padding:20px}
+  .facts{display:flex;flex-direction:column;gap:18px;position:sticky;top:90px}
+  .facts .card{border:1px solid var(--rule);padding:20px;background:#fcfcf8}
   .facts .h{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:8px}
   .facts .row{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink2);padding:7px 0;border-bottom:1px dashed var(--rule)}
   .facts .row:last-child{border-bottom:none}
   .facts .row b{color:var(--ink);text-align:right}
-  .fwtags{border:1.5px solid var(--ink);padding:20px;display:flex;flex-wrap:wrap;gap:7px}
+  .fwtags{border:1px solid var(--rule);padding:20px;display:flex;flex-wrap:wrap;gap:7px}
   .fwtags .h{width:100%}
   .stt{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid;border-radius:3px}
   .stt.open{color:var(--term-amb);border-color:var(--term-amb)}
   .stt.hit{color:var(--term-grn);border-color:var(--term-grn)}
   .stt.miss{color:var(--term-red);border-color:var(--term-red)}
   .stt.invalid,.stt.withdrawn{color:var(--term-dim);border-color:var(--term-dim)}
+.claim-exhibit{background:linear-gradient(145deg,#f5f7ef,#e3e9df);border:1px solid var(--rule);border-radius:15px;padding:25px;margin-bottom:25px}.commit-top{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:12px}.commit-prob{display:flex;align-items:baseline;gap:13px;margin:12px 0}.commit-prob strong{font:400 clamp(55px,7vw,88px)/1 Georgia,serif;color:var(--accent);letter-spacing:-.05em}.commit-prob span{font-size:13px;color:var(--dim)}.prob-track{height:14px;background:#c7d2c6;border-radius:3px;overflow:hidden}.prob-track i{height:100%;display:block;background:var(--accent)}.prob-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:5px 0 20px}.claim-exhibit p{font-size:15px;line-height:1.55;margin-top:13px}.page-intro h1{max-width:28ch}.rec-grid{overflow-wrap:anywhere}@media(max-width:880px){.facts{position:static}}
 </style>

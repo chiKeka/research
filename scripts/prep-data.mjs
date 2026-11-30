@@ -16,6 +16,8 @@
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -37,7 +39,7 @@ const OUT_WRITING = path.join(PROJECT, 'src', 'content', 'writing');
 
 const LEDGER_REPO = 'chiKeka/ledger';
 const LEDGER_FILE = 'ledger.json';
-const STALE_DAYS = 14; // build fails if an offline snapshot is older than this
+const STALE_DAYS = 8; // canonical weekly freshness threshold
 
 fs.mkdirSync(OUT_DATA, { recursive: true });
 fs.mkdirSync(OUT_WRITING, { recursive: true });
@@ -64,7 +66,8 @@ async function fetchAuthoritativeLedger() {
   const rawUrl = `https://raw.githubusercontent.com/${LEDGER_REPO}/${sha}/${LEDGER_FILE}`;
   const rRes = await fetch(rawUrl, { headers: { 'User-Agent': 'research-prep-data' } });
   if (!rRes.ok) throw new Error(`raw fetch ${rRes.status}`);
-  const ledger = await rRes.json();
+  const raw = await rRes.text();
+  const ledger = JSON.parse(raw);
 
   const { ok, errors } = validateLedger(ledger);
   if (!ok) throw new Error(`schema validation failed: ${errors.slice(0, 3).join('; ')}`);
@@ -75,6 +78,7 @@ async function fetchAuthoritativeLedger() {
     commit_short: sha.slice(0, 7),
     committed_at: committed_at || null,
     fetched_at: new Date().toISOString(),
+    content_sha256: crypto.createHash('sha256').update(raw).digest('hex'),
     url: `https://github.com/${LEDGER_REPO}/commit/${sha}`,
   };
   return ledger;
@@ -99,14 +103,14 @@ if (!haveSource) {
     }
     // A static deploy shipping the last-good snapshot beats a failed deploy, so we
     // never hard-fail when a snapshot exists — only when there is no data at all.
-    if (!snapshot) {
+    if (!snapshot || !validateLedger(snapshot).ok) {
       console.error(
         `[prep] FATAL: could not fetch ${LEDGER_REPO} ledger (${e.message}) and no committed snapshot exists.`,
       );
       process.exit(1);
     }
-    const stamp = snapshot.source?.committed_at || snapshot.updated;
-    const staleNote = isStale(snapshot, STALE_DAYS)
+    const stamp = snapshot.snapshot?.source_as_of || snapshot.updated;
+    const staleNote = isStale({updated: stamp}, STALE_DAYS)
       ? ` — snapshot is ~${Math.round(ageInDays(stamp))}d old; the weekly mirror may be paused (CI freshness check flags real drift)`
       : '';
     console.warn(
@@ -133,24 +137,15 @@ try {
     stdio: 'ignore',
   });
   const ledger = JSON.parse(fs.readFileSync(path.join(tmp, 'ledger.json'), 'utf8'));
+  if (!validateLedger(ledger).ok) throw new Error('locally rendered ledger failed validation');
+  delete ledger.source;
   try {
-    const commitsUrl = `https://api.github.com/repos/${LEDGER_REPO}/commits?path=${LEDGER_FILE}&per_page=1`;
-    const cRes = await fetch(commitsUrl, { headers: ghHeaders() });
-    if (cRes.ok) {
-      const sha = (await cRes.json())?.[0]?.sha;
-      if (sha) {
-        ledger.source = {
-          repo: LEDGER_REPO,
-          commit: sha,
-          commit_short: sha.slice(0, 7),
-          committed_at: ledger.updated || null,
-          fetched_at: new Date().toISOString(),
-          url: `https://github.com/${LEDGER_REPO}/commit/${sha}`,
-        };
-      }
-    }
+    const published = await fetchAuthoritativeLedger();
+    const { source, ...publishedData } = published;
+    // Never attach a public commit to a locally rendered payload unless verified equal.
+    if (isDeepStrictEqual(ledger, publishedData)) ledger.source = source;
   } catch {
-    /* provenance stamp is best-effort in source mode */
+    /* A local rendering may precede publication; no public commit is asserted. */
   }
   fs.writeFileSync(LEDGER_OUT, JSON.stringify(ledger, null, 2));
   console.log(`[prep] ledger.json: ${ledger.claims?.length ?? 0} public claims (sanitized via renderer).`);

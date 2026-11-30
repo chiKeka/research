@@ -19,7 +19,6 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd,
-  tagline = '● Built in the open · predictions locked & scored',
 } = Astro.props;
 
 const siteName = 'Bruno Chikeka — Research';
@@ -72,6 +71,7 @@ const nav = [
   { href: '/frameworks', label: 'Frameworks' },
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
+  { href: '/methodology', label: 'Methodology' },
 ];
 const isCurrent = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
@@ -87,12 +87,6 @@ const year = new Date().getFullYear();
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
 
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
@@ -117,26 +111,23 @@ const year = new Date().getFullYear();
     <script type="application/ld+json" set:html={jsonLdString} is:inline />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site">
-      <div class="wrap">
-        <div class="topbar">
-          <span>Vol. III — Systems Desk</span>
-          <span class="e">{tagline}</span>
-          <span>Africa × Alberta</span>
-        </div>
-        <div class="mast">
-          <a class="name" href="/">Bruno Chikeka <b>· Research</b></a>
-          <div class="vol">A systems<br />research practice<br />est. 2024</div>
+      <div class="museum-top">
+        <a class="museum-brand" href="/">CHIKEKA <b>/ Research</b></a>
+        <span class="museum-location">{title ?? 'Collection / entrance'}</span>
+        <div class="museum-nav">
+          {path !== '/' && <a class="museum-home" href="/">Collection</a>}
+          <a class="museum-ledger" href="/ledger">Ledger</a>
+          <details class="museum-menu"><summary>Explore</summary><nav aria-label="Site navigation">
+            {nav.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          </nav></details>
         </div>
       </div>
-      <nav class="sections">
-        {nav.map((n) => (
-          <a href={n.href} class={isCurrent(n.href) ? 'active' : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
-        ))}
-      </nav>
     </header>
-
+    <main id="main-content">
     <slot />
+    </main>
 
     <footer class="site">
       <div class="wrap foot">

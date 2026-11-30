@@ -1,0 +1,38 @@
+---
+interface Props { name:string }
+const {name}=Astro.props;
+const layers=name==='Infrastructure Stack Model' ? [
+  ['Physical','The physical infrastructure layer is the substrate.'],
+  ['Digital','Digital infrastructure is the next layer.'],
+  ['Cognitive','Cognitive infrastructure is the third layer. The registry notes that leverage can invert when compute arrives before lower layers complete.']
+] : [
+  ['Raw Compute','First layer: raw compute.'],
+  ['Usable Compute','Second layer: usable compute.'],
+  ['Effective Compute','Third layer: effective compute.']
+];
+---
+<div class="framework-exhibit">
+  <p class="mono">Conceptual visual · three layers from the registry</p>
+  <svg viewBox="0 0 420 230" role="img" aria-label={name+' three registry layers'}>
+    {layers.map(([label],i)=><g data-stack={i} opacity={i===0?'1':'.28'} transform={'translate(0 '+(-i*56)+')'}>
+      <ellipse cx="181" cy="208" rx="111" ry="15" fill="#7d9a7e" opacity=".13"/>
+      <polygon points="62,172 165,125 353,152 244,199" fill={['#cadbcf','#dbe6ef','#eddec9'][i]} stroke="#b6beae"/>
+      <polygon points="62,172 244,199 244,212 62,184" fill={['#89a999','#93b2cb','#c2a98b'][i]}/>
+      <polygon points="244,199 353,152 353,165 244,212" fill={['#6f9384','#7a94b2','#ae967b'][i]}/>
+      <text x="272" y="145" fill="#263c32" font-size="13">{label}</text>
+    </g>)}
+  </svg>
+  <div class="layer-options" aria-label="Choose a layer">{layers.map(([label,note],i)=><button type="button" data-layer={i} data-note={note} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+  <p class="layer-record" aria-live="polite">{layers[0][1]}</p>
+</div>
+<style>.framework-exhibit{border-block:1px solid var(--rule);padding:14px 0;margin:10px 0 20px}.framework-exhibit svg{width:100%;max-width:420px;height:auto;display:block}.framework-exhibit .mono{font-size:10px}.layer-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.layer-options button{border:1px solid var(--rule);background:var(--paper2);padding:7px 10px;cursor:pointer;color:var(--ink)}.layer-options button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}.layer-record{color:var(--dim);font-size:14px}.framework-exhibit g{transition:opacity .25s}</style>
+<script>
+  document.addEventListener('click',e=>{
+    if(!(e.target instanceof HTMLElement))return;
+    const b=e.target.closest<HTMLButtonElement>('button[data-layer]'),box=b?.closest('.framework-exhibit');
+    if(!b||!box)return;
+    box.querySelectorAll('button[data-layer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    box.querySelectorAll('[data-stack]').forEach(x=>x.setAttribute('opacity',x.getAttribute('data-stack')===b.dataset.layer?'1':'.28'));
+    const note=box.querySelector('.layer-record');if(note)note.textContent=b.dataset.note??'';
+  });
+</script>

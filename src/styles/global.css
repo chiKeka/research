@@ -162,3 +162,55 @@ footer.site{padding:40px 0 56px;border-top:3px double var(--ink);margin-top:8px}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* Research collection: warm, tactile, visual-first on every route. */
+:root{--paper:#f5f4ef;--paper2:#edf0e7;--paper3:#e0e6d9;--ink:#202b2b;--ink2:#3f5047;--dim:#6c746c;--rule:#d5d8cc;--rule2:#bbc4b9;--accent:#315bb8;--accent2:#426858;--ochre:#b65e3c;--slate:#71877b;--serif:Georgia,'Times New Roman',serif;--read:Arial,Helvetica,sans-serif;--mono:Arial,Helvetica,sans-serif;--term-bg:#fcfcf8;--term-bg2:#f4f5ee;--term-line:#d5d8cc;--term-ink:#202b2b;--term-dim:#59685e;--term-grn:#426858;--term-amb:#315bb8;--term-cyan:#315bb8;--term-red:#b65e3c}
+body{font-size:16px;line-height:1.62;overflow-x:clip}
+body::before{display:none}
+.wrap{max-width:1480px;padding:0 3.6vw}
+header.site{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:50}
+.museum-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1480px;margin:auto;padding:17px 3.6vw}
+.museum-brand{font:800 18px Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
+.museum-brand b{color:var(--accent);font-weight:800}
+.museum-location{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+.museum-nav{display:flex;gap:9px;align-items:center;font-size:13px}
+.museum-nav>a,.museum-menu>summary{border:1px solid var(--rule);padding:7px 12px;cursor:pointer}
+.museum-ledger{color:var(--accent)}
+.museum-menu{position:relative}
+.museum-menu>summary{list-style:none}
+.museum-menu nav{position:absolute;right:0;top:calc(100% + 6px);background:#fcfcf8;border:1px solid var(--rule);box-shadow:0 12px 24px #35483914;min-width:180px;padding:6px 0}
+.museum-menu nav a{display:block;padding:9px 14px}
+.museum-menu nav a[aria-current=page],.museum-menu nav a:hover{color:var(--accent);background:var(--paper2)}
+.skip-link{position:absolute;top:-100px;left:10px;z-index:100;background:white;padding:10px}
+.skip-link:focus{top:10px}
+.page-intro{border-bottom:1px solid var(--rule)}
+.page-intro h1{font-weight:400;letter-spacing:-.04em}
+.page-intro .deck{font-size:17px}
+section.blk{padding:35px 0}
+.sec-rule .ln{height:1px;background:var(--rule)}
+.sec-rule h2,.prose h2,.prose h3{font-weight:400;letter-spacing:-.035em}
+.btn,.tag{border:1px solid var(--rule2);text-transform:none;letter-spacing:0}
+.btn.solid{background:var(--accent);border-color:var(--accent)}
+.terminal{box-shadow:none;border:1px solid var(--rule)}
+.terminal .cdot{display:none}
+.tbar .track{background:#e0e6d9}
+.tbar .track i{background:var(--accent);animation:none}
+footer.site{border-top:1px solid var(--rule);padding:16px 0 24px}
+.foot{font-size:11px;text-transform:none;letter-spacing:0}
+.prose{font-family:Arial,sans-serif;font-size:17px;line-height:1.75;overflow-wrap:anywhere}
+.prose h2,.prose h3{font-family:Georgia,serif}
+.record-disclosure{scroll-margin-top:90px;border-top:1px solid var(--rule);padding:0 0 16px}
+.record-disclosure summary{padding:16px 4px;cursor:pointer;color:var(--ink);font:400 24px Georgia,serif;letter-spacing:-.03em}
+.record-disclosure[open] summary{color:var(--accent)}
+.record-disclosure .exhibit-detail{max-width:760px;padding:10px 10px 24px}
+.record-disclosure ul{padding-left:20px;margin:12px 0}
+.museum-dialog{padding:0;border:0;background:#fcfcf8;color:var(--ink);width:min(540px,100%);max-width:none;height:100%;max-height:none;position:fixed;inset:0 0 0 auto;margin:0;box-shadow:-15px 0 60px #28312625}
+.museum-dialog::backdrop{background:#222e2b55;backdrop-filter:blur(2px)}
+.museum-dialog header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fcfcf8;border-bottom:1px solid var(--rule);padding:15px 28px;z-index:2}
+.museum-dialog header button{font-size:25px;background:none;border:0;color:var(--ink);cursor:pointer}
+.museum-dialog .dialog-body{padding:29px 28px 60px;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.museum-dialog h2{font:400 34px/1.08 Georgia,serif;letter-spacing:-.04em;margin:15px 0 18px}
+.museum-dialog p,.museum-dialog ul{margin:12px 0}
+.museum-dialog ul{padding-left:20px}
+@media(max-width:760px){.wrap{padding:0 16px}.museum-top{padding:12px 16px}.museum-brand{font-size:14px}.museum-location{display:none}.museum-nav{gap:5px;font-size:11px}.museum-nav>a,.museum-menu>summary{padding:6px 7px}.museum-dialog .dialog-body{padding:20px 22px 35px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

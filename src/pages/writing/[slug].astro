@@ -31,7 +31,7 @@ const articleLd = {
   publishedTime={post.data.date} modifiedTime={post.data.updated} jsonLd={articleLd}
   tagline="● An essay, in the open">
   <div class="wrap">
-    <article class="art">
+    <article class="art"><a class="article-back" href="/writing">← Reading room</a><figure class="book-exhibit"><img src="/exhibits/book.svg" alt="" width="300" height="210"/><figcaption>Published essay</figcaption></figure>
       <div class="art-head">
         <div class="src"><span>{platformLabel(post.data.platform)} · {post.data.date}</span></div>
         <h1>{post.data.title}</h1>
@@ -65,4 +65,5 @@ const articleLd = {
   .art-head{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:30px}
   .art-head .src{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
   .art-head h1{font-family:var(--serif);font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.015em}
+.article-back{display:block;color:var(--accent);font-size:13px;margin-bottom:12px}.book-exhibit{display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#edf0e7,#e0e6d9);border-radius:15px;margin:10px 0 25px;padding:10px}.book-exhibit img{width:min(300px,100%);height:auto}.book-exhibit figcaption{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
 </style>

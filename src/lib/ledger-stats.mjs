@@ -3,7 +3,7 @@
 // node:test suite, so it must stay free of Astro/runtime imports.
 
 export const isInvalid = (c) => c?.validity?.status === 'invalid';
-export const isWithdrawn = (c) => Boolean(c?.withdrawal);
+export const isWithdrawn = (c) => c?.status === 'withdrawn' || Boolean(c?.withdrawal);
 export const isLive = (c) => !isInvalid(c) && !isWithdrawn(c);
 
 // Split a claim set into the buckets the site renders. `live` excludes
@@ -15,8 +15,9 @@ export function classify(claims = []) {
     .sort((a, b) => (a.resolve_by || '').localeCompare(b.resolve_by || ''));
   const resolved = live.filter((c) => c.status === 'resolved');
   const invalid = claims.filter(isInvalid);
-  const withdrawn = claims.filter(isWithdrawn);
-  return { live, open, resolved, invalid, withdrawn };
+  const withdrawn = claims.filter(c => !isInvalid(c) && isWithdrawn(c));
+  const unresolvable = live.filter(c => c.status === 'unresolvable');
+  return { live, open, resolved, invalid, withdrawn, unresolvable };
 }
 
 export function counts(claims = []) {
@@ -41,18 +42,33 @@ export function outcomeBinary(c) {
   return null;
 }
 
+export function outcomeValue(c) {
+  return c?.resolution?.outcome === 'partial' ? 0.5 : outcomeBinary(c);
+}
+export function recordStatus(c) {
+  if (isInvalid(c)) return 'invalid';
+  if (isWithdrawn(c)) return 'withdrawn';
+  if (c.status === 'unresolvable') return 'unresolvable';
+  if (c.status === 'open') return 'open';
+  if (c.status !== 'resolved') return 'unknown';
+  return ({0:'miss', 0.5:'partial', 1:'hit'})[outcomeValue(c)] ?? 'unscored';
+}
+export const statusLabels = {open:'Open', hit:'Confirmed', miss:'Disconfirmed', partial:'Partial', invalid:'Invalidated', withdrawn:'Withdrawn', unresolvable:'Unresolvable', unscored:'Resolved · unscored', unknown:'Unknown'};
+export const frameLabel = c => c?.frame === 'in' ? 'Worldview' : c?.frame === 'out' ? 'World' : c?.frame ?? 'Unknown';
+export const validProbability = c => Number.isFinite(c?.confidence) && c.confidence >= 0 && c.confidence <= 1;
+
 // Scored population: resolved, still valid, with a numeric confidence and a
-// recognised binary outcome. Invalidated/withdrawn claims are never scored.
+// recognised outcome (including partial = 0.5). Invalidated/withdrawn claims are never scored.
 export function scoredClaims(claims = []) {
   return classify(claims).resolved.filter(
-    (c) => typeof c.confidence === 'number' && outcomeBinary(c) !== null,
+    (c) => validProbability(c) && outcomeValue(c) !== null,
   );
 }
 
 // Per-claim Brier contribution: (probability − outcome)². Lower is better.
 export function brierContribution(c) {
-  const o = outcomeBinary(c);
-  if (o === null || typeof c?.confidence !== 'number') return null;
+  const o = outcomeValue(c);
+  if (!isLive(c) || c?.status !== 'resolved' || o === null || !validProbability(c)) return null;
   return (c.confidence - o) ** 2;
 }
 
@@ -112,4 +128,4 @@ export const truncate = (s, n) => {
 // Attribution reads committed_by (twin | bruno). The previous view keyed on
 // confidence_source === 'bruno-stated', which never matches the data and so
 // always showed "twin"; committed_by is the correct field.
-export const attribution = (c) => (c?.committed_by === 'bruno' ? 'bruno' : 'twin');
+export const attribution = (c) => (['bruno','twin'].includes(c?.committed_by) ? c.committed_by : 'unknown');

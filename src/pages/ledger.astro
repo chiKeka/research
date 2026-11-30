@@ -1,141 +1,126 @@
 ---
 import Base from '../layouts/Base.astro';
 import ledger from '../data/ledger.json';
-import frameworks from '../data/frameworks.json';
 import {
-  classify, isInvalid, isWithdrawn, outcomeBinary, brierScore, scoredClaims, truncate,
+  classify, outcomeValue, brierScore, scoredClaims, recordStatus, statusLabels, attribution,
 } from '../lib/ledger-stats.mjs';
 
 const claims = ledger.claims ?? [];
-const { open, resolved, invalid, withdrawn } = classify(claims);
-const source = (ledger as { source?: { url: string; commit_short: string } }).source ?? null;
+const { open, resolved, invalid, withdrawn, unresolvable } = classify(claims);
+const meta = ledger as {source?: {url:string;commit_short:string}; snapshot?: {source_as_of?:string; id?:string}};
+const source = meta.source ?? null;
+const asOf = meta.snapshot?.source_as_of ?? ledger.updated;
 
 // Calibration (real numbers).
 const brier = brierScore(claims);
 const scored = scoredClaims(claims);
-const hits = scored.filter((c) => outcomeBinary(c) === 1).length;
+const confirmed = scored.filter((c) => outcomeValue(c) === 1).length;
+const partial = scored.filter(c => outcomeValue(c) === 0.5).length;
+const twin = brierScore(claims.filter(c => attribution(c) === 'twin'));
+const bruno = brierScore(claims.filter(c => attribution(c) === 'bruno'));
 const meanConf = scored.length ? scored.reduce((a, c) => a + c.confidence, 0) / scored.length : null;
 
 // Records: newest first, with a render-ready status.
-const statusOf = (c) => {
-  if (isInvalid(c)) return 'invalid';
-  if (isWithdrawn(c)) return 'withdrawn';
-  if (c.status === 'resolved') return outcomeBinary(c) === 0 ? 'miss' : 'hit';
-  return 'open';
-};
-const label = { open: 'OPEN', hit: 'RESOLVED · HIT', miss: 'RESOLVED · MISS', invalid: 'INVALIDATED', withdrawn: 'WITHDRAWN' };
 const recs = [...claims]
   .sort((a, b) => (b.registered_at || b.date || '').localeCompare(a.registered_at || a.date || ''))
   .map((c) => ({
     c,
-    st: statusOf(c),
+    st: recordStatus(c),
     p: Math.round((c.confidence ?? 0) * 100),
     date: (c.registered_at || c.date || '').slice(0, 10),
     tier: c.tier || 'claim',
   }));
+
+const statuses=['open','hit','miss','partial','unresolvable','withdrawn','unscored','invalid','unknown'] as const;
+const colors={open:'#315bb8',hit:'#547e69',miss:'#b65e3c',partial:'#b29c59',unresolvable:'#98a79c',withdrawn:'#9e94ad',unscored:'#898c95',invalid:'#656a66',unknown:'#666'};
+const groups=statuses.filter(st=>recs.some(r=>r.st===st));
+const labelWidth=166;
+const dateMillis=recs.map(r=>Date.parse(r.date));
+const dates=dateMillis.filter(Number.isFinite);const fallbackDate=Date.parse(asOf)||Date.UTC(2000,0,1);
+const minDate=dates.length?Math.min(...dates):fallbackDate, maxDate=dates.length?Math.max(...dates):fallbackDate;
+const dotRows=groups.map(st=>({st,recs:recs.filter(r=>r.st===st)}));
+const maxGroup=Math.max(1,...dotRows.map(g=>g.recs.length));
+const marks=dotRows.flatMap((g,row)=>g.recs.map((r,i)=>({
+  ...r,x:labelWidth+i*(1010-labelWidth)/maxGroup,y:48+row*52,
+  dx:labelWidth+Math.max(0,((Number.isFinite(Date.parse(r.date))?Date.parse(r.date):minDate)-minDate)/Math.max(1,maxDate-minDate))*(1010-labelWidth),
+  dy:48+row*52 + ((i%5)-2)*5
+})));
+const mapHeight=groups.length*52+35;
 ---
-
-<Base title="Prediction Ledger" tagline="● Predictions locked & scored in public"
-  description="A public, score-kept record of falsifiable predictions — locked probabilities, immutable, Brier-scored.">
-  <div class="wrap">
-    <section class="ledhero">
-      <div class="copy">
-        <div class="kicker mono accent" style="margin-bottom:16px">The prediction ledger</div>
-        <h1>Score, kept in <em>public.</em></h1>
-        <div class="deck">Analysis usually ends in a confident take that nobody can check later. <b>This ends in a commitment you can.</b> Every claim locks a probability and a written falsifier the moment it's stated, then it's scored when reality lands.</div>
-        <p style="margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:.04em">// nothing is edited. nothing is quietly deleted.</p>
-        {source && (
-          <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dim)">rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>
-        )}
-      </div>
-      <aside class="board">
-        <div class="side-h"><span>The Scoreboard</span><span>{ledger.updated?.slice(0, 4)}</span></div>
-        <div class="scoreboard">
-          <div class="sb"><span class="num a">{open.length}</span><span class="lab">Open predictions</span></div>
-          <div class="sb"><span class="num">{resolved.length}</span><span class="lab">Resolved &amp; scored</span></div>
-          <div class="sb"><span class="num">{invalid.length}</span><span class="lab">Invalidated</span></div>
-          <div class="sb"><span class="num">{frameworks.length}</span><span class="lab">Named frameworks</span></div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="blk">
-      <div class="sec-rule"><h2>Calibration</h2><div class="ln"></div><a class="more" href="/methodology">how scoring works →</a></div>
-      <div class="calib">
-        <div class="cell"><div class="l">Brier score · twin</div><div class="v"><b>{brier.mean === null ? '—' : brier.mean.toFixed(3)}</b></div><div class="note">Mean of (probability − outcome)². Lower is better. Across the {brier.n} resolved claims.</div></div>
-        <div class="cell"><div class="l">Hit rate vs. stated</div><div class="v">{hits} / {scored.length}</div><div class="note">Scored against the locked probability. Invalidated claims never score.</div></div>
-        <div class="cell"><div class="l">Mean confidence</div><div class="v">{meanConf === null ? '—' : meanConf.toFixed(2)}</div><div class="note">Across resolved claims. Early sample — read as directional.</div></div>
-      </div>
-    </section>
-
-    <section class="blk" style="border-bottom:none">
-      <div class="sec-rule"><h2>Records</h2><div class="ln"></div><span class="more">{claims.length} records · newest first</span></div>
-      <div class="filters">
-        <button class="fbtn on" data-f="all">All</button>
-        <button class="fbtn" data-f="open">Open</button>
-        <button class="fbtn" data-f="hit">Resolved · hit</button>
-        <button class="fbtn" data-f="miss">Resolved · miss</button>
-        <button class="fbtn" data-f="invalid">Invalidated</button>
-      </div>
-      <div class="records barscope" id="records">
-        {recs.map(({ c, st, p, date, tier }) => (
-          <a class="terminal rec" data-status={st} href={`/ledger/${c.id}`}>
-            <div class="thead"><span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
-              <span class="fname">ledger — {c.id}</span>
-              <span class="tlive" style={`color:${st === 'open' ? 'var(--term-amb)' : st === 'hit' ? 'var(--term-grn)' : st === 'miss' ? 'var(--term-red)' : 'var(--term-dim)'}`}>{st === 'open' && (<span class="dot"></span>)}<span class={`stt ${st}`}>{label[st]}</span></span>
-            </div>
-            <div class="tbody"><span class="c"># {date} · {tier} · {c.committed_by}</span>
-<span class="k">claim</span>: <span class="s">"{truncate(c.claim, 96)}"</span>
-<span class="k">resolves</span>: <span class="s">{c.resolve_by}</span>
-<span class="k">falsifier</span>: <span class="r">"{truncate(c.update_test, 72)}"</span>
-<div class="tbar"><span class="lab">probability</span><span class="track"><i style={`width:${p}%`}></i></span><span class="pv">{c.confidence?.toFixed(2)}</span></div>{c.status === 'resolved' && !isInvalid(c) && !isWithdrawn(c) && (<span><span class="k">outcome</span>: <span class={outcomeBinary(c) === 0 ? 'r' : 'g'}>{(c.resolution?.outcome || 'resolved').toUpperCase()}</span></span>)}{isInvalid(c) && (<span><span class="k">outcome</span>: <span class="c">VOID · not scored</span></span>)}</div>
-          </a>
-        ))}
-      </div>
-    </section>
-  </div>
-
-  <script is:inline>
-    document.querySelectorAll('.fbtn').forEach((btn) => btn.addEventListener('click', () => {
-      const f = btn.dataset.f;
-      document.querySelectorAll('.fbtn').forEach((b) => b.classList.remove('on'));
-      btn.classList.add('on');
-      document.querySelectorAll('.rec').forEach((r) => {
-        r.style.display = (f === 'all' || r.dataset.status === f) ? '' : 'none';
-      });
-    }));
-  </script>
+<Base title="Prediction Ledger" description="A public, score-kept record of falsifiable predictions — locked probabilities, immutable, Brier-scored.">
+<div class="wrap">
+<section class="atlas-head">
+  <div><p class="kicker">The public prediction ledger</p><h1>Forecast atlas.</h1></div>
+  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger-eosin-ten.vercel.app">Canonical ledger</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
+</section>
+<div class="summary-strip">
+ <div><b>{claims.length}</b><span>Forecast records</span></div><div><b>{scored.length}</b><span>Valid scored</span></div><div><b>{open.length}</b><span>Open</span></div><div><b>{brier.mean===null?'—':brier.mean.toFixed(3)}</b><span>Brier score · n={brier.n}</span></div>
+</div>
+<section class="atlas-exhibit" aria-label="Forecast status atlas">
+  <div class="atlas-tools"><div><span class="tool-label">Arrange by</span><button type="button" class="arrange active" data-arrange="status" aria-pressed="true">Disposition</button><button type="button" class="arrange" data-arrange="date" aria-pressed="false">Time &amp; probability</button><button type="button" class="arrange" data-arrange="topic" aria-pressed="false">Topics</button><button type="button" id="atlas-reset" class="arrange">Reset</button></div><span id="atlas-count">One dot per forecast · select to inspect</span></div>
+  <div class="atlas-floor"><svg viewBox={'0 0 1040 '+mapHeight} class="claim-map" data-height={mapHeight} data-min={minDate} data-max={maxDate} role="group" aria-label="Forecast records arranged by actual disposition">
+   {dotRows.map((g,row)=><g class="row-label" data-status={g.st} data-y={48+row*52}><line x1={labelWidth-10} y1={48+row*52} x2="1022" y2={48+row*52} stroke="#bac6b7" stroke-width=".65" stroke-dasharray="2 5"/><text x="14" y={44+row*52} class="map-label">{statusLabels[g.st]}</text><text x="14" y={59+row*52} class="map-total">{g.recs.length} records</text></g>)}
+   <g id="visual-labels"></g>{marks.map(r=><a class="claim-mark" data-status={r.st} data-topic={r.c.frameworks?.[0]||"No framework tag"} data-confidence={r.c.confidence} data-date={Date.parse(r.date)} data-x={r.x} data-y={r.y} data-dx={r.dx} data-dy={r.dy} href={'/ledger/'+r.c.id} aria-label={statusLabels[r.st]+': '+r.c.claim}><g transform={'translate('+r.x+' '+r.y+')'}><circle r="5.5" fill={colors[r.st]} stroke="#f5f4ef" stroke-width="1"/><circle r="11" fill="transparent"/><title>{r.c.claim} · {r.date} · {r.p}%</title></g></a>)}
+   <g id="date-axis" visibility="hidden"><text x={labelWidth} y={mapHeight-4} class="map-total">{new Date(minDate).toISOString().slice(0,10)}</text><text x="1015" text-anchor="end" y={mapHeight-4} class="map-total">{new Date(maxDate).toISOString().slice(0,10)}</text></g>
+  </svg></div>
+  <div class="atlas-legend" aria-label="Disposition colour key">{groups.map(st=><span><i style={"background:"+colors[st]}></i>{statusLabels[st]}</span>)}</div><div class="atlas-caption"><span id="arrangement-caption">Colours and labels show recorded disposition, not forecast accuracy.</span><span>Registration dates are UTC.</span></div>
+</section>
+<section class="records-section" aria-label="Forecast records">
+ <div class="sec-rule"><h2>Records</h2><div class="ln"></div><span id="visible-count" class="more" aria-live="polite">{claims.length} forecast records</span></div>
+ {ledger.experiments?.length>0&&<p>Separate methodology experiments: {ledger.experiments.length} (not included in forecast totals or score). <a class="accent" href="https://ledger-eosin-ten.vercel.app">View canonical ledger</a>.</p>}
+ <div class="filters" aria-label="Filter records"><button class="fbtn on" data-f="all" aria-pressed="true">All</button>{statuses.map(st=><button class="fbtn" data-f={st} aria-pressed="false">{statusLabels[st]}</button>)}</div>
+ <label class="search-label">Search claim, ID or framework <input type="search" id="claim-search" placeholder="Search records…" autocomplete="off" /></label>
+ <div class="records" id="records">{recs.map(({c,st,p,date,tier})=><a class="rec" data-status={st} data-claim={[c.claim,c.id,...(c.frameworks||[])].join(" ").toLowerCase()} data-topic={c.frameworks?.[0]||"No framework tag"} href={'/ledger/'+c.id}><div class="record-date"><span>{date}</span><span>{tier} · {attribution(c)}</span></div><div class="record-claim">{c.claim}</div><div class="record-prob"><span>{p}%</span><div class="bar-track"><i style={'width:'+p+'%'}></i></div></div><span class="status-badge" style={'--status-colour:'+colors[st]}>{statusLabels[st]}</span></a>)}</div>
+</section>
+<details class="record-disclosure"><summary>Scoring and calibration</summary><div class="exhibit-detail"><p>Mean of (probability − outcome)². Lower is better. Across {brier.n} valid scored claims, including partial outcomes (0.5). Twin: {twin.mean?.toFixed(3)??'—'} (n={twin.n}); Bruno: {bruno.mean?.toFixed(3)??'—'} (n={bruno.n}).</p><p>{confirmed} confirmed / {scored.length} valid scored, {partial} partial and {scored.length-confirmed-partial} disconfirmed. This is outcome frequency, not forecast accuracy.</p><p>Mean confidence: {meanConf===null?'—':meanConf.toFixed(2)} across {scored.length} valid scored claims.</p><p>{invalid.length} invalidated · {unresolvable.length} unresolvable · {withdrawn.length} withdrawn · {resolved.length-scored.length} resolved unscored.</p><a href="/methodology" class="accent">How scoring works</a></div></details>
+</div>
+<script is:inline>
+(()=>{
+const freshness=document.getElementById('ledger-freshness');
+if(freshness&&(Date.now()-Date.parse(freshness.dataset.updated))/86400000>8)freshness.textContent+=' Snapshot is stale (over 8 days old).';
+const search=document.getElementById('claim-search'),records=[...document.querySelectorAll('.rec')],marks=[...document.querySelectorAll('.claim-mark')],svg=document.querySelector('.claim-map'),rows=[...document.querySelectorAll('.row-label')],axis=document.getElementById('date-axis'),visual=document.getElementById('visual-labels');
+let f='all',topic=null,arrangement='status';
+const ns='http://www.w3.org/2000/svg',S=(tag,a={},text)=>{let el=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(a))el.setAttribute(k,String(v));if(text!=null)el.textContent=text;return el};
+function filter(){const q=search.value.trim().toLowerCase();let count=0;const ids=new Set();records.forEach(r=>{const visible=(f==='all'||r.dataset.status===f)&&(!topic||r.dataset.topic===topic)&&(!q||r.dataset.claim.includes(q));r.hidden=!visible;if(visible){count++;ids.add(r.getAttribute('href'))}});marks.forEach(r=>{r.style.opacity=ids.has(r.getAttribute('href'))?'1':'.12';r.tabIndex=ids.has(r.getAttribute('href'))?0:-1;r.style.pointerEvents=ids.has(r.getAttribute('href'))?'auto':'none';r.setAttribute('aria-hidden',String(!ids.has(r.getAttribute('href'))))});document.getElementById('visible-count').textContent=count+' forecast records';document.getElementById('atlas-count').textContent=count+'/'+records.length+' visible · select a dot to inspect';document.querySelectorAll('.fbtn').forEach(b=>{b.classList.toggle('on',b.dataset.f===f);b.setAttribute('aria-pressed',String(b.dataset.f===f))})}
+document.querySelectorAll('.fbtn').forEach(btn=>btn.addEventListener('click',()=>{f=btn.dataset.f;topic=null;filter()}));search.addEventListener('input',filter);
+const statusNames={open:'Open',hit:'Confirmed',miss:'Disconfirmed',partial:'Partial',unresolvable:'Unresolvable',withdrawn:'Withdrawn',invalid:'Invalidated',unscored:'Resolved · unscored',unknown:'Unknown'};
+const color={open:'#315bb8',hit:'#547e69',miss:'#b65e3c',partial:'#b29c59',unresolvable:'#98a79c',withdrawn:'#9e94ad',invalid:'#656a66',unscored:'#898c95',unknown:'#666'};
+function move(m,x,y,r){m.querySelector('g').setAttribute('transform','translate('+x+' '+y+')');m.querySelector('circle').setAttribute('r',r)}
+function labelGroup(k,arr,cx,cy,r,mode,small){
+ let group=S('g',{class:'visual-group',role:'button',tabindex:0,'aria-label':(mode==='status'?statusNames[k]||k:k)+' · '+arr.length+' records'}),col=mode==='status'?color[k]:'#8ea694';
+ group.append(S('circle',{cx,cy,r:r+10,fill:col,'fill-opacity':'.065',stroke:col,'stroke-opacity':'.35'}),S('circle',{cx,cy,r:r+17,fill:'none',stroke:'#b9c7b9','stroke-width':'.8','stroke-dasharray':'3 5'}));
+ let words=(mode==='status'?statusNames[k]||k:k).split(' '),lines=[''],max=small?20:28;for(let word of words){let j=lines.length-1;if((lines[j]+' '+word).length>max&&lines[j])lines.push(word);else lines[j]+=(lines[j]?' ':'')+word}
+ lines.forEach((t,i)=>group.append(S('text',{x:cx,y:cy+r+31+i*14,'text-anchor':'middle',class:'map-label'},t)));
+ group.append(S('text',{x:cx,y:cy+r+32+lines.length*14,'text-anchor':'middle',class:'map-total'},arr.length+' records'));
+ const activate=()=>{if(mode==='status'){f=f===k?'all':k;topic=null}else{topic=topic===k?null:k;f='all'}filter()};group.addEventListener('click',activate);group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});visual.append(group);
+}
+function layout(){
+ const small=matchMedia('(max-width:760px)').matches,W=small?352:1120,mode=arrangement;
+ svg.classList.toggle('mobile-map',small);rows.forEach(r=>r.setAttribute('visibility','hidden'));axis.setAttribute('visibility','hidden');visual.replaceChildren();
+ if(mode==='date'){
+   const H=small?465:500,L=small?42:72,R=W-(small?15:36),T=27,B=H-47,min=Number(svg.dataset.min),max=Number(svg.dataset.max);
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);
+   for(let q of [0,.25,.5,.75,1]){let y=B-q*(B-T);visual.append(S('line',{x1:L,y1:y,x2:R,y2:y,stroke:'#b9c7b9','stroke-width':'.8','stroke-dasharray':'3 5'}),S('text',{x:L-7,y:y+4,'text-anchor':'end',class:'map-total'},Math.round(q*100)+'%'))}
+   const fmt=d=>new Date(d).toISOString().slice(0,10);
+   visual.append(S('text',{x:L,y:H-15,class:'map-total'},fmt(min)),S('text',{x:R,y:H-15,class:'map-total','text-anchor':'end'},fmt(max)));
+   for(let m of marks){let d=Number(m.dataset.date),p=Number(m.dataset.confidence);if(!Number.isFinite(d))d=min;if(!Number.isFinite(p))p=0;move(m,L+(d-min)/Math.max(1,max-min)*(R-L),B-p*(B-T),small?4:6)}
+   document.getElementById('arrangement-caption').textContent='Date × locked probability; identical coordinates may overlap. All records remain accessible in the list.';
+ }else{
+   let grouped=new Map();for(let m of marks){let k=mode==='status'?m.dataset.status:m.dataset.topic;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(m)}
+   let groups=[...grouped];if(mode==='topic')groups.sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+   let cols=small?2:mode==='status'?4:5,gapX=W/cols,cellY=small?176:mode==='status'?255:245,H=Math.max(cellY,Math.ceil(groups.length/cols)*cellY)+10;
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);
+   groups.forEach(([k,arr],i)=>{let cx=(i%cols+.5)*gapX,cy=Math.floor(i/cols)*cellY+cellY*.42,space=Math.min(small?6.8:10.3,(small?52:78)/Math.max(1,Math.sqrt(arr.length))),r=Math.max(12,space*Math.sqrt(Math.max(0,arr.length-1))+6);labelGroup(k,arr,cx,cy,r,mode,small);arr.forEach((m,j)=>{let a=j*2.3999632297,d=space*Math.sqrt(j);move(m,cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.max(2.7,Math.min(small?4.4:6.4,space*.57)))})});
+   document.getElementById('arrangement-caption').textContent=mode==='status'?'Groups show disposition; colour and label do not imply forecasting accuracy.':'One dot per forecast, grouped by its first recorded framework tag. No duplicate counts; untagged claims are shown separately.';
+ }
+ filter();
+}
+document.querySelectorAll('[data-arrange]').forEach(btn=>btn.addEventListener('click',()=>{arrangement=btn.dataset.arrange;topic=null;document.querySelectorAll('[data-arrange]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});layout()}));
+document.getElementById('atlas-reset').onclick=()=>{f='all';topic=null;search.value='';filter()};
+matchMedia('(max-width:760px)').addEventListener('change',layout);layout();
+})();
+</script>
 </Base>
-
 <style>
-  .ledhero{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-bottom:2px solid var(--ink)}
-  .ledhero .copy{padding:42px 44px 44px 0;border-right:1px solid var(--rule)}
-  .ledhero .board{padding:30px 0 30px 40px}
-  .ledhero h1{font-family:var(--serif);font-size:clamp(40px,6vw,80px);line-height:.96;letter-spacing:-.015em}
-  .ledhero h1 em{font-style:italic;color:var(--accent)}
-  .ledhero .deck{margin-top:22px;font-size:20px;line-height:1.55;color:var(--ink2);max-width:48ch}
-  .ledhero .deck b{color:var(--ink);font-weight:500}
-  .board .side-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px;display:flex;justify-content:space-between}
-  @media(max-width:880px){.ledhero{grid-template-columns:1fr}.ledhero .copy{border-right:none;padding:0 0 34px}.ledhero .board{padding:0 0 36px;border-top:1px solid var(--rule)}}
-  .calib{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1.5px solid var(--ink);margin:0}
-  .calib .cell{padding:24px 24px;border-right:1px solid var(--rule)}
-  .calib .cell:last-child{border-right:none}
-  .calib .l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
-  .calib .v{font-family:var(--serif);font-size:38px;line-height:1;color:var(--ink)}
-  .calib .v b{color:var(--accent);font-weight:400}
-  .calib .note{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.45}
-  @media(max-width:680px){.calib{grid-template-columns:1fr}.calib .cell{border-right:none;border-bottom:1px solid var(--rule)}}
-  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
-  .fbtn{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:8px 14px;border:1.5px solid var(--rule2);color:var(--ink2);cursor:pointer;background:transparent;transition:.14s}
-  .fbtn:hover{border-color:var(--ink)}
-  .fbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .records{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .records .terminal{margin-bottom:0;text-decoration:none;display:block}
-  .records .tbody{font-size:12.5px;line-height:1.9}
-  .stt{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid;border-radius:3px}
-  .stt.open{color:var(--term-amb);border-color:var(--term-amb)}
-  .stt.hit{color:var(--term-grn);border-color:var(--term-grn)}
-  .stt.miss{color:var(--term-red);border-color:var(--term-red)}
-  .stt.invalid,.stt.withdrawn{color:var(--term-dim);border-color:var(--term-dim)}
-  @media(max-width:820px){.records{grid-template-columns:1fr}}
+.atlas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:28px 0 18px}.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.atlas-head h1{font:400 clamp(42px,5vw,72px)/1 Georgia,serif;letter-spacing:-.05em;margin-top:8px}.atlas-asof{font-size:11px;color:var(--dim);max-width:500px;text-align:right;overflow-wrap:anywhere}.summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-block:1px solid var(--rule);padding:11px 0}.summary-strip>div{display:flex;gap:8px;align-items:baseline}.summary-strip b{font:400 clamp(25px,3vw,42px) Georgia,serif}.summary-strip span{font-size:12px;color:var(--dim)}.atlas-exhibit{margin:23px 0 32px}.atlas-tools{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:var(--dim);margin:10px 0}.tool-label{margin-right:8px}.arrange,.fbtn{background:none;border:1px solid var(--rule);padding:7px 10px;margin:2px;color:var(--ink);cursor:pointer}.arrange.active,.fbtn.on{background:var(--accent);color:white;border-color:var(--accent)}.atlas-floor{background:linear-gradient(140deg,#f5f7ef,#e4e9df);border:1px solid var(--rule);border-radius:16px;padding:8px;overflow-x:auto}.claim-map{width:100%;height:auto;display:block;min-width:610px}.claim-map.mobile-map{min-width:0}.map-label{font:600 13px Arial,sans-serif;fill:var(--ink)}.map-total{font:11px Arial,sans-serif;fill:var(--dim)}.atlas-exhibit :global(.visual-group){cursor:pointer}.atlas-exhibit :global(.visual-group:focus-visible circle:first-child),.atlas-exhibit :global(.visual-group:hover circle:first-child){stroke:#315bb8;stroke-width:2;outline:none}.atlas-exhibit :global(.visual-group:focus-visible){outline:none}.atlas-exhibit :global(.map-label){font:600 13px Arial,sans-serif;fill:var(--ink)}.atlas-exhibit :global(.map-total){font:11px Arial,sans-serif;fill:var(--dim)}.atlas-legend{display:flex;gap:9px 15px;flex-wrap:wrap;margin:13px 0}.atlas-legend span{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--dim)}.atlas-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.claim-mark g{transition:transform .55s cubic-bezier(.2,.65,.25,1)}.claim-mark:hover circle:first-child,.claim-mark:focus-visible circle:first-child{stroke:#172c27;stroke-width:3}.claim-mark:focus-visible{outline:none}.atlas-caption{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);margin-top:8px}.records-section{padding:0 0 30px}.filters{display:flex;flex-wrap:wrap;margin:10px 0}.search-label{display:flex;gap:10px;align-items:center;color:var(--dim);font-size:13px;margin:14px 0}.search-label input{background:#fcfcf8;border:1px solid var(--rule);padding:8px 12px;color:var(--ink)}.records{border-top:1px solid var(--rule)}.rec{display:grid;grid-template-columns:140px 1fr 105px 125px;gap:16px;align-items:center;border-bottom:1px solid var(--rule);padding:15px 7px}.rec[hidden]{display:none}.rec:hover{background:var(--paper2)}.record-date{font-size:12px;color:var(--dim);display:flex;flex-direction:column}.record-claim{font-size:15px;line-height:1.4}.record-prob{font-size:12px;color:var(--accent)}.bar-track{height:5px;background:#ccd5c9;border-radius:3px;overflow:hidden}.bar-track i{display:block;background:var(--accent);height:100%}.status-badge{font-size:12px;line-height:1.2;border-left:4px solid var(--status-colour);padding-left:8px;color:var(--ink)}@media(max-width:760px){.atlas-head{align-items:flex-start;flex-direction:column;gap:8px;padding:20px 0 12px}.atlas-asof{text-align:left}.summary-strip{grid-template-columns:1fr 1fr}.summary-strip>div{gap:5px;flex-direction:column}.atlas-tools{flex-direction:column;align-items:flex-start}.rec{grid-template-columns:1fr 100px;gap:8px}.record-date{grid-column:1/-1;flex-direction:row;gap:10px}.record-claim{grid-column:1/-1}.status-badge{text-align:left}.search-label{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.claim-mark g,.claim-mark{transition:none!important}}
 </style>

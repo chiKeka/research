@@ -1,40 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-const version = '1.0';
-const updated = '2026-06-20';
+import MuseumGallery from '../components/MuseumGallery.astro';
+import ExhibitDialog from '../components/ExhibitDialog.astro';
+const version='1.1',updated='2026-11-30';
+const items=[{"name": "Register", "href": "#rule-1", "art": "book", "label": "RULE 01"}, {"name": "Attribute", "href": "#rule-2", "art": "culture", "label": "RULE 02"}, {"name": "Audit", "href": "#rule-3", "art": "intelligence", "label": "RULE 03"}, {"name": "Resolve", "href": "#rule-4", "art": "method", "label": "RULE 04"}, {"name": "Score", "href": "#rule-5", "art": "epistemics", "label": "RULE 05"}, {"name": "Correct", "href": "#rule-6", "art": "writing", "label": "RULE 06"}, {"name": "Invalidate / withdraw", "href": "#rule-7", "art": "institution", "label": "RULE 07"}, {"name": "Provenance", "href": "#rule-8", "art": "stack", "label": "RULE 08"}];
 ---
-
-<Base title="Methodology" tagline="● How the ledger keeps score"
-  description="How the prediction ledger registers, scores, and retires claims — the public rules, versioned.">
-  <div class="wrap">
-    <section class="page-intro">
-      <div class="kicker">Methodology · v{version}</div>
-      <h1>How the ledger <em>keeps score.</em></h1>
-      <p class="deck">The point of the <a class="accent" href="/ledger">prediction ledger</a> is to be checkable. These are the rules it runs by — published so the scoring can be audited and argued with, not taken on trust.</p>
-    </section>
-
-    <section class="blk" style="border-bottom:none">
-      <div class="prose">
-        <h2>1. Registration</h2>
-        <p>Every claim enters with a single probability, a written test for what would disconfirm it, a base rate it has to beat where one exists, and a resolve-by date. The probability <b>locks the moment the claim is registered</b> and is never edited afterwards. The registration timestamp is part of the record.</p>
-        <h2>2. Two populations, one estimator</h2>
-        <p>Claims are attributed to whoever committed them — <b>bruno</b> (my own stated positions) or <b>twin</b> (the system's analyses). The two are scored as <b>separate populations</b> so the machine cannot launder its guesses into my track record, or vice versa.</p>
-        <h2>3. Pre-registration audit</h2>
-        <p>Before a claim counts, it is checked against the public record for whether the outcome was <i>already known</i> at registration time. A question answered before it was asked is not a forecast — such claims are <b>invalidated</b>, kept visible in full, and excluded from scoring.</p>
-        <h2>4. Resolution</h2>
-        <p>A claim resolves when its written test is met by public evidence, on or before its deadline. Resolutions record the outcome, the date, and a sourced note. <b>Resolutions are never deleted</b>; misses stay on the board.</p>
-        <h2>5. Scoring</h2>
-        <p>Resolved, still-valid claims are scored with the <b>Brier score</b> — the squared distance between the locked probability and the realised outcome, <code>(probability − outcome)²</code>. Lower is better; 0.25 is the coin-flip line. Invalidated and withdrawn claims are never scored — the record does not keep wins it did not earn. Calibration is read by population, by confidence, and by horizon, with a standing caveat while the resolved sample is small.</p>
-        <h2>6. Corrections</h2>
-        <p>When a factual error is found in an evidence note, it is corrected with a dated, append-only correction entry rather than a silent edit. The original and the correction both stay on the record.</p>
-        <h2>7. Invalidation &amp; withdrawal</h2>
-        <p>A claim can be <b>invalidated</b> (disqualified — e.g. the outcome pre-dated registration) or <b>withdrawn</b>. Both remain publicly visible with their reason, and neither contributes to the score.</p>
-        <h2>8. Provenance</h2>
-        <p>Everything shown here is a styled view of the machine-readable record in the public <a href="https://github.com/chiKeka/ledger">chiKeka/ledger</a> repository. The site renders nothing the ledger's own renderer did not produce, and each ledger view names the source commit it was built from.</p>
-        <hr />
-        <p class="mono" style="font-size:12px;color:var(--dim)">Version {version} · last updated {updated}. Changes to these rules are versioned; the scoring of already-registered claims is never changed retroactively.</p>
-        <p><a class="btn line" href="/ledger">← Back to the ledger</a></p>
-      </div>
-    </section>
-  </div>
-</Base>
+<Base title="Methodology" description="How the prediction ledger registers, scores, and retires claims — the public rules, versioned.">
+<div class="wrap"><MuseumGallery title="How the ledger works." kicker="Room 05 / Methodology" hint="Select a principle to inspect its original rule." items={items} compact footer="Eight published rules · version 1.1"/>
+<section aria-label="Methodology records" class="method-records"><details class="record-disclosure" id="rule-1"><summary>1. Registration</summary><div class="exhibit-detail"><p>Every claim enters with a single probability, a written test for what would disconfirm it, a base rate it has to beat where one exists, and a resolve-by date. The probability <b>locks the moment the claim is registered</b> and is never edited afterwards. The registration timestamp is part of the record.</p></div></details>
+<details class="record-disclosure" id="rule-2"><summary>2. Two populations, one estimator</summary><div class="exhibit-detail"><p>Claims are attributed to whoever committed them — <b>bruno</b> (my own stated positions) or <b>twin</b> (the system's analyses). The two are scored as <b>separate populations</b> so the machine cannot launder its guesses into my track record, or vice versa.</p></div></details>
+<details class="record-disclosure" id="rule-3"><summary>3. Pre-registration audit</summary><div class="exhibit-detail"><p>Before a claim counts, it is checked against the public record for whether the outcome was <i>already known</i> at registration time. A question answered before it was asked is not a forecast — such claims are <b>invalidated</b>, kept visible in full, and excluded from scoring.</p></div></details>
+<details class="record-disclosure" id="rule-4"><summary>4. Resolution</summary><div class="exhibit-detail"><p>A claim resolves when its written test is met by public evidence, on or before its deadline. Resolutions record the outcome, the date, and a sourced note. <b>Resolutions are never deleted</b>; misses stay on the board.</p></div></details>
+<details class="record-disclosure" id="rule-5"><summary>5. Scoring</summary><div class="exhibit-detail"><p>Resolved, still-valid claims are scored with the <b>Brier score</b> — the squared distance between the locked probability and the realised outcome, <code>(probability − outcome)²</code>. Confirmed = 1, disconfirmed = 0, and partial = 0.5, matching the canonical ledger. Lower is better; 0.25 is a fixed reference (not the actual coin-flip loss on partial outcomes). Unresolvable claims are not scored. Invalidated and withdrawn claims are never scored — the record does not keep wins it did not earn. Calibration is read by population, by confidence, and by horizon, with a standing caveat while the resolved sample is small.</p></div></details>
+<details class="record-disclosure" id="rule-6"><summary>6. Corrections</summary><div class="exhibit-detail"><p>When a factual error is found in an evidence note, it is corrected with a dated, append-only correction entry rather than a silent edit. The original and the correction both stay on the record.</p></div></details>
+<details class="record-disclosure" id="rule-7"><summary>7. Invalidation &amp; withdrawal</summary><div class="exhibit-detail"><p>A claim can be <b>invalidated</b> (disqualified — e.g. the outcome pre-dated registration) or <b>withdrawn</b>. Both remain publicly visible with their reason, and neither contributes to the score.</p></div></details>
+<details class="record-disclosure" id="rule-8"><summary>8. Provenance</summary><div class="exhibit-detail"><p>Everything shown here is a styled view of the machine-readable record in the public <a href="https://github.com/chiKeka/ledger">chiKeka/ledger</a> repository. The site renders nothing the ledger's own renderer did not produce, and each ledger view identifies its snapshot date and verified source commit when available.</p></div></details>
+</section><p class="mono">Version {version} · last updated {updated}. Changes to these rules are versioned; the scoring of already-registered claims is never changed retroactively.</p><p><a class="btn line" href="/ledger">Back to the prediction ledger</a></p><ExhibitDialog/></div></Base>
+<style>.method-records{padding:24px 0}.exhibit-detail p{margin-bottom:15px}</style>

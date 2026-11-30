@@ -12,23 +12,12 @@ const local = JSON.parse(
   fs.readFileSync(new URL('../src/data/ledger.json', import.meta.url), 'utf8'),
 );
 
-// A stable signal: updated date, claim count, and the scoring-relevant fields of
-// each claim. Ignores formatting and the injected `source` block.
-const signature = (l) => {
-  const claims = (l.claims || [])
-    .map((c) => ({
-      id: c.id,
-      status: c.status,
-      confidence: c.confidence,
-      outcome: c.resolution?.outcome ?? null,
-      validity: c.validity?.status ?? null,
-    }))
-    .sort((a, b) => a.id.localeCompare(b.id));
-  return crypto
-    .createHash('sha256')
-    .update(JSON.stringify({ updated: l.updated, n: (l.claims || []).length, claims }))
-    .digest('hex');
-};
+// Compare complete public payloads, including attribution, withdrawals, evidence,
+ // and scoring fields. Only the research mirror's provenance wrapper is excluded.
+const normalize = (x) => Array.isArray(x) ? x.map(normalize) : x && typeof x === 'object'
+  ? Object.fromEntries(Object.keys(x).sort().map(k => [k, normalize(x[k])])) : x;
+const signature = ({source, ...publicPayload}) => crypto.createHash('sha256')
+  .update(JSON.stringify(normalize(publicPayload))).digest('hex');
 
 try {
   const res = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${FILE}`, {

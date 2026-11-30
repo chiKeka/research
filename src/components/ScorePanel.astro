@@ -5,7 +5,7 @@ import {
   classify,
   scoredClaims,
   brierScore,
-  outcomeBinary,
+  outcomeValue,
   confidenceBuckets,
   groupCount,
   horizonByMonth,
@@ -56,7 +56,7 @@ const fmtMonth = (m) => {
   return new Date(Date.UTC(+y, +mo - 1, 1)).toLocaleDateString('en', { month: 'short', year: '2-digit', timeZone: 'UTC' });
 };
 
-const frameLabel = (k) => (k === 'in' ? 'will happen' : k === 'out' ? 'will not' : k);
+const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k);
 ---
 
 <section class="scorepanel">
@@ -101,14 +101,14 @@ const frameLabel = (k) => (k === 'in' ? 'will happen' : k === 'out' ? 'will not'
             </g>
           ))}
           {scored.map((c, i) => {
-            const hit = outcomeBinary(c) === 1;
+            const outcome = outcomeValue(c);
             const x = xFor(c.confidence);
             const y = axisY - 14 - (i % 5) * 13; // stack to reduce overlap
             return (
               <g>
                 <line x1={x} y1={axisY} x2={x} y2={y} stroke="var(--line)" />
                 <circle cx={x} cy={y} r="5"
-                        fill={hit ? colorFor(c) : 'transparent'} stroke={colorFor(c)} stroke-width="1.5">
+                        fill={outcome === 0 ? 'transparent' : colorFor(c)} fill-opacity={outcome === 0.5 ? 0.5 : 1} stroke={colorFor(c)} stroke-width="1.5">
                   <title>{`${Math.round(c.confidence * 100)}% · ${c.committed_by} · ${c.resolution?.outcome ?? 'resolved'}`}</title>
                 </circle>
               </g>
@@ -119,7 +119,7 @@ const frameLabel = (k) => (k === 'in' ? 'will happen' : k === 'out' ? 'will not'
       <div class="legend small muted">
         <span><span class="dot" style={`background:${TWIN}`}></span>twin</span>
         <span><span class="dot" style={`background:${BRUNO}`}></span>bruno</span>
-        <span><span class="dot ring"></span>refuted (hollow)</span>
+        <span><span class="dot ring"></span>refuted (hollow); partial (half opacity)</span>
       </div>
     </div>
 

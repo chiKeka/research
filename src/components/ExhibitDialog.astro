@@ -1,0 +1,32 @@
+<dialog class="museum-dialog" id="exhibit-dialog" aria-labelledby="exhibit-dialog-title">
+  <header><span>Exhibit record</span><button id="exhibit-close" type="button" aria-label="Close exhibit">&times;</button></header>
+  <div class="dialog-body"><h2 id="exhibit-dialog-title"></h2><div id="exhibit-dialog-detail"></div></div>
+</dialog>
+<script>
+  const dialog=document.querySelector<HTMLDialogElement>('#exhibit-dialog');
+  const title=document.querySelector('#exhibit-dialog-title');
+  const body=document.querySelector('#exhibit-dialog-detail');
+  let previous:HTMLElement|null=null;
+  function showHash() {
+    let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+    const target=document.getElementById(id);
+    if(target instanceof HTMLDetailsElement){target.open=true}
+  }
+  showHash(); window.addEventListener('hashchange',showHash);
+  document.querySelectorAll<HTMLAnchorElement>('.exhibit-object[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dialog||!body||!title||typeof dialog.showModal!=='function')return;
+    const id=decodeURIComponent(link.hash.slice(1)),target=document.getElementById(id);
+    if(!(target instanceof HTMLDetailsElement))return;
+    const content=target.querySelector('.exhibit-detail');
+    if(!content)return;
+    e.preventDefault();previous=link;
+    title.textContent=target.querySelector('summary')?.textContent?.trim()??'Exhibit';
+    const clone=content.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    body.replaceChildren(clone);dialog.showModal();
+    document.querySelector<HTMLButtonElement>('#exhibit-close')?.focus();
+  }));
+  body?.addEventListener('click',e=>{if(e.target instanceof HTMLElement && e.target.closest('a[href]')){previous=null;dialog?.close()}});
+  document.querySelector('#exhibit-close')?.addEventListener('click',()=>dialog?.close());
+  dialog?.addEventListener('close',()=>previous?.focus());
+</script>
