@@ -1,10 +1,10 @@
 ---
 interface Item { name:string; href:string; art:string; label?:string; subtitle?:string }
-interface Props { title:string; kicker:string; hint?:string; items:Item[]; compact?:boolean; footer?:string; }
-const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Conceptual artwork · select to enter'}=Astro.props;
+interface Props { title:string; kicker:string; hint?:string; items:Item[]; compact?:boolean; footer?:string; heading?:"h1"|"h2"; }
+const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Conceptual artwork · select to enter',heading:Heading='h1'}=Astro.props;
 ---
 <section class:list={["museum",compact&&"compact"]} aria-label={title}>
-  <div class="museum-head"><div><p>{kicker}</p><h1>{title}</h1></div><span class="museum-hint">{hint}</span></div>
+  <div class="museum-head"><div><p>{kicker}</p><Heading>{title}</Heading></div><span class="museum-hint">{hint}</span></div>
   <div class:list={["museum-floor","items-"+items.length]}>
     {items.map((item,i)=>(
       <a class="exhibit-object" href={item.href}>
@@ -21,7 +21,7 @@ const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Concep
 .museum{min-height:calc(100svh - 105px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px 0 10px}
 .museum-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
 .museum-head p{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.museum-head h1{font:400 clamp(38px,5vw,69px)/.98 Georgia,serif;letter-spacing:-.05em;margin:7px 0}
+.museum-head :is(h1,h2){font:400 clamp(38px,5vw,69px)/.98 Georgia,serif;letter-spacing:-.05em;margin:7px 0}
 .museum-hint{max-width:220px;text-align:right;font-size:12px;color:var(--dim)}
 .museum-floor{flex:1;min-height:400px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:0 16px;background-color:#edf0e7;background-image:linear-gradient(#d5dace60 1px,transparent 1px),linear-gradient(90deg,#d5dace60 1px,transparent 1px),linear-gradient(145deg,#f6f7f0,#e0e6d9);background-size:76px 76px,76px 76px,100% 100%;border-radius:22px;border:1px solid #dce0d6;padding:12px 24px}
 .museum-floor.items-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -37,6 +37,6 @@ const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Concep
 .museum-caption{display:flex;justify-content:space-between;gap:14px;color:var(--dim);font-size:11px;border-bottom:1px solid var(--rule);padding-bottom:12px}
 .compact{min-height:0}
 .compact .museum-floor{min-height:330px}
-@media(max-width:760px){.museum{min-height:calc(100svh - 85px);padding:16px 0 10px;gap:14px}.museum-floor,.museum-floor.items-4,.museum-floor.items-5,.museum-floor.items-8{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;gap:0;min-height:0}.items-5 .exhibit-object,.items-5 .exhibit-object:nth-child(4){grid-column:auto}.items-5 .exhibit-object:nth-child(5){grid-column:1/-1;width:50%}.museum-head{align-items:flex-start}.museum-head h1{font-size:38px}.museum-hint{font-size:11px;max-width:120px}.exhibit-object{padding:6px 3px;gap:3px}.exhibit-object img,.items-2 .exhibit-object img,.items-4 .exhibit-object img,.items-8 .exhibit-object img{height:clamp(90px,13vh,125px)}.object-name{font-size:18px}.object-subtitle{font-size:10px}.object-number{font-size:9px}.museum-caption{font-size:10px}}
+@media(max-width:760px){.museum{min-height:calc(100svh - 85px);padding:16px 0 10px;gap:14px}.museum-floor,.museum-floor.items-4,.museum-floor.items-5,.museum-floor.items-8{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;gap:0;min-height:0}.items-5 .exhibit-object,.items-5 .exhibit-object:nth-child(4){grid-column:auto}.items-5 .exhibit-object:nth-child(5){grid-column:1/-1;width:50%}.museum-head{align-items:flex-start}.museum-head :is(h1,h2){font-size:38px}.museum-hint{font-size:11px;max-width:120px}.exhibit-object{padding:6px 3px;gap:3px}.exhibit-object img,.items-2 .exhibit-object img,.items-4 .exhibit-object img,.items-8 .exhibit-object img{height:clamp(90px,13vh,125px)}.object-name{font-size:18px}.object-subtitle{font-size:10px}.object-number{font-size:9px}.museum-caption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.exhibit-object,.exhibit-object img{transition:none}}
 </style>

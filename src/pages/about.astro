@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import MuseumGallery from '../components/MuseumGallery.astro';
 import ExhibitDialog from '../components/ExhibitDialog.astro';
+import { author } from '../data/author.mjs';
 
 const site = Astro.site ?? new URL('https://research-azure-omega.vercel.app');
 const profilePage = {
@@ -16,15 +17,22 @@ const profilePage = {
 const items=[{name:'In public',href:'#public',art:'globe',subtitle:'Open evidence'},{name:'Bruno Chikeka',href:'#profile',art:'portrait',subtitle:'Systems research'},{name:'Score-kept',href:'#score',art:'epistemics',subtitle:'Locked predictions'},{name:'Named',href:'#named',art:'frameworks',subtitle:'Contestable frameworks'}];
 ---
 <Base title="About Bruno Chikeka" description="Bruno Chikeka — systems-oriented technologist researching AI infrastructure, agentic systems, and governance." jsonLd={profilePage}>
-<div class="wrap"><MuseumGallery title="The practice." kicker="Room 06 / About" hint="Select a commitment or the profile." items={items}/>
+<div class="wrap">
+<section class="author-banner" aria-labelledby="author-name">
+  <figure><img src="/portrait.jpg" alt="Portrait of Bruno Chikeka" width="300" height="300"/></figure>
+  <div><p class="mono author-kicker">THE RESEARCHER / AUTHOR</p><h1 id="author-name">{author.name}</h1><p class="author-bio">{author.bio}</p>
+  <nav id="author-links" class="author-links" aria-label="Bruno Chikeka public profiles">{author.socials.map(s=><a href={s.href}><span>{s.label}</span><b>{s.handle}</b><i aria-hidden="true">→</i></a>)}</nav>
+  </div>
+</section>
+<MuseumGallery title="The practice." kicker="Room 06 / About" hint="Select a research commitment." items={items} compact={true} heading="h2"/>
 <section class="about-records" aria-label="Profile and commitments">
 <details class="record-disclosure" id="profile"><summary>Bruno Chikeka</summary><div class="exhibit-detail"><img class="profile" src="/portrait.jpg" alt="Bruno Chikeka in a tuxedo, at a lectern before the bound Parliamentary Debates." width="300" height="300"/>
           <p>I study how technology, institutions, incentives, and culture interact — AI infrastructure, agentic systems, and governance, with an eye on <b>Africa and Alberta</b>. The two places aren't a coincidence: one has demand and a financing gap, the other has energy and a grid, and both face the same question about whether to rent capability or own it.</p>
           <p>The practice runs on three commitments. The work is <b>done in public</b>. The predictions are <b>score-kept</b> — locked probabilities, written falsifiers, scored when reality lands. And the frameworks are <b>named</b>, so they can be argued with and, when they fail, retired without quietly disappearing.</p>
           <p>I'm less interested in being right than in being <b>auditable</b> — in making it cheap enough to be wrong that admitting it stops being a cost. That's the whole point of the <a class="accent" href="/ledger">ledger</a>, and its rules are <a class="accent" href="/methodology">published and versioned</a>.</p>
-        <p>Practice: Systems research · Since 2024 · AI infrastructure and agents · Africa and Alberta · Score-kept method</p><p><a href="https://x.com/Chikeka">@Chikeka</a></p></div></details>
+        <p>Practice: Systems research · Since 2024 · AI infrastructure and agents · Africa and Alberta · Score-kept method</p><p><a href="#author-links">Public profile links</a></p></div></details>
 <details class="record-disclosure" id="public"><summary>In public</summary><div class="exhibit-detail"><p>The reasoning, the predictions, and the source all live in the open. If it can't be checked, it doesn't count.</p></div></details>
 <details class="record-disclosure" id="score"><summary>Score-kept</summary><div class="exhibit-detail"><p>Every claim locks a probability and a falsifier the moment it's stated, and is scored when reality lands. Original commitments are retained and corrections appended.</p><p><a href="/ledger">Open the ledger</a> · <a href="/methodology">Published rules</a></p></div></details>
 <details class="record-disclosure" id="named"><summary>Named</summary><div class="exhibit-detail"><p>Frameworks get names so they can be cited and contested — and, when they fail, retired in public as worked examples.</p><a href="/frameworks">Explore the named canon</a></div></details>
 </section><ExhibitDialog/></div></Base>
-<style>.about-records{padding:25px 0}.profile{max-width:100%;height:auto;margin:0 0 18px;display:block}.exhibit-detail p{margin-bottom:15px}</style>
+<style>.author-banner{display:grid;grid-template-columns:minmax(180px,310px) 1fr;gap:clamp(22px,5vw,70px);align-items:center;padding:38px 0;border-bottom:1px solid var(--rule);margin-bottom:20px}.author-banner figure{margin:0;padding:14px;background:linear-gradient(145deg,#eef1e8,#dce4d7);border-radius:15px;border:1px solid var(--rule)}.author-banner figure img{display:block;width:100%;height:auto;border-radius:8px}.author-kicker{font-size:11px;color:var(--accent);letter-spacing:.12em}.author-banner h1{font:400 clamp(40px,6vw,78px)/1 Georgia,serif;letter-spacing:-.05em;margin:10px 0}.author-bio{max-width:830px;line-height:1.65;font-size:16px}.author-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0 0}.author-links a{display:grid;grid-template-columns:1fr auto;gap:4px;padding:10px 12px;border:1px solid var(--rule);text-decoration:none;background:#f6f6ef;color:var(--ink);font-size:13px}.author-links a span{font-size:10px;color:var(--accent);text-transform:uppercase;grid-column:1}.author-links a b{grid-column:1;font-weight:400}.author-links a i{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent);font-style:normal}.author-links a:hover{border-color:var(--accent)}@media(max-width:760px){.author-banner{grid-template-columns:1fr;padding:22px 0;gap:15px}.author-banner figure{width:155px;padding:7px}.author-bio{font-size:15px}.author-links a{padding:9px}.author-links a b{font-size:12px}}.about-records{padding:25px 0}.profile{max-width:100%;height:auto;margin:0 0 18px;display:block}.exhibit-detail p{margin-bottom:15px}</style>

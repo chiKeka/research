@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects } from '../data/projects.mjs';
+import { projects, programmeAtlas } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:programmeAtlas.id,name:programmeAtlas.name,href:programmeAtlas.publicUrl,art:programmeAtlas.art,medium:"Interactive" as const,subtitle:programmeAtlas.subtitle,description:programmeAtlas.text,sourceUrl:programmeAtlas.researchUrl,status:"Frozen partial public evidence, separate fictional simulation; not validated causal prediction."},
   { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario, not a measured estimate or forecast.' },
   gradient,
   consentHorizon,
@@ -50,7 +51,7 @@ export const concepts = [
   { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'Dated, public snapshot; check provenance and date on the atlas, not a live feed.' },
 ];
 export const frameworkRecords = frameworks.map((f,index)=>({...f,href:'/frameworks#framework-'+index}));
-export const projectRecords = projects.map(p=>({name:p.name,description:p.text,href:'/projects#'+p.id,...('publicUrl' in p?{sourceUrl:p.publicUrl}:{}),...('repoUrl' in p?{repoUrl:p.repoUrl}:{})}));
+export const projectRecords = projects.map(p=>({name:p.name,description:p.text,category:p.category,status:p.type,visualUrl:'/exhibits/'+p.art+'.svg',href:'/projects#'+p.id,...(p.publicUrl?{sourceUrl:p.publicUrl}:{}),...(p.repoUrl?{repoUrl:p.repoUrl}:{}),...(p.researchUrl?{researchUrl:p.researchUrl}:{}),...(p.extraLinks?{extraLinks:p.extraLinks}:{})}));
 export async function writingRecords(){
   const posts=(await getCollection('writing')).filter(w=>w.data.published!==false).sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
   return posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:'Essay',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url}));

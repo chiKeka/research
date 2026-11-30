@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { author } from '../data/author.mjs';
 
 interface Props {
   title?: string;
@@ -42,12 +43,11 @@ const baseGraph = [
   {
     '@type': 'Person',
     '@id': `${site.origin}/#person`,
-    name: 'Bruno Chikeka',
+    name: author.name,
     url: site.origin,
     image: `${site.origin}/portrait.jpg`,
     jobTitle: 'Systems-oriented technologist',
-    description:
-      'Bruno Chikeka is a systems-oriented technologist researching AI infrastructure, agentic systems, and governance, with a public, score-kept prediction ledger.',
+    description: author.bio,
     knowsAbout: [
       'AI infrastructure',
       'Agentic systems',
@@ -56,12 +56,7 @@ const baseGraph = [
       'Forecasting',
       'Public epistemics',
     ],
-    worksFor: { '@type': 'Organization', name: 'Afrigent' },
-    sameAs: [
-      'https://x.com/Chikeka',
-      'https://github.com/chiKeka',
-      'https://www.linkedin.com/in/bruno-chikeka',
-    ],
+    sameAs: author.socials.map(s=>s.href),
   },
 ];
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -121,7 +116,7 @@ const year = new Date().getFullYear();
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site">
       <div class="museum-top">
-        <a class="museum-brand" href="/">CHIKEKA <b>/ Research</b></a>
+        <a class="museum-brand" href="/" aria-label="Bruno Chikeka research collection">CHIKEKA <b>/ Research</b></a>
         <span class="museum-location">{title ?? 'Collection / entrance'}</span>
         <div class="museum-nav">
           {path !== '/' && <a class="museum-home" href="/">Collection</a>}
@@ -138,13 +133,13 @@ const year = new Date().getFullYear();
 
     <footer class="site">
       <div class="wrap foot">
-        <span>© {year} Bruno Chikeka · built in the open</span>
+        <span>© {year} <a href="/about">Bruno Chikeka</a> · built in the open</span>
         <div class="footlinks">
           <a href="https://github.com/chiKeka/research">Source</a>
           <a href="https://github.com/chiKeka/ledger">Ledger repo</a>
           <a href="/reference">Reference</a>
           <a href="/rss.xml">RSS</a>
-          <a href="https://x.com/Chikeka">@Chikeka</a>
+          <a href="/about#author-links">Author links</a>
         </div>
       </div>
     </footer>

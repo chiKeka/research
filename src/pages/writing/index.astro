@@ -6,5 +6,5 @@ const posts=await writingRecords();
 const items=[{...sand,label:'FILM & REFLECTION'},...posts.map(p=>({...p,label:p.platform?.toUpperCase()??'ESSAY',subtitle:p.date}))];
 ---
 <Base title="Writing" description="Films, essays and posts on AI infrastructure, agentic systems, and governance — published in the open.">
-<div class="wrap"><MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/><p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a></p></div>
+<div class="wrap"><MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/><p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a> <a class="btn line" href="https://chikeka.substack.com/archive">Substack writing archive ↗</a></p></div>
 </Base>
