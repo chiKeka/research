@@ -1,0 +1,19 @@
+{
+  "version": "decision-lab-reference/v1",
+  "files": {
+    "src/data/lab-validation.mjs": "697b8407b329eb847eecfee32344e05fc87463643826f3a8ea6b696a4bb1f6de",
+    "src/data/temporal-fixtures.mjs": "adc02df1325310fa930f8761281bb5723322429616a4dd8b2b2707d65cd95418",
+    "src/lib/appraisal-model.mjs": "7194cdc54497a6cea4684ed0fb34f84443352b9c42e388b1ddac3c08cc9e882a",
+    "src/lib/capital-needs-model.mjs": "fd7b973a7a6613578a2d3e9475103e4345a56b4d4a687e6cafd688f11935c2ef",
+    "src/lib/completion-model.mjs": "51f7584d75d8602f941b0573c0c952423a3169c6c595718535c1e27b7497e52e",
+    "src/lib/employment-model.mjs": "467825106b431bdc045ac41efc85f8fe4d417e8ac5d3ff810940b990657aa3d6",
+    "src/lib/evidence-arithmetic.mjs": "201ca8d3e96bcd10008deb7260ba40657d99d008a2fe8163eaeb9fbd3b7a8f15",
+    "src/lib/lab-validation.mjs": "6be12076f98cc04f6e1479b8a5364bb1793e11be4e85e276f231bbed3f8effce",
+    "src/lib/schedule-model.mjs": "7c6c2e72237db409cac0f73e83ee57426260090b2d8796941509f0280c84fcfc",
+    "src/lib/temporal-studies.mjs": "66e6d78c6352156d8c7510562cbd545de9844722049861b207866b09e7c67098",
+    "src/lib/vfm-model.mjs": "43553ad13f8a4213524304dca61afe2558509a94ab032af3e1e5bd1a8c7e8271",
+    "src/lib/workforce-model.mjs": "c731d095bf1292b371048b7d3edbe0c4d4460b561cd5b9e1a882dc9268d1a7c0",
+    "src/pages/laboratory/temporal-validation.json.ts": "ac865dbad10205cb67fad3810c220c101ad416fb1897d7438b1274e22a7c0b98",
+    "src/pages/laboratory/validation.json.ts": "605469abdb445e33ed3abf3c7b79ee2a8372cf0b79a2f86c98afac971340551a"
+  }
+}

@@ -67,6 +67,7 @@ export const majorRoutes = [
   { name:'Major Programme Decision Laboratory',href:'/laboratory',description:'Interactive educational decision scenarios and evidence across the lifecycle.'},
   { name:'Decision Laboratory validation record',href:'/laboratory/validation',description:'Source-backed numerical benchmark checks and evidence limits for seven tools. Download the reproducible evidence at /laboratory/validation.json.'},
   { name:'Decision Laboratory temporal experiments',href:'/laboratory/temporal-validation',description:'Two limited retrospective temporal baseline comparisons, frozen source extracts, mixed/failed results and boundaries; no prospective certification.'},
+  { name:'Decision Laboratory validation pipeline',href:'/laboratory/validation-pipeline',description:'Versioned read-only source discovery, frozen forecasts, integrity gates and reviewed candidate evidence; workflow receipts are separate from the static page.'},
   { name:'Research agenda',href:'/research',description:'Four published research lines.'},
   { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},

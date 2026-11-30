@@ -1,0 +1,70 @@
+name: Decision Laboratory validation
+
+on:
+  schedule:
+    # Monthly discovery, plus weekly each March for the expected DfE release.
+    - cron: '20 14 1 * *'
+    - cron: '35 14 * 3 1'
+  # Initial release, admitted freeze/protocol changes or reference engine drift.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/decision-validation.yml'
+      - 'scripts/lib/decision-validation.mjs'
+      - 'scripts/lib/nyc-validation-probe.mjs'
+      - 'scripts/run-decision-validation.mjs'
+      - 'validation/scap-active.json'
+      - 'validation/scap-*-input.csv'
+      - 'validation/scap-*-freeze.json'
+      - 'validation/reference-lock.json'
+      - 'src/data/lab-validation.mjs'
+      - 'src/data/temporal-fixtures.mjs'
+      - 'src/lib/appraisal-model.mjs'
+      - 'src/lib/capital-needs-model.mjs'
+      - 'src/lib/completion-model.mjs'
+      - 'src/lib/employment-model.mjs'
+      - 'src/lib/evidence-arithmetic.mjs'
+      - 'src/lib/lab-validation.mjs'
+      - 'src/lib/schedule-model.mjs'
+      - 'src/lib/temporal-studies.mjs'
+      - 'src/lib/vfm-model.mjs'
+      - 'src/lib/workforce-model.mjs'
+      - 'src/pages/laboratory/temporal-validation.json.ts'
+      - 'src/pages/laboratory/validation.json.ts'
+      - 'test/decision-validation.test.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: decision-laboratory-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    # Standard hosted Linux runner in this public repository; do not use larger
+    # runners, external paid APIs, dependency cache, secrets or repo writes.
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify frozen protocol, model and offline regression tests
+        run: node --test test/*.test.mjs
+      - name: Run read-only public outcome discovery and candidate evaluation
+        run: node scripts/run-decision-validation.mjs --live --out "$RUNNER_TEMP/decision-validation"
+      - name: Preserve read-only candidate evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: decision-validation-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/decision-validation/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 6
