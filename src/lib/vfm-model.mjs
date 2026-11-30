@@ -1,25 +1,39 @@
 // Independent educational public-fiscal comparison. All money inputs are base-year millions.
 // Cash flows use year-end nominal units; one common nominal discount rate.
-export const METHOD_NAMES={dbb:'Design–Bid–Build',db:'Design–Build',cm:'Construction Management',p3:'P3 / DBFM'};
+// Contract families describe responsibilities, not nationally standardized rates or outcomes.
+// The cash-flow engine distinguishes direct public funding from availability-funded private capital.
+export const METHOD_PROFILES={
+ dbb:{name:'Design–Bid–Build (DBB)',family:'Separate design and construction',note:'The owner procures design and construction separately. Calibrate actual construction contract pricing, risk allocation and retained interface risk.'},
+ db:{name:'Design–Build (DB)',family:'Integrated design and construction',note:'A design-builder undertakes design and construction. Price, accountability and transfer depend on the signed contract.'},
+ cm:{name:'Construction Management (agency/adviser)',family:'Owner contracts construction',note:'The manager advises the owner; construction contracts remain separate. Include manager fees in base or oversight costs once.'},
+ cmr:{name:'Construction Management at risk / as constructor',family:'Manager as constructor',note:'The manager takes construction responsibility, potentially under a cost-plus or guaranteed-maximum-price mechanism. Actual caps and exceptions matter.'},
+ epc:{name:'EPC / turnkey',family:'Engineering, procurement and construction',note:'This profile models a publicly funded integrated contract. Turnkey scope, guarantees, fixed-price terms and financing must be checked; the name alone does not allocate risk.'},
+ pdb:{name:'Progressive Design–Build',family:'Early collaboration / later price agreement',note:'Design-builder engaged before the final scope and price are settled. Model actual agreement and expected public exposure rather than assuming any savings.'},
+ ipd:{name:'Integrated Project Delivery (IPD)',family:'Multiparty collaborative delivery',note:'Parties can share incentives, risk and reward under a multiparty agreement. The model uses expected public cost and risk shares; it does not reproduce a specific gain/pain pool.'},
+ alliance:{name:'Alliance / target-cost',family:'Collaborative or target-cost arrangements',note:'Collaborative delivery and target-cost payment structures vary. Use evidence-based expected public cost and risk shares; shared management does not imply risk transfer.'},
+ custom:{name:'Custom public-funded profile',family:'User-calibrated comparator',note:'Use for locally defined direct public-funded arrangements not captured by the named families. Record your contract assumptions and scope.'},
+ p3:{name:'P3 / PPP (government-pays)',family:'Availability-funded private capital',note:'Capital is privately financed and recovered through modelled government-funded fixed recovery; include equivalent lifecycle public costs. No user-pays or demand-risk revenues.'}
+};
+export const METHOD_NAMES=Object.fromEntries(Object.entries(METHOD_PROFILES).map(([id,p])=>[id,p.name]));
+export const PPP_SCOPE={dbfm:'Availability-based DBFM',dbfom:'Availability-based DBFOM'};
 export const COMPONENTS=['capital','serviceCapital','operations','renewals','oversight','retained','transferred'];
+const neutral={capital:100,operations:100,renewals:100,procurement:1,monitoring:.4,constructionRetention:90,operationRetention:100,riskPrice:100};
 export const DEFAULT={
+ baseYear:2026,currency:'CU',pppScope:'dbfm',
  capex:120,buildYears:3,operateYears:25,operations:2.2,renewal:8,renewalEvery:10,inflation:2,discount:5,
  debtShare:70,debtRate:6,equityRate:10,constructionProb:25,constructionImpact:30,operationProb:15,operationImpact:0.8,
- methods:{
-  dbb:{capital:100,operations:100,renewals:100,procurement:1,monitoring:.4,constructionRetention:90,operationRetention:100,riskPrice:100},
-  db:{capital:100,operations:100,renewals:100,procurement:1.2,monitoring:.4,constructionRetention:60,operationRetention:100,riskPrice:100},
-  cm:{capital:100,operations:100,renewals:100,procurement:1.3,monitoring:.4,constructionRetention:80,operationRetention:100,riskPrice:100},
-  p3:{capital:100,operations:100,renewals:100,procurement:2,monitoring:.6,constructionRetention:30,operationRetention:40,riskPrice:110}
- }
+ methods:Object.fromEntries(Object.keys(METHOD_PROFILES).map(id=>[id,id==='p3'?{capital:100,operations:100,renewals:100,procurement:2,monitoring:.6,constructionRetention:30,operationRetention:40,riskPrice:110}:{...neutral}]))
 };
 export const GLOBAL_FIELDS={
- capex:[0,1000000],buildYears:[1,10,true],operateYears:[1,50,true],operations:[0,1000000],renewal:[0,1000000],renewalEvery:[1,50,true],
+ baseYear:[1900,2200,true],capex:[0,1000000],buildYears:[1,10,true],operateYears:[1,50,true],operations:[0,1000000],renewal:[0,1000000],renewalEvery:[1,50,true],
  inflation:[-5,15],discount:[0,25],debtShare:[0,100],debtRate:[0,30],equityRate:[0,30],
  constructionProb:[0,100],constructionImpact:[0,1000000],operationProb:[0,100],operationImpact:[0,1000000]
 };
 export const METHOD_FIELDS={capital:[0,300],operations:[0,300],renewals:[0,300],procurement:[0,1000000],monitoring:[0,1000000],constructionRetention:[0,100],operationRetention:[0,100],riskPrice:[0,300]};
 const clone=x=>JSON.parse(JSON.stringify(x));
 export function validate(input){
+ if(typeof input.currency!=='string'||! /^[A-Za-z0-9][A-Za-z0-9 _]{0,11}$/.test(input.currency))throw new RangeError('Invalid currency unit');
+ if(!Object.hasOwn(PPP_SCOPE,input.pppScope))throw new RangeError('Invalid government-pays PPP scope');
  const check=(v,[min,max,integer])=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v));
  for(const [k,r] of Object.entries(GLOBAL_FIELDS))if(!check(input[k],r))throw new RangeError('Invalid '+k);
  for(const m of Object.keys(METHOD_NAMES))for(const [k,r] of Object.entries(METHOD_FIELDS))if(!check(input.methods?.[m]?.[k],r))throw new RangeError('Invalid '+m+' '+k);
@@ -73,7 +87,7 @@ export function calculate(input){
   const nominalTotal=rows.reduce((a,r)=>a+r.total,0);
   methods[id]={npv,npvBy,rows,nominalTotal,financing:isP3?{base:financeBase,transferredConstructionRisk:financeRisk}:null};
  }
- return {methods,years:H,constructionYears:B,operatingYears:T};
+ return {methods,years:H,constructionYears:B,operatingYears:T,baseYear:input.baseYear,currency:input.currency,pppScope:input.pppScope};
 }
 export const gap=(result,comparator)=>result.methods[comparator].npv-result.methods.p3.npv;
 export function sensitivity(input,comparator){
