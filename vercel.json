@@ -17,6 +17,50 @@
       ],
       "destination": "https://brunochikeka.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/",
+      "permanent": false
+    },
+    {
+      "source": "/:page(about|concepts|frameworks|laboratory|ledger|methodology|projects|reference|research|writing)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/:page",
+      "permanent": false
+    },
+    {
+      "source": "/laboratory/:page(temporal-validation|validation-pipeline|validation)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/laboratory/:page",
+      "permanent": false
+    },
+    {
+      "source": "/:section(concepts|ledger|writing)/:slug([A-Za-z0-9_-]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/:section/:slug",
+      "permanent": false
     }
   ]
 }
