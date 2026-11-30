@@ -65,6 +65,7 @@ export async function writingRecords(){
 }
 export const majorRoutes = [
   { name:'Major Programme Decision Laboratory',href:'/laboratory',description:'Interactive educational decision scenarios and evidence across the lifecycle.'},
+  { name:'Decision Laboratory validation record',href:'/laboratory/validation',description:'Source-backed numerical benchmark checks and evidence limits for seven tools. Download the reproducible evidence at /laboratory/validation.json.'},
   { name:'Research agenda',href:'/research',description:'Four published research lines.'},
   { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},

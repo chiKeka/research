@@ -1,3 +1,4 @@
+import {discountValue,comparePresentCosts} from './evidence-arithmetic.mjs';
 // Independent educational public-fiscal comparison. All money inputs are base-year millions.
 // Cash flows use year-end nominal units; one common nominal discount rate.
 // Contract families describe responsibilities, not nationally standardized rates or outcomes.
@@ -49,7 +50,7 @@ export function calculate(input){
  validate(input);
  const B=input.buildYears,T=input.operateYears,H=B+T, inf=input.inflation/100, disc=input.discount/100, ds=input.debtShare/100, dr=input.debtRate/100, er=input.equityRate/100;
  const escalate=(x,t)=>x*Math.pow(1+inf,t);
- const discount=(x,t)=>x/Math.pow(1+disc,t);
+ const discount=(x,t)=>discountValue(x,disc,t);
  const riskBuild=input.constructionProb/100*input.constructionImpact;
  const riskOperate=input.operationProb/100*input.operationImpact;
  const finance=draws=>{
@@ -89,7 +90,7 @@ export function calculate(input){
  }
  return {methods,years:H,constructionYears:B,operatingYears:T,baseYear:input.baseYear,currency:input.currency,pppScope:input.pppScope};
 }
-export const gap=(result,comparator)=>result.methods[comparator].npv-result.methods.p3.npv;
+export const gap=(result,comparator)=>comparePresentCosts(result.methods[comparator].npv,result.methods.p3.npv).gap;
 export function sensitivity(input,comparator){
  /** @type {Array<[string,string,(a:any)=>void,(a:any)=>void]>} */
  const specs=[

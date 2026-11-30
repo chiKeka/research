@@ -80,7 +80,7 @@ const additional = [
   {href:'/reference',label:'Research reference'},
   {href:'https://ledger-eosin-ten.vercel.app/observatory.html',label:'Ledger observatory ↗'},
 ];
-const isCurrent = (href:string) => href==='/laboratory' ? path==='/laboratory'||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
+const isCurrent = (href:string) => href==='/laboratory' ? (path==='/laboratory'||path.startsWith('/laboratory/'))||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
 const year = new Date().getFullYear();
 ---
 

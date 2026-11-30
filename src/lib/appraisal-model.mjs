@@ -1,3 +1,4 @@
+import {discountValue,economicFromPresentValues} from './evidence-arithmetic.mjs';
 // Clean-room illustrative economics and fiscal cashflow; explicitly separate perspectives.
 export const defaults={years:20,discount:4,capital:80,operation:3,renewal:15,renewalYear:12,benefit:12,realization:80,delay:2,ramp:3,fiscalCapital:60,fiscalOperation:4,fiscalRenewal:8,fiscalRenewalYear:12,fiscalReceipt:1.5,fiscalInflation:2,annualBudget:12,yearZeroBudget:70};
 const num=(v,min,max)=>{if(!Number.isFinite(v)||v<min||v>max)throw Error('Use finite values within the stated input ranges.');return v};
@@ -9,11 +10,11 @@ export function calculateAppraisal(i){
   const records=Array.from({length:years+1},(_,year)=>{
    const cost=year===0?capital:operation+(year===renewalYear?renewal:0);
    const realization=year>delay?Math.min(1,(year-delay)/ramp)*factor:0;
-   const grossBenefit=benefit*realization,df=(1+discount)**-year;
-   return {year,cost,benefit:grossBenefit,realization,pvCost:cost*df,pvBenefit:grossBenefit*df};
+   const grossBenefit=benefit*realization;
+   return {year,cost,benefit:grossBenefit,realization,pvCost:discountValue(cost,discount,year),pvBenefit:discountValue(grossBenefit,discount,year)};
   });
   const pvCost=records.reduce((s,r)=>s+r.pvCost,0),pvBenefit=records.reduce((s,r)=>s+r.pvBenefit,0);
-  return {records,pvCost,pvBenefit,npv:pvBenefit-pvCost,bcr:pvCost>0?pvBenefit/pvCost:null};
+  return {records,...economicFromPresentValues(pvBenefit,pvCost)};
  };
  const economic=run(realization);
  const sensitivity=[0.5,1,1.5].map(f=>{const x=run(Math.min(1.5,realization*f));return {factor:Math.min(1.5,realization*f),npv:x.npv,bcr:x.bcr}});
