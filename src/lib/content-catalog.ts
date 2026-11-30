@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject, scheduleProject } from '../data/projects.mjs';
+import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject, scheduleProject, appraisalProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:appraisalProject.id,name:appraisalProject.name,href:appraisalProject.publicUrl,art:appraisalProject.art,medium:"Interactive" as const,subtitle:appraisalProject.subtitle,description:appraisalProject.text,sourceUrl:appraisalProject.researchUrl,status:"Distinct economic and fiscal scenarios with separate procurement screen; not a full appraisal or formal valuation."},
   {id:scheduleProject.id,name:scheduleProject.name,href:scheduleProject.publicUrl,art:scheduleProject.art,medium:"Interactive" as const,subtitle:scheduleProject.subtitle,description:scheduleProject.text,sourceUrl:scheduleProject.researchUrl,status:"Fixed fictional exhibition; deterministic precedence accounting, not actual project risk or prediction."},
   {id:capitalNeedsProject.id,name:capitalNeedsProject.name,href:capitalNeedsProject.publicUrl,art:capitalNeedsProject.art,medium:"Interactive" as const,subtitle:capitalNeedsProject.subtitle,description:capitalNeedsProject.text,sourceUrl:capitalNeedsProject.researchUrl,status:"Synthetic capacity/budget scenario and transparent weighted greedy allocation; not an optimal or official portfolio."},
   {id:completionProject.id,name:completionProject.name,href:completionProject.publicUrl,art:completionProject.art,medium:"Interactive" as const,subtitle:completionProject.subtitle,description:completionProject.text,sourceUrl:completionProject.researchUrl,status:"User-supplied or fictional reference class; empirically derived thresholds and descriptive holdout diagnostics, not calibrated predictions."},
