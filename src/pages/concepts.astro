@@ -1,15 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-import MuseumGallery from '../components/MuseumGallery.astro';
-import { concepts } from '../lib/content-catalog';
-const items=concepts.map(c=>({name:c.name,href:c.href,art:c.art,label:c.medium.toUpperCase(),subtitle:c.subtitle}));
+import {concepts} from '../lib/content-catalog';
+import {labStages} from '../data/lab.mjs';
+const labPaths=new Set(labStages.flatMap(s=>s.tools.map(t=>t.href)).filter(p=>p.startsWith('/concepts/')));
+const tools=concepts.filter(c=>labPaths.has(c.href));
+const stories=concepts.filter(c=>!labPaths.has(c.href)&&c.id!=='forecast-atlas'&&c.id!=='programme-atlas');
+const evidence=concepts.filter(c=>['forecast-atlas','programme-atlas'].includes(c.id));
+const groups=[
+ {id:'stories',number:'01',title:'Ideas & explanations',desc:'Film, diagrams and conceptual interactions.',items:stories},
+ {id:'tools',number:'02',title:'Decision scenarios',desc:'Independent educational models with locally editable assumptions.',items:tools},
+ {id:'evidence',number:'03',title:'Evidence explorations',desc:'Dated public records and source-grounded exploration.',items:evidence}
+];
 const site=Astro.site!;
 const jsonLd={'@type':'CollectionPage',name:'Concept collection',url:new URL('/concepts',site).href,mainEntity:{'@type':'ItemList',itemListElement:concepts.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,url:new URL(c.href,site).href}))}};
 ---
 <Base title="Concepts" description="Explore public research concepts through films, conceptual diagrams, interactive models and data." jsonLd={jsonLd}>
-<div class="wrap">
-  <MuseumGallery title="Ideas, made visible." kicker="The concept collection" hint="Watch, explore, or inspect an exhibit." items={items} footer="Film · Image · Interactive · Data"/>
-  <div class="collection-links"><a class="btn line" href="/writing">Reading room →</a><a class="btn line" href="/reference">Research reference →</a></div>
+<div class="wrap ideas">
+<header><p class="eyebrow">Collection / Visual ideas</p><h1>Ideas, made visible.</h1><p>Watch, explore or inspect an exhibit. {concepts.length} visual concepts.</p></header>
+<nav class="group-nav" aria-label="Concept collection categories">{groups.map(g=><a href={'#'+g.id}><span>{g.title}</span><b>{g.items.length}</b></a>)}</nav>
+{groups.map(g=><section class="group" id={g.id}><div class="group-head"><div><p class="eyebrow">ROOM {g.number}</p><h2>{g.title}</h2><p>{g.desc}</p></div>{g.id==='tools'&&<a class="btn line" href="/laboratory">Decision lab journey →</a>}{g.id==='stories'&&<a class="btn line" href="/writing">Reading room →</a>}</div><div class:list={['concept-grid',g.id==='stories'&&'story-grid']}>{g.items.map(c=><a href={c.href} class:list={['concept',c.id==='sand-as-a-stakeholder'&&'featured-film']}><div class="art"><img src={c.medium==='Film'?c.poster:'/exhibits/'+c.art+'.svg'} alt="" width="300" height="210" loading="lazy"/>{c.medium==='Film'&&<span class="play" aria-hidden="true"></span>}</div><div><p class="eyebrow">{c.medium}</p><h3>{c.name}</h3><p>{c.subtitle}</p></div><span aria-hidden="true" class="arrow">→</span></a>)}</div></section>)}
+<p class="end"><a class="btn line" href="/frameworks">Framework canon →</a><a class="btn line" href="/reference">Research reference →</a></p>
 </div>
 </Base>
-<style>.collection-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 30px}</style>
+<style>
+.ideas{padding-block:22px 40px}header h1{font:400 clamp(44px,6vw,78px)/.98 Georgia,serif;letter-spacing:-.045em;margin:10px 0}header p:not(.eyebrow){font-size:14px;color:var(--dim)}.eyebrow{font:700 10px Arial,sans-serif;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}.group-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.group-nav a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 13px;background:#e7ece1;border:1px solid var(--rule);border-radius:7px;font-size:13px}.group-nav b{font-weight:400;color:var(--accent)}.group-nav a:hover{border-color:var(--accent)}.group{padding:21px 0 28px;border-bottom:1px solid var(--rule);scroll-margin-top:130px}.group-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}.group-head h2{font:400 clamp(28px,3.5vw,45px) Georgia,serif;letter-spacing:-.035em;margin:6px 0}.group-head p:not(.eyebrow){font-size:12px;color:var(--dim)}.concept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.concept{min-width:0;padding:12px;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--rule);border-radius:10px;background:linear-gradient(145deg,#f7f7ef,#e3e9dd)}.concept:hover,.concept:focus-visible{border-color:var(--accent);background:#f8f9f2}.art{position:relative;width:100%;display:flex;align-items:center;justify-content:center}.art img{width:min(100%,260px);object-fit:contain;height:155px;transition:transform .25s}.concept:hover img{transform:translateY(-4px)}.concept h3{font:400 clamp(20px,2vw,28px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:5px 0}.concept p:not(.eyebrow){font-size:12px;color:var(--dim)}.arrow{position:absolute;right:9px;bottom:9px;color:var(--accent)}.featured-film{grid-column:span 2;grid-row:span 2;align-self:stretch;display:flex;justify-content:center;border-color:var(--rule2);padding:16px}.featured-film .art img{width:100%;height:auto;max-height:290px;object-fit:cover;border-radius:7px}.featured-film h3{font-size:clamp(25px,3.2vw,40px)}.play{position:absolute;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#315bb8e8;color:#fff;font-size:19px;box-shadow:0 3px 14px #24353233}.play::after{content:"";border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}.end{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+@media(max-width:760px){.ideas{padding-block:16px 25px}header h1{font-size:44px}.group-nav{grid-template-columns:1fr;gap:5px;margin:13px 0}.group-nav a{padding:8px 10px;font-size:12px}.group-head{flex-direction:column;align-items:start}.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.concept{padding:9px 5px;gap:5px}.art img{height:100px}.concept h3{font-size:19px}.concept p:not(.eyebrow){font-size:10px}.featured-film{grid-column:1/-1;grid-row:auto;padding:10px}.featured-film h3{font-size:30px}.featured-film .art img{max-height:190px}.arrow{right:5px;bottom:4px}}
+</style>

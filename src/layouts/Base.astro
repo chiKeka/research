@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { author } from '../data/author.mjs';
+import {labStages} from '../data/lab.mjs';
 
 interface Props {
   title?: string;
@@ -63,21 +64,23 @@ const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...extra] };
 const jsonLdString = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
+const labPaths = new Set(labStages.flatMap(s=>s.tools.map(t=>t.href)).filter(p=>p.startsWith('/concepts/')));
 const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/research', label: 'Research' },
-  { href: '/laboratory', label: 'Decision laboratory' },
-  { href: '/concepts', label: 'Concept collection' },
-  { href: '/writing', label: 'Writing' },
-  { href: '/reference', label: 'Research reference' },
-  { href: '/ledger', label: 'Forecast atlas (mirror)' },
-  { href: '/frameworks', label: 'Frameworks' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
-  { href: '/methodology', label: 'Methodology' },
+  {href:'/laboratory',label:'Decision lab',short:'Lab'},
+  {href:'/research',label:'Research',short:'Research'},
+  {href:'/concepts',label:'Ideas',short:'Ideas'},
+  {href:'/projects',label:'Applied work',short:'Work'},
+  {href:'/ledger',label:'Evidence',short:'Evidence'},
+  {href:'/about',label:'About',short:'About'},
 ];
-const isCurrent = (href: string) =>
-  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+const additional = [
+  {href:'/frameworks',label:'Framework canon'},
+  {href:'/writing',label:'Reading room'},
+  {href:'/methodology',label:'Methodology'},
+  {href:'/reference',label:'Research reference'},
+  {href:'https://ledger-eosin-ten.vercel.app/observatory.html',label:'Ledger observatory ↗'},
+];
+const isCurrent = (href:string) => href==='/laboratory' ? path==='/laboratory'||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
 const year = new Date().getFullYear();
 ---
 
@@ -117,15 +120,13 @@ const year = new Date().getFullYear();
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site">
       <div class="museum-top">
-        <a class="museum-brand" href="/" aria-label="Bruno Chikeka research collection">CHIKEKA <b>/ Research</b></a>
-        <span class="museum-location">{title ?? 'Collection / entrance'}</span>
-        <div class="museum-nav">
-          {path !== '/' && <a class="museum-home" href="/">Collection</a>}
-          <a class="museum-ledger" href="https://ledger-eosin-ten.vercel.app/observatory.html">Ledger</a>
-          <details class="museum-menu"><summary>Explore</summary><nav aria-label="Site navigation">
-            {nav.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
-          </nav></details>
-        </div>
+        <a class="museum-brand" href="/" aria-label="Bruno Chikeka research collection" aria-current={path==='/'?'page':undefined}>CHIKEKA <b>/ Research</b></a>
+        <nav class="museum-primary" aria-label="Primary navigation">
+          {nav.map(n=><a href={n.href} class:list={[n.href==='/laboratory'&&'primary-lab',isCurrent(n.href)&&'selected']} aria-current={isCurrent(n.href)?'page':undefined}><span class="wide-label">{n.label}</span><span class="short-label" aria-hidden="true">{n.short}</span></a>)}
+        </nav>
+        <details class="museum-menu"><summary>More <span aria-hidden="true">▾</span></summary><nav aria-label="More research navigation">
+          {additional.map(n=><a href={n.href} aria-current={isCurrent(n.href)?'page':undefined}>{n.label}</a>)}
+        </nav></details>
       </div>
     </header>
     <main id="main-content">

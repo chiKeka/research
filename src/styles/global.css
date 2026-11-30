@@ -214,3 +214,20 @@ footer.site{border-top:1px solid var(--rule);padding:16px 0 24px}
 .museum-dialog ul{padding-left:20px}
 @media(max-width:760px){.wrap{padding:0 16px}.museum-top{padding:12px 16px}.museum-brand{font-size:14px}.museum-location{display:none}.museum-nav{gap:5px;font-size:11px}.museum-nav>a,.museum-menu>summary{padding:6px 7px}.museum-dialog .dialog-body{padding:20px 22px 35px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Persistent room wayfinding, separate from the catalogue. */
+html{scroll-padding-top:110px}
+.museum-top{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.museum-primary{display:flex;gap:5px;justify-content:center;align-items:center;min-width:0}
+.museum-primary a{font-size:13px;padding:8px 10px;border-radius:5px;white-space:nowrap;text-align:center;line-height:1.4;border:1px solid transparent}
+.museum-primary a:hover,.museum-primary a.selected{background:#e4eadf;border-color:var(--rule);color:var(--accent)}
+.museum-primary a.primary-lab{color:var(--accent);font-weight:700;border-color:var(--rule2)}
+.museum-primary a.primary-lab.selected{background:var(--accent);border-color:var(--accent);color:#fff}
+.museum-primary .short-label{display:none}
+.museum-menu{font-size:13px;justify-self:end}
+.museum-menu summary{padding:8px 12px;border-radius:5px;white-space:nowrap}
+.museum-menu nav{min-width:205px;z-index:2}
+.museum-menu nav a{line-height:1.45}
+@media(max-width:900px){.museum-top{gap:10px}.museum-primary a{font-size:12px;padding:7px 6px}}
+@media(max-width:760px){html{scroll-padding-top:130px}.museum-top{grid-template-columns:1fr auto;row-gap:7px;padding:9px 12px 5px}.museum-brand{font-size:15px}.museum-primary{grid-column:1/-1;grid-row:2;gap:1px;justify-content:space-between;width:100%}.museum-primary a{flex:1;min-width:0;padding:8px 3px;font-size:11px}.museum-primary .wide-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.museum-primary .short-label{display:inline}.museum-menu{grid-column:2;grid-row:1;font-size:12px}.museum-menu summary{padding:6px 9px}.museum-menu nav{min-width:190px}}
+@media(max-width:760px){.museum-primary a{min-height:40px;display:grid;place-items:center}.museum-menu summary{min-height:36px;display:flex;align-items:center;gap:5px}.museum-primary .wide-label{left:0}}
