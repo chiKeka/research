@@ -5,5 +5,18 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "^www\\.brunochikeka\\.com$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/:path*",
+      "permanent": true
+    }
+  ]
 }

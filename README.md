@@ -41,9 +41,10 @@ The site is fully static, so any host works. Configs are included:
   `base: '/<repo>'` in `astro.config.mjs` and add a Pages deploy workflow at the
   repo root.
 
-The canonical origin is set in `astro.config.mjs` (`site:`). It currently points
-at the live Vercel host; repoint it to a custom domain once DNS is attached, and
-the canonical tags, sitemap, and RSS URLs follow automatically.
+The canonical origin is set in `astro.config.mjs` (`site:`) to
+https://brunochikeka.com. Canonical tags, sitemap, and RSS URLs follow it.
+The `www` host redirects to the same paths on the apex; the original Vercel
+host remains available for previously shared references.
 
 ## Data sources (sanitization rules)
 
