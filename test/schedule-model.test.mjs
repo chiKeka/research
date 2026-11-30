@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculateSchedule,defaults} from '../src/lib/schedule-model.mjs';
+const input=p=>({...structuredClone(defaults),...p});
+test('parallel exhibition hand case: finish 14, edit has 1 week float, direct 60 + 28',()=>{const r=calculateSchedule(input({revisionWeeks:0}));assert.equal(r.baseline.finish,14);assert.equal(r.baseline.records[2].slack,1);assert.equal(r.baseline.direct,60);assert.equal(r.baseline.total,88);assert.equal(r.extraCost,0)});
+test('sequential variant finish 17 and same direct cost',()=>{const r=calculateSchedule(input({sequence:'serial',revisionWeeks:0}));assert.equal(r.baseline.finish,17);assert.equal(r.baseline.direct,60);assert.equal(r.baseline.total,94);assert.ok(r.baseline.records.every(x=>x.critical))});
+test('two week design revision costs 8 direct plus 4 overhead',()=>{const r=calculateSchedule(input({}));assert.equal(r.extraTime,2);assert.equal(r.extraDirect,8);assert.equal(r.extraOverhead,4);assert.equal(r.extraCost,12)});
+test('parallel pathway absorbs revision while spare time remains',()=>{const d=input({revisionWeeks:2});d.values[2].duration=8;const r=calculateSchedule(d);assert.equal(r.extraTime,0);assert.equal(r.extraCost,8);assert.equal(r.scenario.records[1].slack,2)});
+test('zero-duration and zero-cost example valid',()=>{const r=calculateSchedule(input({revisionWeeks:0,overhead:0,values:defaults.values.map(()=>({duration:0,cost:0}))}));assert.equal(r.scenario.total,0);assert.equal(r.scenario.finish,0)});
+test('reject invalid and out-of-range settings',()=>{for(const p of [{revisionWeeks:-1},{overhead:NaN},{sequence:'custom'},{values:[]}])assert.throws(()=>calculateSchedule(input(p)))});

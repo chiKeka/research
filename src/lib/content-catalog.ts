@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
-import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject } from '../data/projects.mjs';
+import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject, scheduleProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
   const index = frameworks.findIndex(f => f.name === name);
@@ -41,6 +41,7 @@ export const adaptationLag = {
 };
 export const concepts = [
   sand,
+  {id:scheduleProject.id,name:scheduleProject.name,href:scheduleProject.publicUrl,art:scheduleProject.art,medium:"Interactive" as const,subtitle:scheduleProject.subtitle,description:scheduleProject.text,sourceUrl:scheduleProject.researchUrl,status:"Fixed fictional exhibition; deterministic precedence accounting, not actual project risk or prediction."},
   {id:capitalNeedsProject.id,name:capitalNeedsProject.name,href:capitalNeedsProject.publicUrl,art:capitalNeedsProject.art,medium:"Interactive" as const,subtitle:capitalNeedsProject.subtitle,description:capitalNeedsProject.text,sourceUrl:capitalNeedsProject.researchUrl,status:"Synthetic capacity/budget scenario and transparent weighted greedy allocation; not an optimal or official portfolio."},
   {id:completionProject.id,name:completionProject.name,href:completionProject.publicUrl,art:completionProject.art,medium:"Interactive" as const,subtitle:completionProject.subtitle,description:completionProject.text,sourceUrl:completionProject.researchUrl,status:"User-supplied or fictional reference class; empirically derived thresholds and descriptive holdout diagnostics, not calibrated predictions."},
   {id:employmentProject.id,name:employmentProject.name,href:employmentProject.publicUrl,art:employmentProject.art,medium:"Interactive" as const,subtitle:employmentProject.subtitle,description:employmentProject.text,sourceUrl:employmentProject.researchUrl,status:"Conditional gross job-years using user coefficients; no measured employment effect."},
