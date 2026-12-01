@@ -17,7 +17,7 @@ export const author = {
     {period:'Mar 2016 – Feb 2023',title:'Dangote Refinery',role:'Planning lead',place:'Nigeria',description:'Systems planning across engineering and delivery disciplines on a major infrastructure programme.',art:'rail-atlas'},
   ],
   voluntary:{role:'Voluntary Director',organization:'Acentrium Ltd/Gte',description:'Nonprofit work advancing AI capability.'},
-  contact:{email:'Bruno.Chikeka.MMPM24@said.oxford.edu',mailto:'mailto:Bruno.Chikeka.MMPM24@said.oxford.edu',professionalChannel:'LinkedIn professional messaging'},
+  contact:{email:'mchikeka@yahoo.com',mailto:'mailto:mchikeka@yahoo.com',professionalChannel:'LinkedIn professional messaging'},
   socials:[
     {label:'X / Twitter',handle:'@Chikeka',href:'https://x.com/Chikeka'},
     {label:'LinkedIn',handle:'Bruno Chikeka',href:'https://www.linkedin.com/in/brunochikeka/'},
