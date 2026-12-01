@@ -11,5 +11,5 @@ export const externalWriting = [
   {name:'Governance for a Complex Civilization',date:'2025-12-30',href:'https://chikeka.substack.com/p/governance-for-a-complex-civilization',description:'Coordination protocols, epistemic infrastructure and governance.',line:'governance'},
 ];
 export const archivedMedia = [
-  {name:'Develop Africa Podcast — launch announcement',href:'https://www.linkedin.com/posts/develop-africa-podcast_the-develop-africa-podcastcohosted-by-activity-7296681188314734592-sBCw',description:'The publisher identified Bruno Chikeka as a co-host of its inaugural episode. Archive link; ongoing activity is not asserted.',medium:'Podcast launch announcement'},
+  {name:'Develop Africa Podcast: launch announcement',href:'https://www.linkedin.com/posts/develop-africa-podcast_the-develop-africa-podcastcohosted-by-activity-7296681188314734592-sBCw',description:'The publisher identified Bruno Chikeka as a co-host of its inaugural episode. This is an archived announcement; current activity has not been verified.',medium:'Podcast launch announcement'},
 ];

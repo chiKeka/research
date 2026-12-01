@@ -7,8 +7,8 @@ const tools=concepts.filter(c=>labPaths.has(c.href));
 const stories=concepts.filter(c=>!labPaths.has(c.href)&&c.id!=='forecast-atlas'&&c.id!=='programme-atlas');
 const evidence=concepts.filter(c=>['forecast-atlas','programme-atlas'].includes(c.id));
 const groups=[
- {id:'stories',number:'01',title:'Ideas & explanations',desc:'Film, diagrams and conceptual interactions.',items:stories},
- {id:'tools',number:'02',title:'Decision scenarios',desc:'Independent educational models with locally editable assumptions.',items:tools},
+ {id:'stories',number:'01',title:'Ideas & explanations',desc:'Films, diagrams and interactive explanations.',items:stories},
+ {id:'tools',number:'02',title:'Decision scenarios',desc:'Educational models with assumptions you can change.',items:tools},
  {id:'evidence',number:'03',title:'Evidence explorations',desc:'Dated public records and source-grounded exploration.',items:evidence}
 ];
 const site=Astro.site!;
@@ -16,7 +16,7 @@ const jsonLd={'@type':'CollectionPage',name:'Concept collection',url:new URL('/c
 ---
 <Base title="Concepts" description="Explore public research concepts through films, conceptual diagrams, interactive models and data." jsonLd={jsonLd}>
 <div class="wrap ideas">
-<header><p class="eyebrow">Collection / Visual ideas</p><h1>Ideas, made visible.</h1><p>Watch, explore or inspect an exhibit. {concepts.length} visual concepts.</p></header>
+<header><p class="eyebrow">Collection / Visual ideas</p><h1>Ideas, made visible.</h1><p>Explore {concepts.length} concepts through videos, illustrations and interactive tools.</p></header>
 <nav class="group-nav" aria-label="Concept collection categories">{groups.map(g=><a href={'#'+g.id}><span>{g.title}</span><b>{g.items.length}</b></a>)}</nav>
 {groups.map(g=><section class="group" id={g.id}><div class="group-head"><div><p class="eyebrow">ROOM {g.number}</p><h2>{g.title}</h2><p>{g.desc}</p></div>{g.id==='tools'&&<a class="btn line" href="/laboratory">Decision lab journey →</a>}{g.id==='stories'&&<a class="btn line" href="/writing">Reading room →</a>}</div><div class:list={['concept-grid',g.id==='stories'&&'story-grid']}>{g.items.map(c=><a href={c.href} class:list={['concept',c.id==='sand-as-a-stakeholder'&&'featured-film']}><div class="art"><img src={c.medium==='Film'?c.poster:'/exhibits/'+c.art+'.svg'} alt="" width="300" height="210" loading="lazy"/>{c.medium==='Film'&&<span class="play" aria-hidden="true"></span>}</div><div><p class="eyebrow">{c.medium}</p><h3>{c.name}</h3><p>{c.subtitle}</p></div><span aria-hidden="true" class="arrow">→</span></a>)}</div></section>)}
 <p class="end"><a class="btn line" href="/frameworks">Framework canon →</a><a class="btn line" href="/reference">Research reference →</a></p>

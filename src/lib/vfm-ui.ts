@@ -41,7 +41,7 @@ function renderBars(r:any,c:string){
  const g=gap(r,c),base=r.methods[c].npv,pct=base>0?100*g/base:null;
  byId('gap-value').textContent=signed(g)+'m';
  byId('cash-basis').textContent='Millions of '+r.currency+' · present value at end of '+r.baseYear+' (t = 0)';
- byId('gap-pct').textContent=pct===null?'Percent gap undefined (zero comparator)':signed(pct)+'% of conventional PV';
+ byId('gap-pct').textContent=pct===null?'Percentage gap unavailable (comparator is zero).':signed(pct)+'% of conventional PV';
  byId('gap-copy').textContent=Math.abs(g)<.0005?'The options have equal modelled fiscal costs.':g>0?'P3 has lower modelled fiscal cost.':'Conventional delivery has lower modelled fiscal cost.';
 }
 function renderCash(r:any,c:string){
@@ -62,7 +62,7 @@ function renderSensitivity(a:any,r:any,c:string){
  const base=gap(r,c),rows=sensitivity(a,c),box=byId('tornado');box.replaceChildren();const extent=Math.max(.001,...rows.flatMap(s=>[Math.abs(s.low-base),Math.abs(s.high-base)]));const coord=(x:number)=>50+50*(x-base)/extent;
  box.append(el('p','eyebrow','Baseline gap '+signed(base)+'m · center line'));
  for(const v of rows){const row=el('div','tornado-row'),label=el('div',undefined,v.label);label.append(el('small',undefined,v.change));const track=el('div','tornado-track'),mid=el('i','tornado-base');mid.style.left='50%';const band=el('div','tornado-band');const lo=Math.min(coord(v.low),coord(v.high)),hi=Math.max(coord(v.low),coord(v.high));band.style.left=lo+'%';band.style.width=(hi-lo)+'%';track.append(mid,band);track.setAttribute('aria-hidden','true');const values=el('span','tornado-ends',signed(v.low)+' / '+signed(v.high)+'m');values.title='Gap at lower / higher input';row.append(label,track,values);box.append(row)}
- const b=breakeven(a,c);byId('break-even').textContent=b.kind==='flat'?'Break-even capital factor: no sensitivity to base capital.':b.kind==='negative'?'Break-even: no nonnegative P3 capital factor gives parity.':b.value>300?'Break-even P3 base capital factor '+fmt(b.value,1)+'% (outside allowed range).':'Break-even P3 base capital factor '+fmt(b.value,1)+'% of shared base.';
+ const b=breakeven(a,c);byId('break-even').textContent=b.kind==='flat'?'Break-even capital factor: no sensitivity to base capital.':b.kind==='negative'?'Break-even: P3 cannot match comparator cost at a zero or positive capital factor.':b.value>300?'Break-even P3 base capital factor '+fmt(b.value,1)+'% (outside allowed range).':'Break-even P3 base capital factor '+fmt(b.value,1)+'% of shared base.';
 }
 function renderRisk(a:any,c:string){
  const box=byId('risk-bars');box.replaceChildren();

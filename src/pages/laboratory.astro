@@ -7,12 +7,12 @@ const ld={'@type':'CollectionPage',name:laboratory.name,description:laboratory.d
 <Base title={laboratory.name} description={laboratory.description} jsonLd={ld}>
 <div class="wrap lab">
 <a class="back" href="/">← Research collection</a>
-<header><div><p class="eyebrow">Interactive research / Decision laboratory</p><h1>Major Programme<br/>Decision Laboratory.</h1><p>From need to delivery to evidence. Explore each decision through a transparent scenario.</p></div><img src="/exhibits/laboratory.svg" alt="A conceptual map of connected decision stages" width="300" height="210"/></header>
+<header><div><p class="eyebrow">Interactive research / Decision laboratory</p><h1>Major Programme<br/>Decision Laboratory.</h1><p>Explore the decisions that shape a programme, from identifying needs to examining delivery and evidence.</p></div><img src="/exhibits/laboratory.svg" alt="A conceptual map of connected decision stages" width="300" height="210"/></header>
 <section class="journey" aria-label="Decision lifecycle">
  {labStages.map(s=><article class="stage" id={'stage-'+s.number}><p class="stage-number">STAGE {s.number}</p><img src={'/exhibits/'+s.art+'.svg'} alt="" width="180" height="126"/><h2>{s.name}</h2><p>{s.question}</p><nav aria-label={s.name}>{s.tools.map(t=><a href={t.href}><span>{t.name}</span><span aria-hidden="true">→</span></a>)}</nav></article>)}
 </section>
-<aside class="validation-link"><div><p class="eyebrow">Validation record / Public evidence</p><h2>How well do the tools hold up?</h2><p>Inspect reproduced numerical benchmarks and two retrospective temporal experiments. Sources and exact limits are disclosed; no prospective certification.</p></div><a class="btn solid" href="/laboratory/validation">Inspect validation →</a></aside>
-<p class="notice">Every interactive tool runs locally in your browser, uses clearly fictional defaults or user-supplied assumptions, and shows its limits and sources. This is an educational research collection, not a decision recommendation.</p>
+<aside class="validation-link"><div><p class="eyebrow">Validation record / Public evidence</p><h2>How well do the tools hold up?</h2><p>Inspect reproduced numerical benchmarks and two retrospective experiments, with sources and limits. None establishes prospective validation.</p></div><a class="btn solid" href="/laboratory/validation">Inspect validation →</a></aside>
+<p class="notice">The interactive Decision Laboratory calculators run in your browser with fictional defaults or your own assumptions. Each explains its method and sources. These educational tools are not decision recommendations.</p>
 <p class="links"><a class="btn line" href="/reference">Source & machine-readable reference</a><a class="btn line" href="/concepts">Explore the wider concept collection</a></p>
 </div>
 </Base>

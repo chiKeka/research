@@ -6,54 +6,54 @@ import InfrastructureModel from '../components/InfrastructureModel.astro';
 
 const entries = [
   {
-    id: 'infrastructure', no: 'No. 01 — Infrastructure', swatch: 'c-infra', meta: ['Active line'],
+    id: 'infrastructure', no: 'No. 01: Infrastructure', swatch: 'c-infra', meta: ['Active line'],
     name: 'AI Infrastructure & Sovereign Compute',
-    big: 'Where AI meets the physical layer — <b>energy, capital, and policy</b>. What it takes for a region like Alberta or a continent like Africa to own compute rather than rent it.',
-    body: 'The frontier is increasingly a question of who can site gigawatts, sign power agreements, and underwrite the capex — not who can write the model. That reframes AI strategy as an industrial and energy problem, and it changes who has leverage. Alberta has stranded gas and a grid; Africa has demand, demographics, and a financing gap. Both are case studies in the same question: rent, or own.',
-    qs: ["What's the minimum viable stack for sovereign compute in a mid-size economy?", 'When does owning beat renting on a 10-year horizon — and for whom?', 'Which policy levers actually move private capex into compute?'],
+    big: 'How energy, capital and policy shape the ability of regions and countries to own computing infrastructure rather than rent it.',
+    body: 'Building AI capability increasingly requires power, suitable sites, financing and agreements, as well as model development. This makes AI strategy an industrial and energy question. Alberta offers a perspective on energy and grid constraints, while African markets offer perspectives on demand, demographics and financing. Both raise the question of ownership versus access.',
+    qs: ["What is the minimum viable stack for sovereign compute in a mid-sized economy?", 'For whom does ownership become more advantageous than rental over a ten-year horizon?', 'Which policy measures encourage private investment in compute?'],
     tags: ['energy', 'capex', 'policy', 'Alberta', 'Africa'],
   },
   {
-    id: 'agents', no: 'No. 02 — Agents', swatch: 'c-agent', meta: ['Active line'],
+    id: 'agents', no: 'No. 02: Agents', swatch: 'c-agent', meta: ['Active line'],
     name: 'Agentic Systems',
-    big: 'The orchestration and trust primitives that let agents do real work — <b>loop engineering</b>, and the missing pieces between a demo and a system you can depend on.',
-    body: 'Most agent demos work once and never again. The gap between a clever loop and a dependable system is made of unglamorous primitives: verification, memory you can audit, escalation paths, and a way to know when the agent is wrong. I call the discipline of building those loops loop engineering — and I think it becomes a named job before 2028.',
-    qs: ['What are the missing trust primitives between a demo and production?', 'Do agent frameworks converge on a shared trust layer — or fragment?', 'What does a dependable agentic loop actually guarantee?'],
+    big: 'Loop engineering explores the orchestration and trust mechanisms needed to turn an agent demonstration into a dependable system.',
+    body: 'A successful demonstration does not establish reliable operation. Dependable systems need verification, auditable memory, escalation paths and ways to detect errors. I call the discipline of building these loops loop engineering, and expect it to emerge as a named role before 2028.',
+    qs: ['Which trust mechanisms are needed to move an agent from demonstration into production?', 'Will agent frameworks converge on a shared trust layer or fragment?', 'What can a dependable agentic loop guarantee?'],
     tags: ['orchestration', 'trust primitives', 'loop engineering', 'reliability'],
   },
   {
-    id: 'governance', no: 'No. 03 — Governance', swatch: 'c-gov', meta: ['Active line'],
+    id: 'governance', no: 'No. 03: Governance', swatch: 'c-gov', meta: ['Active line'],
     name: 'Governance & Knowledge Gradients',
-    big: 'Who controls capability, and how <b>knowledge gradients</b> form and close. Institutions, incentives, and the design layer that decides who AI actually serves.',
-    body: 'A knowledge gradient is the gap between those who can shape a system and those who can only use it. AI both steepens and flattens these gradients, depending on who designs the interface. Governance, here, is less about regulation in the abstract and more about the concrete design-layer choices that route capability toward — or away from — the people it claims to serve.',
-    qs: ['How do knowledge gradients form, and what closes them?', 'Which institutions are positioned to control frontier capability?', 'Where does the design layer decide who AI serves?'],
+    big: 'How institutions, incentives and design shape the distribution of capability, and how knowledge gradients form and close.',
+    body: 'A knowledge gradient is the gap between those who can shape a system and those who can only use it. AI can widen or narrow these gaps, depending on how interfaces are designed and governed. This line studies the design choices that determine who gains access to capability and who remains excluded.',
+    qs: ['How do knowledge gradients form, and what closes them?', 'Which institutions are positioned to control frontier capability?', 'Which design choices determine who benefits from AI?'],
     tags: ['institutions', 'incentives', 'design layer', 'access'],
   },
   {
-    id: 'epistemics', no: 'No. 04 — Epistemics', swatch: 'c-epi', meta: ['Active line'],
+    id: 'epistemics', no: 'No. 04: Epistemics', swatch: 'c-epi', meta: ['Active line'],
     name: 'Public Epistemics',
-    big: 'Reasoning you can audit — predicting in public with <b>locked probabilities</b>, scoring calibration, and naming the frameworks so they can be argued with and retired.',
-    body: 'This is the method made into a research line of its own. If the other lines produce claims, this one is about how those claims are made checkable: every prediction registered with a probability and a falsifier, scored when reality lands, calibration tracked over time. The point isn\'t to be right; it\'s to be auditable — and to make being wrong cheap enough to admit.',
-    qs: ['Can public calibration scoring change forecasting incentives?', "What's the right unit for a falsifiable claim about systems?", 'When should a named framework be retired rather than patched?'],
+    big: 'Public forecasting with locked probabilities, calibration scores and named frameworks that can be tested, debated and retired.',
+    body: 'This line focuses on making research claims testable. Each prediction is registered with a probability and conditions for falsification, then scored against observed outcomes. Calibration is tracked over time. The aim is to make the reasoning visible and corrections straightforward.',
+    qs: ['Can public calibration scoring change forecasting incentives?', "What is the right unit for a falsifiable claim about systems?", 'When should a named framework be retired rather than patched?'],
     tags: ['forecasting', 'calibration', 'falsifiers', 'the ledger'],
   },
 ];
 
 entries.push({
-  id:'major-programme-intelligence',no:'No. 05 — Major Programme Intelligence',swatch:'c-infra',meta:['Research in progress'],
+  id:'major-programme-intelligence',no:'No. 05: Major Programme Intelligence',swatch:'c-infra',meta:['Research in progress'],
   name:'Major Programme Intelligence',
-  big:'How can major programmes be represented through <b>explicit relationships, traceable evidence and conditional scenarios</b>?',
+  big:'How can major programmes be represented through explicit relationships, traceable evidence and conditional scenarios?',
   body:'Program Structural Intelligence (PSI) explores how public document passages can support typed, directed dependency representations. The Programme Atlas demonstrates partial public evidence; the Decision Laboratory offers separate educational scenarios and source-based validation. Neither establishes comprehensive coverage or validated causal prediction.',
   qs:['How can programme relationships be represented with auditable provenance?','Which structural assumptions remain unsupported or uncertain?','What can graph exploration and conditional scenarios establish, and what can they not?'],
   tags:['major programmes','dependency representation','graph exploration','evidence']
 });
 const items=entries.map((e,i)=>({name:['Infrastructure','Agentic systems','Governance','Public epistemics','Major Programme Intelligence'][i],href:'#'+e.id,art:['infra','agents','governance','epistemics','rail-atlas'][i],label:'LINE '+String(i+1).padStart(2,'0')}));
 ---
-<Base title="Research" description="A systems research agenda: AI infrastructure, agentic systems, governance, public epistemics, and major programme intelligence.">
+<Base title="Research" description="Five research lines: AI infrastructure, agentic systems, governance, public epistemics and major programme intelligence.">
 <div class="wrap">
-<MuseumGallery title="Five lines of inquiry." kicker="Room 01 / Research" hint="Choose a research object." items={items}/>
+<MuseumGallery title="Five lines of inquiry." kicker="Room 01 / Research" hint="Choose a research topic." items={items}/>
 <section aria-label="Research line records" class="records-fallback">
-{entries.map(e=><details class="record-disclosure" id={e.id}><summary>{e.name}</summary><div class="exhibit-detail"><p set:html={e.big}/><p>{e.body}</p><h3>Open questions</h3><ul>{e.qs.map(q=><li>{q}</li>)}</ul><div>{e.tags.map(t=><span class="tag">{t}</span>)}</div>{e.id==='infrastructure' && <p><a class="btn solid" href="/research#infrastructure-model">Explore the interactive mechanism</a> <a class="btn line" href="/projects#aiio-canada">AIIO Canada research</a></p>}{e.id==='major-programme-intelligence'&&<p><a href="/research/psi" class="btn solid">Explore the PSI method →</a> <a class="btn line" href="https://psi-programme-atlas.vercel.app">Explore Programme Atlas ↗</a> <a class="btn line" href="/laboratory">Decision Laboratory</a></p>}{e.id==='agents'&&<p><a href="https://chikeka.substack.com/p/universal-basic-compute-v2" class="btn line">Universal Basic Compute v2 ↗</a> <a href="https://chikeka.substack.com/p/gods-and-assistants" class="btn line">Gods and Assistants ↗</a></p>}{e.id==='governance'&&<p><a href="https://chikeka.substack.com/p/governance-for-a-complex-civilization" class="btn line">Governance for a Complex Civilization ↗</a> <a href="https://chikeka.substack.com/p/the-proximity-gradient" class="btn line">The Proximity Gradient ↗</a></p>}{e.id==='epistemics'&&<p><a href="/ledger" class="btn line">Open the prediction ledger</a></p>}</div></details>)}
+{entries.map(e=><details class="record-disclosure" id={e.id}><summary>{e.name}</summary><div class="exhibit-detail"><p>{e.big}</p><p>{e.body}</p><h3>Open questions</h3><ul>{e.qs.map(q=><li>{q}</li>)}</ul><div>{e.tags.map(t=><span class="tag">{t}</span>)}</div>{e.id==='infrastructure' && <p><a class="btn solid" href="/research#infrastructure-model">Explore the interactive mechanism</a> <a class="btn line" href="/projects#aiio-canada">AIIO Canada research</a></p>}{e.id==='major-programme-intelligence'&&<p><a href="/research/psi" class="btn solid">Explore the PSI method →</a> <a class="btn line" href="https://psi-programme-atlas.vercel.app">Explore Programme Atlas ↗</a> <a class="btn line" href="/laboratory">Decision Laboratory</a></p>}{e.id==='agents'&&<p><a href="https://chikeka.substack.com/p/universal-basic-compute-v2" class="btn line">Universal Basic Compute v2 ↗</a> <a href="https://chikeka.substack.com/p/gods-and-assistants" class="btn line">Gods and Assistants ↗</a></p>}{e.id==='governance'&&<p><a href="https://chikeka.substack.com/p/governance-for-a-complex-civilization" class="btn line">Governance for a Complex Civilization ↗</a> <a href="https://chikeka.substack.com/p/the-proximity-gradient" class="btn line">The Proximity Gradient ↗</a></p>}{e.id==='epistemics'&&<p><a href="/ledger" class="btn line">Open the prediction ledger</a></p>}</div></details>)}
 </section>
 <InfrastructureModel/>
 <ExhibitDialog/>

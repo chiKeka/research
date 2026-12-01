@@ -11,7 +11,7 @@ const framework = (name: string) => {
 
 export const sand = {
   id: 'sand-as-a-stakeholder', name: 'Sand as a Stakeholder', href: '/writing/sand-as-a-stakeholder',
-  art: 'sand', medium: 'Film' as const, subtitle: '6½ minute explainer',
+  art: 'sand', medium: 'Film' as const, subtitle: '6½-minute explainer',
   description: 'A personal reflection and AI-generated visual explainer about the hidden assumptions in stakeholder models for major programmes.',
   question: 'What happens when we treat sand as a stakeholder in a major programme?',
   summary: 'This classroom provocation challenges the assumptions behind familiar definitions of impact and stakeholders. The reflection explores four lenses: conscious and subconscious assumptions, education versus training, architectural versus execution-oriented thinking, and the context in which practitioners apply knowledge.',
@@ -56,7 +56,7 @@ export const concepts = [
   adaptationLag,
   { id:'infrastructure-stack', name:stack.name, href:stack.href, art:'stack', medium:'Interactive' as const, subtitle:'Physical · digital · cognitive',description:stack.description, sourceUrl:stack.href,status:'Conceptual framework; select its layers.' },
   { id:'universal-basic-compute', name:ubc.name, href:ubc.href, art:'intelligence', medium:'Interactive' as const, subtitle:'Raw · usable · effective',description:ubc.description,sourceUrl:ubc.href,status:'Conceptual framework; select its layers.' },
-  { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'Dated, public snapshot; check provenance and date on the atlas, not a live feed.' },
+  { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'A dated public snapshot, not a live feed. Check the atlas for provenance and date.' },
 ];
 export const frameworkRecords = frameworks.map((f,index)=>({...f,href:'/frameworks#framework-'+index}));
 export const projectRecords = projects.map(p=>({name:p.name,description:p.text,category:p.category,status:p.type,visualUrl:'/exhibits/'+p.art+'.svg',href:'/projects#'+p.id,...(p.publicUrl?{sourceUrl:p.publicUrl}:{}),...(p.repoUrl?{repoUrl:p.repoUrl}:{}),...(p.researchUrl?{researchUrl:p.researchUrl}:{}),...(p.extraLinks?{extraLinks:p.extraLinks}:{})}));
@@ -70,15 +70,15 @@ export async function writingRecords(){
 export const majorRoutes = [
   { name:'Major Programme Decision Laboratory',href:'/laboratory',description:'Interactive educational decision scenarios and evidence across the lifecycle.'},
   { name:'Decision Laboratory validation record',href:'/laboratory/validation',description:'Source-backed numerical benchmark checks and evidence limits for seven tools. Download the reproducible evidence at /laboratory/validation.json.'},
-  { name:'Decision Laboratory temporal experiments',href:'/laboratory/temporal-validation',description:'Two limited retrospective temporal baseline comparisons, frozen source extracts, mixed/failed results and boundaries; no prospective certification.'},
+  { name:'Decision Laboratory temporal experiments',href:'/laboratory/temporal-validation',description:'Two retrospective experiments using frozen source extracts, with mixed results and explicit limits. Neither establishes prospective validation.'},
   { name:'Decision Laboratory validation pipeline',href:'/laboratory/validation-pipeline',description:'Versioned read-only source discovery, frozen forecasts, integrity gates and reviewed candidate evidence; workflow receipts are separate from the static page.'},
   { name:'Research agenda',href:'/research',description:'Five research lines, including Major Programme Intelligence.'},
-  { name:'Program Structural Intelligence method',href:'/research/psi',description:'Proposed public-document workflow, civil infrastructure case explorations and explicit evidence limits; no causal validation.'},
+  { name:'Program Structural Intelligence method',href:'/research/psi',description:'A proposed workflow using public documents, civil infrastructure case explorations and explicit evidence limits. Causal validation has not been established.'},
   { name:'Public CV',href:'/about/cv',description:'Concise professional profile, qualifications and selected research.'},
-  { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
+  { name:'Framework canon',href:'/frameworks',description:'Published conceptual frameworks, organised by research domain.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},
   { name:'Concept collection',href:'/concepts',description:'Visual explainers, interactive models and public data.'},
-  { name:'Writing',href:'/writing',description:'Public essays, social posts and personal reflection film.'},
+  { name:'Writing',href:'/writing',description:'Public essays, social posts and a personal reflection film.'},
   { name:'Methodology',href:'/methodology',description:'Public forecasting and scoring rules.'},
   { name:'Forecast atlas',href:'/ledger',description:'Dated mirror of the canonical public prediction ledger.'},
   { name:'About',href:'/about',description:'Bruno Chikeka and his research practice.'},

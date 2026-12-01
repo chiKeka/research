@@ -23,7 +23,7 @@ const desc = claim.claim.length > 155 ? claim.claim.slice(0, 152) + '…' : clai
 const scored = brier !== null;
 ---
 
-<Base title={truncate(claim.claim, 70)} description={desc} tagline="● One record · corrections appended">
+<Base title={truncate(claim.claim, 70)} description={desc} tagline="One forecast, with appended corrections">
   <div class="wrap">
     <section class="page-intro" style="padding-bottom:30px">
       <div class="kicker"><a class="accent" href="/ledger">← The prediction ledger</a></div>
@@ -37,15 +37,15 @@ const scored = brier !== null;
           <div class="commit-prob"><strong>{p}%</strong><span>Locked probability</span></div>
           <div class="prob-track" aria-label={'Locked probability '+p+'%'}><i style={'width:'+p+'%'}></i></div>
           <div class="prob-scale"><span>0%</span><span>100%</span></div>
-          <p><b>Resolve by:</b> {claim.resolve_by}</p><p><b>Written test:</b> {claim.update_test}</p>
+          <p><b>Resolve by:</b> {claim.resolve_by}</p><p><b>Resolution test:</b> {claim.update_test}</p>
           {['resolved','unresolvable'].includes(claim.status) && !isInvalid(claim) && !isWithdrawn(claim) && <p><b>Outcome:</b> {(claim.resolution?.outcome || 'resolved').toUpperCase()}</p>}
-          {isInvalid(claim) && <p><b>Invalidated</b> · not scored</p>}
+          {isInvalid(claim) && <p><b>Invalidated</b> (not scored)</p>}
         </section>
 
         <div class="prose">
           {claim.confidence_rationale && (<><h2>Why this probability</h2><p>{claim.confidence_rationale}</p></>)}
-          {claim.grounding && (<><h2>Grounding</h2><p>{claim.grounding}</p></>)}
-          {isWithdrawn(claim) && claim.withdrawal && (<><h2>Withdrawal · not scored</h2><p>{fmtDate(claim.withdrawal.date)} · {claim.withdrawal.reason}</p></>)}
+          {claim.grounding && (<><h2>Supporting context</h2><p>{claim.grounding}</p></>)}
+          {isWithdrawn(claim) && claim.withdrawal && (<><h2>Withdrawal (not scored)</h2><p>{fmtDate(claim.withdrawal.date)} · {claim.withdrawal.reason}</p></>)}
           {isInvalid(claim) && claim.validity?.reason && (<><h2>Why it was invalidated</h2><p>{claim.validity.reason}</p></>)}
           {['resolved','unresolvable'].includes(claim.status) && !isInvalid(claim) && !isWithdrawn(claim) && claim.resolution && (
             <>
@@ -81,7 +81,7 @@ const scored = brier !== null;
           {Array.isArray(claim.related_to) && claim.related_to.length > 0 && (
             <>
               <h2>Related claims</h2>
-              <ul>{claim.related_to.map((r) => (<li><a href={`/ledger/${r.id}`}>{r.id}</a> · {r.relation}{r.note && <span> — {r.note}</span>}</li>))}</ul>
+              <ul>{claim.related_to.map((r) => (<li><a href={`/ledger/${r.id}`}>{r.id}</a> · {r.relation}{r.note && <span>: {r.note}</span>}</li>))}</ul>
             </>
           )}
           <hr />
