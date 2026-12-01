@@ -6,8 +6,10 @@ import { externalWriting, archivedMedia } from '../src/data/writing.mjs';
 import { projects } from '../src/data/projects.mjs';
 
 test('public author records accurately qualify the Oxford degree and omit private contact details', () => {
-  assert.match(author.bio,/completing the MSc.*dissertation has been submitted.*result is pending/i);
-  assert.match(author.educationStatus,/completing MSc.*dissertation submitted, result pending/i);
+  assert.match(author.bio,/completing the MSc in Major Programme Management at Saïd Business School, University of Oxford\./i);
+  assert.equal(author.educationStatus,'Completing MSc in Major Programme Management at Saïd Business School, University of Oxford.');
+  assert.equal(author.credentials.find(c=>c.name==='MSc Major Programme Management').status,'Completing');
+  assert.doesNotMatch(JSON.stringify(author),/dissertation|result pending|result is pending/i);
   assert.equal(author.name,'Bruno Chikeka');
   assert.equal(author.socials.find(s=>s.label==='LinkedIn').href,'https://www.linkedin.com/in/brunochikeka/');
   assert.deepEqual(author.credentials.filter(c=>c.name==='PMP'||c.name==='CompTIA Project+').map(c=>c.name),['PMP','CompTIA Project+']);
