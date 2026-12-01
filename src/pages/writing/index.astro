@@ -6,7 +6,7 @@ import { sand, writingRecords } from '../../lib/content-catalog';
 const posts=await writingRecords();
 const items=[{...sand,label:'FILM & REFLECTION'},...posts.map(p=>({...p,label:p.platform?.toUpperCase()+' · '+p.medium.toUpperCase(),subtitle:p.date+(p.external?' · source date':' · UTC')}))];
 ---
-<Base title="Writing" description="Films, essays and posts on AI infrastructure, agentic systems, and governance — published in the open.">
+<Base title="Writing" description="Public films, essays and posts on AI infrastructure, agentic systems and governance.">
 <div class="wrap"><MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/><p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a> <a class="btn line" href="https://chikeka.substack.com/archive">Substack writing archive ↗</a></p><section class="archived-media"><h2>Archived public media</h2>{archivedMedia.map(m=><p><a href={m.href}>{m.name} ↗</a><br/><small>{m.description}</small></p>)}</section></div>
 </Base>
 

@@ -1,13 +1,13 @@
 ---
 // Interactive force-directed node graph: AI capability pulled on by the forces
 // that decide where it lands. Conceptual (no data wiring). Used on home + research.
-const { title = 'The system, mapped', hint = 'drag a node · the system pushes back' } = Astro.props;
+const { title = 'Systems map', hint = 'Drag a node to explore its relationships' } = Astro.props;
 ---
 
 <div class="mapwrap">
   <span class="maptitle">{title}</span>
   <canvas data-systems-map role="img"
-    aria-label="Systems map: AI capability at the centre, pulled on by five forces — institutions, incentives, infrastructure, culture, and sovereign compute."></canvas>
+    aria-label="Conceptual systems map showing AI capability and five connected forces: institutions, incentives, infrastructure, culture and sovereign compute."></canvas>
   <span class="maphint">{hint}</span>
 </div>
 

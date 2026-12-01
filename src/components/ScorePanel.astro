@@ -61,27 +61,26 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
 
 <section class="scorepanel">
   <div class="section-head">
-    <h2>Calibration &amp; score</h2>
+    <h2>Calibration and scoring</h2>
     <span class="small muted">computed at build time from the ledger</span>
   </div>
 
   <div class="score-grid">
     <div class="card pad">
-      <div class="l" style="margin-bottom:.5rem">Brier score · separate populations</div>
+      <div class="l" style="margin-bottom:.5rem">Brier score by population</div>
       <div class="brier-row">
         <div class="brier-cell">
           <div class="big-num">{twinBrier.mean === null ? '—' : twinBrier.mean.toFixed(3)}</div>
-          <div class="l">twin · {twinBrier.n} scored</div>
+          <div class="l">Twin · {twinBrier.n} scored</div>
         </div>
         <div class="brier-cell">
           <div class="big-num" style={`color:${BRUNO}`}>{brunoBrier.mean === null ? '—' : brunoBrier.mean.toFixed(3)}</div>
-          <div class="l">bruno · {brunoBrier.n} scored</div>
+          <div class="l">Bruno · {brunoBrier.n} scored</div>
         </div>
       </div>
       <p class="small muted" style="margin:.6rem 0 0">
-        Mean of (probability − outcome)² over resolved, still-valid claims, kept as
-        separate populations. Lower is better; 0.25 is the coin-flip line.{brier.n > 0 && brier.n < SMALL_SAMPLE
-          ? ` Early sample (n=${brier.n}) — read as directional, not settled.`
+        The Brier score is the mean of (probability − outcome)² for resolved, valid claims, computed separately for each population. Lower is better. A score of 0.25 is a fixed reference, not the actual coin-flip loss on partial outcomes.{brier.n > 0 && brier.n < SMALL_SAMPLE
+          ? ` Early sample (n=${brier.n}): interpret with caution.`
           : ''}
       </p>
     </div>
@@ -117,9 +116,9 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
         </svg>
       )}
       <div class="legend small muted">
-        <span><span class="dot" style={`background:${TWIN}`}></span>twin</span>
-        <span><span class="dot" style={`background:${BRUNO}`}></span>bruno</span>
-        <span><span class="dot ring"></span>refuted (hollow); partial (half opacity)</span>
+        <span><span class="dot" style={`background:${TWIN}`}></span>Twin</span>
+        <span><span class="dot" style={`background:${BRUNO}`}></span>Bruno</span>
+        <span><span class="dot ring"></span>Disconfirmed (hollow); partial (half opacity)</span>
       </div>
     </div>
 
@@ -143,11 +142,11 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
     </div>
 
     <div class="card pad">
-      <div class="l" style="margin-bottom:.5rem">Open claims by horizon (resolve-by)</div>
+      <div class="l" style="margin-bottom:.5rem">Open claims by resolution deadline</div>
       {horizon.length === 0 ? (
         <p class="small muted" style="margin:0">No dated open claims.</p>
       ) : (
-        <svg viewBox={`0 0 560 120`} class="chart" role="img" aria-label="Open claims by resolve-by month">
+        <svg viewBox={`0 0 560 120`} class="chart" role="img" aria-label="Open claims by resolution deadline month">
           {horizon.map((h, i) => {
             const bw = 560 / horizon.length;
             const pad = Math.min(5, bw * 0.18);
@@ -169,7 +168,7 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
 
   <div class="split-row">
     <div class="split">
-      <div class="l">Who committed it</div>
+      <div class="l">Claims by contributor</div>
       {byWho.map((s) => (
         <div class="bar-line">
           <span class="bk">{s.k}</span>
@@ -179,7 +178,7 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
       ))}
     </div>
     <div class="split">
-      <div class="l">Open by frame</div>
+      <div class="l">Open claims by frame</div>
       {byFrame.map((s) => (
         <div class="bar-line">
           <span class="bk">{frameLabel(s.k)}</span>
@@ -189,7 +188,7 @@ const frameLabel = (k) => (k === 'in' ? 'Worldview' : k === 'out' ? 'World' : k)
       ))}
     </div>
     <div class="split">
-      <div class="l">Open by tier</div>
+      <div class="l">Open claims by tier</div>
       {byTier.map((s) => (
         <div class="bar-line">
           <span class="bk">{s.k}</span>

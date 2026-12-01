@@ -27,7 +27,7 @@ test('curated Substack entries are distinct dated source links; media remains qu
     assert.equal(new URL(w.href).hostname,'chikeka.substack.com');
     assert.ok(w.description.length>10);
   }
-  assert.match(archivedMedia[0].description,/ongoing activity is not asserted/);
+  assert.match(archivedMedia[0].description,/current activity has not been verified/);
 });
 
 test('unverified concepts remain distinguishable from public code and deployed services', () => {
@@ -59,15 +59,15 @@ test('public CV file is a PDF and PSI method retains explicit non-validation bou
 
 test('project catalogue preserves material limits while concept and code labels carry status',()=>{
   const checks=[
-    ['programme-atlas',/frozen partial evidence.*schematic positions.*fictional simulations.*not forecasts or validated causal prediction/i],
+    ['programme-atlas',/partial, frozen document sample.*Positions are schematic.*fictional simulations.*not forecasts or validated causal prediction/i],
     ['p3-vfm',/synthetic defaults.*not a full value-for-money assessment.*official procurement decision.*investment recommendation/i],
     ['workforce-capacity',/fictional baseline.*not calibrated staffing forecasts/i],
     ['capital-employment-impact',/conditional gross job-years.*not permanent or net jobs/i],
-    ['project-completion-forecast',/fictional records.*not calibrated probabilities or critical-path forecasts/i],
-    ['capital-needs',/fictional inputs.*not optimal or official rankings/i],
+    ['project-completion-forecast',/fictional records.*not provide calibrated probabilities or critical-path forecasts/i],
+    ['capital-needs',/Inputs are fictional.*not optimal or official rankings/i],
     ['schedule-interdependencies',/fixed fictional.*deterministic illustration/i],
-    ['project-appraisal',/fictional inputs.*rather than full appraisal or formal valuation/i],
-    ['aiio-canada',/scenario outputs, not forecasts/i],
+    ['project-appraisal',/fictional inputs.*not a full appraisal or formal valuation/i],
+    ['aiio-canada',/Outputs are scenarios, not forecasts/i],
     ['programme-world-model',/static research overview.*unpublished.*no trained or empirically calibrated forecasting model/i],
     ['alberta-tax-agent',/not professional tax advice/i],
     ['competition-checker',/not legal advice/i],
@@ -78,4 +78,15 @@ test('project catalogue preserves material limits while concept and code labels 
   assert.match(ref,/Interactive exhibit above/);
   const catalog=readFileSync(new URL('../src/lib/content-catalog.ts',import.meta.url),'utf8');
   assert.match(catalog,/description:programmeAtlas.text,sourceUrl:programmeAtlas.researchUrl,status:programmeAtlas.type/);
+});
+
+
+test('research and About practice prose avoids unnecessary emphasis and preserves navigation',()=>{
+  const research=readFileSync(new URL('../src/pages/research.astro',import.meta.url),'utf8');
+  assert.doesNotMatch(research,/—|<b>|set:html=\{e.big\}/);
+  const about=readFileSync(new URL('../src/pages/about.astro',import.meta.url),'utf8');
+  const practice=about.slice(about.indexOf('<section class="about-records"'),about.indexOf('<ExhibitDialog/>'));
+  assert.match(practice,/I study the relationship between technology, institutions, incentives and culture/);
+  assert.doesNotMatch(practice,/—|<b>/);
+  for(const href of ['/ledger','/methodology','#author-links'])assert.ok(practice.includes(`href="${href}"`));
 });

@@ -29,11 +29,11 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteName = 'Bruno Chikeka — Research';
+const siteName = 'Bruno Chikeka: Research';
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
 const desc =
   description ??
-  'Systems-oriented technology research: AI infrastructure, institutions, and a public, score-kept prediction ledger.';
+  'Research on AI infrastructure, institutions and major programmes, with a public prediction ledger.';
 
 const site = Astro.site ?? new URL('https://brunochikeka.com');
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -124,7 +124,7 @@ const year = new Date().getFullYear();
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <link rel="alternate" type="application/rss+xml" title="Bruno Chikeka — Writing" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Bruno Chikeka: Writing" href="/rss.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={jsonLdString} is:inline />
@@ -148,14 +148,14 @@ const year = new Date().getFullYear();
 
     <footer class="site">
       <div class="wrap foot">
-        <span>© {year} <a href="/about">Bruno Chikeka</a> · built in the open</span>
+        <span>© {year} <a href="/about">Bruno Chikeka</a> · Open research</span>
         <div class="footlinks">
           <a href="https://github.com/chiKeka/research">Source</a>
-          <a href="https://github.com/chiKeka/ledger">Ledger repo</a>
+          <a href="https://github.com/chiKeka/ledger">Ledger repository</a>
           <a href="/laboratory">Decision lab</a>
           <a href="/reference">Reference</a>
           <a href="/rss.xml">RSS</a>
-          <a href="/about#author-links">Author links</a>
+          <a href="/about#author-links">Public profiles</a>
           <a href="https://developers.cloudflare.com/web-analytics/about/">Performance analytics ↗</a>
         </div>
       </div>

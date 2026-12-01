@@ -7,9 +7,9 @@ export async function GET(context) {
     .sort((a, b) => (b.data.date || '').localeCompare(a.data.date || ''));
 
   return rss({
-    title: 'Bruno Chikeka — Writing',
+    title: 'Bruno Chikeka: Writing',
     description:
-      'Essays and posts on AI infrastructure, agentic systems, governance, and public epistemics.',
+      'Essays and posts on AI infrastructure, agentic systems, governance and public epistemics.',
     site: context.site,
     trailingSlash: false,
     items: posts.map((p) => ({

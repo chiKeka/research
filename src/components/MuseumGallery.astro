@@ -1,7 +1,7 @@
 ---
 interface Item { name:string; href:string; art:string; label?:string; subtitle?:string }
 interface Props { title:string; kicker:string; hint?:string; items:Item[]; compact?:boolean; footer?:string; heading?:"h1"|"h2"; }
-const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Conceptual artwork · select to enter',heading:Heading='h1'}=Astro.props;
+const {title,kicker,hint='Choose an exhibit.',items,compact=false,footer='Conceptual artwork. Select to explore.',heading:Heading='h1'}=Astro.props;
 ---
 <section class:list={["museum",compact&&"compact"]} aria-label={title}>
   <div class="museum-head"><div><p>{kicker}</p><Heading>{title}</Heading></div><span class="museum-hint">{hint}</span></div>
