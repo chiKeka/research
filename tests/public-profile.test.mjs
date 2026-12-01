@@ -44,6 +44,11 @@ test('unverified concepts remain distinguishable from public code and deployed s
 test('public CV file is a PDF and PSI method retains explicit non-validation boundaries',()=>{
   const pdf=readFileSync(new URL('../public/bruno-chikeka-public-cv.pdf',import.meta.url));
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+  const cv=readFileSync(new URL('../src/pages/about/cv.astro',import.meta.url),'utf8');
+  assert.doesNotMatch(cv,/Credentials and experience are self-reported|Public version\./i);
+  const catalog=readFileSync(new URL('../src/lib/content-catalog.ts',import.meta.url),'utf8');
+  assert.match(catalog,/Concise professional profile, qualifications and selected research/);
+  assert.doesNotMatch(catalog,/Sanitized concise professional profile/i);
   const psi=readFileSync(new URL('../src/pages/research/psi.astro',import.meta.url),'utf8');
   assert.match(psi,/no binary dependency edges/);
   assert.match(psi,/not a completed validated pipeline/);
