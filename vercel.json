@@ -8,6 +8,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^www\\.brunochikeka\\.com$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -60,6 +71,39 @@
         }
       ],
       "destination": "https://brunochikeka.com/:section/:slug",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "^brunochikeka\\.com$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/about/cv",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/about/cv",
+      "permanent": false
+    },
+    {
+      "source": "/research/psi",
+      "has": [
+        {
+          "type": "host",
+          "value": "^research-azure-omega\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://brunochikeka.com/research/psi",
       "permanent": false
     }
   ]

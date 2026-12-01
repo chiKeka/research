@@ -52,7 +52,7 @@ const baseGraph = [
     name: author.name,
     url: site.origin,
     image: `${site.origin}/portrait.jpg`,
-    jobTitle: 'Systems-oriented technologist',
+    jobTitle: author.jobTitle,
     description: author.bio,
     knowsAbout: [
       'AI infrastructure',
@@ -61,8 +61,11 @@ const baseGraph = [
       'Sovereign compute',
       'Forecasting',
       'Public epistemics',
+      'Major programme management',
+      'Program Structural Intelligence',
     ],
     sameAs: author.socials.map(s=>s.href),
+    hasCredential: author.credentials.filter(c=>!c.name.startsWith('MSc') && !c.name.includes('Prize')).map(c=>({'@type':'EducationalOccupationalCredential',name:c.name,recognizedBy:{'@type':'Organization',name:c.institution}})),
   },
 ];
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -121,7 +124,8 @@ const year = new Date().getFullYear();
     <meta name="twitter:image:alt" content={imageAlt} />
 
     <link rel="alternate" type="application/rss+xml" title="Bruno Chikeka — Writing" href="/rss.xml" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' font-size='26'>🜔</text></svg>" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={jsonLdString} is:inline />
   </head>
   <body>

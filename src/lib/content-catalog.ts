@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import frameworks from '../data/frameworks.json';
+import { externalWriting } from '../data/writing.mjs';
 import { projects, programmeAtlas, vfmProject, workforceProject, employmentProject, completionProject, capitalNeedsProject, scheduleProject, appraisalProject } from '../data/projects.mjs';
 
 const framework = (name: string) => {
@@ -61,18 +62,23 @@ export const frameworkRecords = frameworks.map((f,index)=>({...f,href:'/framewor
 export const projectRecords = projects.map(p=>({name:p.name,description:p.text,category:p.category,status:p.type,visualUrl:'/exhibits/'+p.art+'.svg',href:'/projects#'+p.id,...(p.publicUrl?{sourceUrl:p.publicUrl}:{}),...(p.repoUrl?{repoUrl:p.repoUrl}:{}),...(p.researchUrl?{researchUrl:p.researchUrl}:{}),...(p.extraLinks?{extraLinks:p.extraLinks}:{})}));
 export async function writingRecords(){
   const posts=(await getCollection('writing')).filter(w=>w.data.published!==false).sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
-  return posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:'Essay',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url}));
+  const local=posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:p.data.platform==='linkedin'?'Social post':'Social article',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url,external:false}));
+  const art:Record<string,string>={agents:'agents',infrastructure:'infra',governance:'governance',epistemics:'epistemics','major-programme-intelligence':'rail-atlas'};
+  const linked=externalWriting.map(p=>({...p,fullTitle:p.name,art:art[p.line]??'book',medium:'Essay',platform:'substack',sourceUrl:p.href,external:true}));
+  return [...local,...linked].sort((a,b)=>b.date.localeCompare(a.date));
 }
 export const majorRoutes = [
   { name:'Major Programme Decision Laboratory',href:'/laboratory',description:'Interactive educational decision scenarios and evidence across the lifecycle.'},
   { name:'Decision Laboratory validation record',href:'/laboratory/validation',description:'Source-backed numerical benchmark checks and evidence limits for seven tools. Download the reproducible evidence at /laboratory/validation.json.'},
   { name:'Decision Laboratory temporal experiments',href:'/laboratory/temporal-validation',description:'Two limited retrospective temporal baseline comparisons, frozen source extracts, mixed/failed results and boundaries; no prospective certification.'},
   { name:'Decision Laboratory validation pipeline',href:'/laboratory/validation-pipeline',description:'Versioned read-only source discovery, frozen forecasts, integrity gates and reviewed candidate evidence; workflow receipts are separate from the static page.'},
-  { name:'Research agenda',href:'/research',description:'Four published research lines.'},
+  { name:'Research agenda',href:'/research',description:'Five research lines, including Major Programme Intelligence.'},
+  { name:'Program Structural Intelligence method',href:'/research/psi',description:'Proposed public-document workflow, civil infrastructure case explorations and explicit evidence limits; no causal validation.'},
+  { name:'Public CV',href:'/about/cv',description:'Sanitized concise professional profile, qualifications and selected research.'},
   { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},
   { name:'Concept collection',href:'/concepts',description:'Visual explainers, interactive models and public data.'},
-  { name:'Writing',href:'/writing',description:'Published essays and personal reflection film.'},
+  { name:'Writing',href:'/writing',description:'Public essays, social posts and personal reflection film.'},
   { name:'Methodology',href:'/methodology',description:'Public forecasting and scoring rules.'},
   { name:'Forecast atlas',href:'/ledger',description:'Dated mirror of the canonical public prediction ledger.'},
   { name:'About',href:'/about',description:'Bruno Chikeka and his research practice.'},
