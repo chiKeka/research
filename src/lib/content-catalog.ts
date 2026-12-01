@@ -74,7 +74,7 @@ export const majorRoutes = [
   { name:'Decision Laboratory validation pipeline',href:'/laboratory/validation-pipeline',description:'Versioned read-only source discovery, frozen forecasts, integrity gates and reviewed candidate evidence; workflow receipts are separate from the static page.'},
   { name:'Research agenda',href:'/research',description:'Five research lines, including Major Programme Intelligence.'},
   { name:'Program Structural Intelligence method',href:'/research/psi',description:'Proposed public-document workflow, civil infrastructure case explorations and explicit evidence limits; no causal validation.'},
-  { name:'Public CV',href:'/about/cv',description:'Sanitized concise professional profile, qualifications and selected research.'},
+  { name:'Public CV',href:'/about/cv',description:'Concise professional profile, qualifications and selected research.'},
   { name:'Framework canon',href:'/frameworks',description:'Published named conceptual frameworks.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},
   { name:'Concept collection',href:'/concepts',description:'Visual explainers, interactive models and public data.'},
