@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { author } from '../../data/author.mjs';
+---
+<Base title="Public CV" description="A concise public professional profile of Bruno Chikeka, including programme experience, education, credentials and research.">
+  <div class="wrap cv-wrap">
+    <nav class="cv-actions" aria-label="CV actions"><a href="/about">← About</a><a class="btn solid" href="/bruno-chikeka-public-cv.pdf" download>Download public CV (PDF)</a></nav>
+    <article class="cv">
+      <header><p class="cv-label">PUBLIC PROFESSIONAL PROFILE</p><h1>{author.name}</h1><p class="cv-subtitle">Major programme & infrastructure delivery · Independent research</p><p class="cv-contact"><a href="https://brunochikeka.com">brunochikeka.com</a> · <a href={author.socials.find(s=>s.label==='LinkedIn')?.href}>LinkedIn professional messaging</a> · Alberta, Canada</p></header>
+      <section><h2>Profile</h2><p>Over 12 years of programme and infrastructure delivery experience spanning engineering, institutional coordination and public infrastructure. Independent research on evidence-grounded programme representation, AI and institutional governance.</p></section>
+      <section><h2>Selected experience</h2>{author.timeline.map(e=><div class="cv-entry"><h3>{e.title} <span>{e.period}</span></h3><p><strong>{e.role}</strong> · {e.place}. {e.description}</p></div>)}</section>
+      <section><h2>Education & professional credentials</h2><ul>{author.credentials.map(c=><li><strong>{c.name}</strong> · {c.institution}. {c.status}.</li>)}</ul></section>
+      <section><h2>Voluntary work</h2><p><strong>{author.voluntary.role}, {author.voluntary.organization}</strong> · {author.voluntary.description}</p></section>
+      <section><h2>Selected public research</h2><p><a href="https://brunochikeka.com/research/psi">Program Structural Intelligence</a> · <a href="https://brunochikeka.com/laboratory">Major Programme Decision Laboratory</a> · <a href="https://ledger.brunochikeka.com/">Public Ledger</a></p></section>
+      <footer>Public version. Credentials and experience are self-reported; no institutional endorsement is implied.</footer>
+    </article>
+  </div>
+</Base>
+<style>
+.cv-wrap{max-width:890px;padding:24px 0 52px}.cv-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;font-size:13px}.cv{padding:40px;background:#fffefa;border:1px solid var(--rule);border-radius:12px}.cv-label{font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#315c50}.cv h1{font:400 56px/.95 Georgia,serif;margin:10px 0;letter-spacing:-.035em}.cv-subtitle{font:400 21px Georgia,serif;color:#315c50}.cv-contact{font-size:12px;color:var(--dim);margin-top:8px}.cv-contact a,.cv section a{color:#315c50;text-decoration:underline;text-underline-offset:2px}.cv section{margin-top:22px}.cv h2{font:700 12px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#315c50;border-bottom:1px solid #b8c9bb;padding-bottom:5px;margin-bottom:7px}.cv p,.cv li{font:14px/1.45 Arial,sans-serif;color:#1e302e}.cv-entry{margin-bottom:9px}.cv h3{font:700 14px/1.4 Arial,sans-serif;display:flex;justify-content:space-between;gap:12px}.cv h3 span{font-weight:400;color:#64716c}.cv ul{padding-left:18px;margin:0}.cv footer{font:10px/1.4 Arial,sans-serif;color:#64716c;margin-top:18px;border-top:1px solid #b8c9bb;padding-top:6px;background:none}@media(max-width:680px){.cv-wrap{padding:15px 0 35px}.cv{padding:18px}.cv h1{font-size:42px}.cv h3{flex-direction:column;gap:2px}.cv-subtitle{font-size:19px}.cv-actions{flex-wrap:wrap}}
+@media print{
+  @page{size:A4;margin:13mm}
+  :global(body){background:white!important}
+  :global(header.site),:global(footer.site),:global(.skip-link),.cv-actions{display:none!important}
+  .cv-wrap{width:100%;max-width:none;padding:0;margin:0}
+  .cv{padding:0;border:0;border-radius:0;background:white}
+  .cv h1{font-size:47px}.cv-subtitle{font-size:19px}.cv p,.cv li,.cv h3{font-size:13px;line-height:1.45}.cv h3{flex-direction:row}.cv-contact{font-size:11px}.cv section{margin-top:18px}.cv h2{font-size:11px}.cv footer{font-size:10px;margin-top:15px}.cv-entry{margin-bottom:8px} .cv section{break-inside:avoid}
+}
+</style>

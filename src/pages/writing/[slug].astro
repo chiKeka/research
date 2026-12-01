@@ -33,7 +33,7 @@ const articleLd = {
   <div class="wrap">
     <article class="art"><a class="article-back" href="/writing">← Reading room</a><figure class="book-exhibit"><img src="/exhibits/book.svg" alt="" width="300" height="210"/><figcaption>Published essay</figcaption></figure>
       <div class="art-head">
-        <div class="src"><span>{platformLabel(post.data.platform)} · {post.data.date}</span></div>
+        <div class="src"><span>{platformLabel(post.data.platform)} · {post.data.platform==='linkedin'?'Social post':'Social article'} · {post.data.date} (UTC date)</span></div>
         <h1>{post.data.title}</h1>
         {post.data.external_url && (
           <p class="mono" style="color:var(--dim);margin-top:14px">Originally published on {platformLabel(post.data.platform)} — <a class="accent" href={post.data.external_url}>read the original →</a></p>
@@ -41,6 +41,7 @@ const articleLd = {
       </div>
       <div class="prose">
         <Content />
+        {post.data.platform==='linkedin'&&!post.data.external_url&&<p>Original direct post URL not verified. <a class="accent" href="https://www.linkedin.com/in/brunochikeka/">Author’s LinkedIn profile</a>.</p>}
         {post.data.sources && post.data.sources.length > 0 && (
           <>
             <hr />
