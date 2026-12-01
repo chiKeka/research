@@ -54,3 +54,26 @@ test('public CV file is a PDF and PSI method retains explicit non-validation bou
   assert.match(psi,/not a completed validated pipeline/);
   assert.match(psi,/not forecasts, causal validation or official decisions/);
 });
+
+test('project catalogue preserves material limits while concept and code labels carry status',()=>{
+  const checks=[
+    ['programme-atlas',/frozen partial evidence.*schematic positions.*fictional simulations.*not forecasts or validated causal prediction/i],
+    ['p3-vfm',/synthetic defaults.*not a full value-for-money assessment.*official procurement decision.*investment recommendation/i],
+    ['workforce-capacity',/fictional baseline.*not calibrated staffing forecasts/i],
+    ['capital-employment-impact',/conditional gross job-years.*not permanent or net jobs/i],
+    ['project-completion-forecast',/fictional records.*not calibrated probabilities or critical-path forecasts/i],
+    ['capital-needs',/fictional inputs.*not optimal or official rankings/i],
+    ['schedule-interdependencies',/fixed fictional.*deterministic illustration/i],
+    ['project-appraisal',/fictional inputs.*rather than full appraisal or formal valuation/i],
+    ['aiio-canada',/scenario outputs, not forecasts/i],
+    ['programme-world-model',/static research overview.*unpublished.*no trained or empirically calibrated forecasting model/i],
+    ['alberta-tax-agent',/not professional tax advice/i],
+    ['competition-checker',/not legal advice/i],
+  ];
+  for(const [id,pattern] of checks)assert.match(projects.find(p=>p.id===id).text,pattern,id);
+  for(const id of ['afrigent','akinke','gradient'])assert.doesNotMatch(projects.find(p=>p.id===id).text,/is asserted|not verified/i);
+  const ref=readFileSync(new URL('../src/pages/reference.astro',import.meta.url),'utf8');
+  assert.match(ref,/Interactive exhibit above/);
+  const catalog=readFileSync(new URL('../src/lib/content-catalog.ts',import.meta.url),'utf8');
+  assert.match(catalog,/description:programmeAtlas.text,sourceUrl:programmeAtlas.researchUrl,status:programmeAtlas.type/);
+});
