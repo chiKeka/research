@@ -12,7 +12,7 @@ const ld={'@type':'CollectionPage',name:laboratory.name,description:laboratory.d
  {labStages.map(s=><article class="stage" id={'stage-'+s.number}><p class="stage-number">STAGE {s.number}</p><img src={'/exhibits/'+s.art+'.svg'} alt="" width="180" height="126"/><h2>{s.name}</h2><p>{s.question}</p><nav aria-label={s.name}>{s.tools.map(t=><a href={t.href}><span>{t.name}</span><span aria-hidden="true">→</span></a>)}</nav></article>)}
 </section>
 <aside class="validation-link"><div><p class="eyebrow">Validation record / Public evidence</p><h2>How well do the tools hold up?</h2><p>Inspect reproduced numerical benchmarks and two retrospective experiments, with sources and limits. None establishes prospective validation.</p></div><a class="btn solid" href="/laboratory/validation">Inspect validation →</a></aside>
-<p class="notice">The interactive Decision Laboratory calculators run in your browser with fictional defaults or your own assumptions. Each explains its method and sources. These educational tools are not decision recommendations.</p>
+<p class="notice">Explore fictional scenarios or enter your own assumptions. Each browser-based educational calculator includes its method and sources.</p>
 <p class="links"><a class="btn line" href="/reference">Source & machine-readable reference</a><a class="btn line" href="/concepts">Explore the wider concept collection</a></p>
 </div>
 </Base>

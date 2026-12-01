@@ -19,7 +19,7 @@ export const sand = {
   sourceUrl: 'https://www.linkedin.com/pulse/sand-became-key-stakeholder-community-secondary-bruno-chikeka-gnpqc/',
   contentUrl: '/media/sand-stakeholder.mp4', poster: '/media/sand-stakeholder-poster.webp',
   duration: 'PT6M32S', durationLabel: '06:32', publishedHere: '2026-11-30',
-  status: 'AI-generated visual explainer of a personal reflection; no institutional endorsement.',
+  status: 'Personal reflection · AI-generated visual explainer',
 };
 const stack = framework('Infrastructure Stack Model');
 const ubc = framework('Universal Basic Compute');
@@ -28,17 +28,17 @@ export const gradient = {
   art: 'governance', medium: 'Image' as const, subtitle: 'A conceptual diagram',
   description: 'A knowledge gradient is the gap between those who can shape a system and those who can only use it.',
   sourceUrl: '/research#governance',
-  status: 'Conceptual illustration of the published research agenda; no measured scale.',
+  status: 'Conceptual diagram',
 };
 const consent = framework('Consent Horizon Model');
 const institutional = framework('Institutional Adaptation Lag');
 export const consentHorizon = {
   id:'consent-horizon',name:consent.name,href:'/concepts/consent-horizon',art:'consent',medium:'Interactive' as const,subtitle:'Explore the temporal boundary',
-  description:consent.description,sourceUrl:consent.href,status:'Conceptual illustration of the framework; no measured horizon or project-specific assessment.',
+  description:consent.description,sourceUrl:consent.href,status:'Interactive conceptual framework',
 };
 export const adaptationLag = {
   id:'institutional-adaptation-lag',name:institutional.name,href:'/concepts/institutional-adaptation-lag',art:'adaptation',medium:'Image' as const,subtitle:'Two different rates of change',
-  description:institutional.description,sourceUrl:institutional.href,status:'Conceptual illustration of the framework; no measured rates or actual institutional comparison.',
+  description:institutional.description,sourceUrl:institutional.href,status:'Conceptual illustration',
 };
 export const concepts = [
   sand,
@@ -50,16 +50,16 @@ export const concepts = [
   {id:workforceProject.id,name:workforceProject.name,href:workforceProject.publicUrl,art:workforceProject.art,medium:"Interactive" as const,subtitle:workforceProject.subtitle,description:workforceProject.text,sourceUrl:workforceProject.researchUrl,status:workforceProject.type},
   {id:vfmProject.id,name:vfmProject.name,href:vfmProject.publicUrl,art:vfmProject.art,medium:"Interactive" as const,subtitle:vfmProject.subtitle,description:vfmProject.text,sourceUrl:vfmProject.researchUrl,status:vfmProject.type},
   {id:programmeAtlas.id,name:programmeAtlas.name,href:programmeAtlas.publicUrl,art:programmeAtlas.art,medium:"Interactive" as const,subtitle:programmeAtlas.subtitle,description:programmeAtlas.text,sourceUrl:programmeAtlas.researchUrl,status:programmeAtlas.type},
-  { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario, not a measured estimate or forecast.' },
+  { id:'ai-infrastructure', name:'Where AI meets infrastructure', href:'/research#infrastructure-model', art:'infra', medium:'Interactive' as const, subtitle:'Explore four scenario lenses',description:'Explore the hypothesis linking private AI investment, enabling systems, allocation of costs and public projects.',sourceUrl:'/research#infrastructure', status:'Synthetic scenario' },
   gradient,
   consentHorizon,
   adaptationLag,
   { id:'infrastructure-stack', name:stack.name, href:stack.href, art:'stack', medium:'Interactive' as const, subtitle:'Physical · digital · cognitive',description:stack.description, sourceUrl:stack.href,status:'Conceptual framework; select its layers.' },
   { id:'universal-basic-compute', name:ubc.name, href:ubc.href, art:'intelligence', medium:'Interactive' as const, subtitle:'Raw · usable · effective',description:ubc.description,sourceUrl:ubc.href,status:'Conceptual framework; select its layers.' },
-  { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'A dated public snapshot, not a live feed. Check the atlas for provenance and date.' },
+  { id:'forecast-atlas', name:'Forecast atlas', href:'/ledger', art:'ledger', medium:'Data' as const, subtitle:'Public prediction record',description:'An interactive mirror of the public ledger of locked probabilities, falsifiers and outcomes.',sourceUrl:'https://github.com/chiKeka/ledger',status:'Dated public ledger snapshot; see provenance and snapshot date.' },
 ];
 export const frameworkRecords = frameworks.map((f,index)=>({...f,href:'/frameworks#framework-'+index}));
-export const projectRecords = projects.map(p=>({name:p.name,description:p.text,category:p.category,status:p.type,visualUrl:'/exhibits/'+p.art+'.svg',href:'/projects#'+p.id,...(p.publicUrl?{sourceUrl:p.publicUrl}:{}),...(p.repoUrl?{repoUrl:p.repoUrl}:{}),...(p.researchUrl?{researchUrl:p.researchUrl}:{}),...(p.extraLinks?{extraLinks:p.extraLinks}:{})}));
+export const projectRecords = projects.map(p=>({name:p.name,description:p.text,category:p.category,status:p.type,visualUrl:'/exhibits/'+p.art+'.svg',href:'/projects#'+p.id,...(p.publicUrl?{sourceUrl:p.publicUrl}:{}),...(p.repoUrl?{repoUrl:p.repoUrl}:{}),...(p.researchUrl?{researchUrl:p.researchUrl}:{}),...(p.extraLinks?{extraLinks:p.extraLinks}:{}),...(p.scope?{scope:p.scope}:{})}));
 export async function writingRecords(){
   const posts=(await getCollection('writing')).filter(w=>w.data.published!==false).sort((a,b)=>(b.data.date||'').localeCompare(a.data.date||''));
   const local=posts.map(p=>({name:p.id.includes('public-prediction-ledger')?'Public prediction ledger':p.id.includes('twin-keeps-score')?'The Twin That Keeps Score':p.data.title,fullTitle:p.data.title,href:'/writing/'+p.id,art:'book',medium:p.data.platform==='linkedin'?'Social post':'Social article',date:p.data.date,platform:p.data.platform,description:p.data.summary??p.data.title,sourceUrl:p.data.external_url,external:false}));
@@ -73,7 +73,7 @@ export const majorRoutes = [
   { name:'Decision Laboratory temporal experiments',href:'/laboratory/temporal-validation',description:'Two retrospective experiments using frozen source extracts, with mixed results and explicit limits. Neither establishes prospective validation.'},
   { name:'Decision Laboratory validation pipeline',href:'/laboratory/validation-pipeline',description:'Versioned read-only source discovery, frozen forecasts, integrity gates and reviewed candidate evidence; workflow receipts are separate from the static page.'},
   { name:'Research agenda',href:'/research',description:'Five research lines, including Major Programme Intelligence.'},
-  { name:'Program Structural Intelligence method',href:'/research/psi',description:'A proposed workflow using public documents, civil infrastructure case explorations and explicit evidence limits. Causal validation has not been established.'},
+  { name:'Program Structural Intelligence method',href:'/research/psi',description:'A proposed public-document workflow for civil infrastructure, with case explorations and evidence limits.'},
   { name:'Public CV',href:'/about/cv',description:'Concise professional profile, qualifications and selected research.'},
   { name:'Framework canon',href:'/frameworks',description:'Published conceptual frameworks, organised by research domain.'},
   { name:'Applied work',href:'/projects',description:'Public project descriptions and available source links.'},

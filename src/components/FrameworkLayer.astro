@@ -12,7 +12,7 @@ const layers=name==='Infrastructure Stack Model' ? [
 ];
 ---
 <div class="framework-exhibit">
-  <p class="mono">Conceptual illustration of three layers in the registry.</p>
+  <p class="mono">Three conceptual layers.</p>
   <svg viewBox="0 0 420 230" role="img" aria-label={name+': three layers'}>
     {layers.map(([label],i)=><g data-stack={i} opacity={i===0?'1':'.28'} transform={'translate(0 '+(-i*56)+')'}>
       <ellipse cx="181" cy="208" rx="111" ry="15" fill="#7d9a7e" opacity=".13"/>

@@ -8,11 +8,11 @@ const components=[['Consent horizon','Temporal limit of legitimate stakeholder c
 <Base title={concept.name} description={concept.description} jsonLd={jsonLd}>
 <div class="wrap room">
 <a class="back" href="/concepts">← Concept collection</a>
-<header><div><p class="eyebrow">Interactive / Governance</p><h1>Consent horizon.</h1></div><p>Conceptual model<br/>No measured time scale</p></header>
+<header><div><p class="eyebrow">Interactive / Governance</p><h1>Consent horizon.</h1></div><p>Conceptual model</p></header>
 <section class="exhibit" aria-label="Consent horizon conceptual interaction">
 <div class="mode-switch" role="group" aria-label="Explore the governance boundary"><button type="button" data-mode="within" aria-pressed="true">Within the horizon</button><button type="button" data-mode="beyond" aria-pressed="false">Beyond the horizon</button></div>
 <svg id="consent-scene" viewBox="0 0 800 360" role="img" aria-labelledby="c-title c-desc">
-<title id="c-title">Consent horizon and the extension of legitimate stakeholder commitment</title><desc id="c-desc">A conceptual timeline shows a boundary. Within it, existing governance supports commitment. Beyond it, the framework requires purpose infrastructure to extend that commitment. No measured time interval is represented.</desc>
+<title id="c-title">Consent horizon and the extension of legitimate stakeholder commitment</title><desc id="c-desc">A conceptual timeline shows a boundary. Within it, existing governance supports commitment. Beyond it, the framework requires purpose infrastructure to extend that commitment.</desc>
 <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#c9d2c4"/></pattern><linearGradient id="platform" x2=".8" y2="1"><stop stop-color="#e8eee1"/><stop offset="1" stop-color="#ccd9cb"/></linearGradient><marker id="arr" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l8 4-8 4Z" fill="#315bb8"/></marker></defs>
 <rect width="800" height="360" rx="14" fill="url(#grid)" opacity=".68"/>
 <ellipse cx="390" cy="285" rx="320" ry="28" fill="#829382" opacity=".15"/>
@@ -28,7 +28,7 @@ const components=[['Consent horizon','Temporal limit of legitimate stakeholder c
 <noscript><p>Beyond the horizon, the framework says projects require purpose infrastructure extending legitimate stakeholder commitment: narrative, institutional and technological layers.</p></noscript>
 </section>
 <details class="record-disclosure"><summary>Five components of the model</summary><dl>{components.map(([name,definition])=><><dt>{name}</dt><dd>{definition}</dd></>)}</dl></details>
-<p class="note">This visual is a conceptual representation of the published framework, not a measured threshold or an assessment of any actual project.</p>
+
 <p class="links"><a class="btn line" href={concept.sourceUrl}>Original framework →</a><a class="btn line" href="/concepts">All concepts</a></p>
 </div>
 </Base>

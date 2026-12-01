@@ -15,10 +15,10 @@ const video={'@type':'VideoObject','@id':new URL(sand.href+'#video',site).href,n
         <source src={sand.contentUrl} type="video/mp4" />
         Your browser does not support embedded video. <a href={sand.contentUrl}>Download the MP4</a>.
       </video>
-      <figcaption id="video-context"><span>A companion film to Bruno Chikeka's personal learning reflection. Published here on 30 November 2026 (UTC date). No institutional endorsement is implied.</span><a href="#reflection">Explore the idea ↓</a></figcaption>
+      <figcaption id="video-context"><span>A companion film to Bruno Chikeka’s personal learning reflection. Published here on 30 November 2026 (UTC).</span><a href="#reflection">Explore the idea ↓</a></figcaption>
     </figure>
     <section id="reflection" class="reading">
-      <div class="reading-head"><p class="kicker">Personal learning reflection · 2026</p><h2>The idea</h2><p class="dim">{sand.question}</p><a class="btn line" href={external}>Related LinkedIn article (availability may vary) ↗</a></div>
+      <div class="reading-head"><p class="kicker">Personal learning reflection · 2026</p><h2>The idea</h2><p class="dim">{sand.question}</p><a class="btn line" href={external}>Related LinkedIn article ↗</a></div>
       <div class="prose"><p>{sand.summary}</p><p>{sand.conclusion}</p></div>
     </section>
     <p><a class="btn line" href="/writing">← All writing</a></p>
