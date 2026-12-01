@@ -27,7 +27,7 @@ test('curated Substack entries are distinct dated source links; media remains qu
     assert.equal(new URL(w.href).hostname,'chikeka.substack.com');
     assert.ok(w.description.length>10);
   }
-  assert.match(archivedMedia[0].description,/current activity has not been verified/);
+  assert.match(archivedMedia[0].description,/Archived launch announcement.*inaugural episode/);
 });
 
 test('unverified concepts remain distinguishable from public code and deployed services', () => {
@@ -59,20 +59,30 @@ test('public CV file is a PDF and PSI method retains explicit non-validation bou
 
 test('project catalogue preserves material limits while concept and code labels carry status',()=>{
   const checks=[
-    ['programme-atlas',/partial, frozen document sample.*Positions are schematic.*fictional simulations.*not forecasts or validated causal prediction/i],
-    ['p3-vfm',/synthetic defaults.*not a full value-for-money assessment.*official procurement decision.*investment recommendation/i],
-    ['workforce-capacity',/fictional baseline.*not calibrated staffing forecasts/i],
-    ['capital-employment-impact',/conditional gross job-years.*not permanent or net jobs/i],
-    ['project-completion-forecast',/fictional records.*not provide calibrated probabilities or critical-path forecasts/i],
-    ['capital-needs',/Inputs are fictional.*not optimal or official rankings/i],
-    ['schedule-interdependencies',/fixed fictional.*deterministic illustration/i],
-    ['project-appraisal',/fictional inputs.*not a full appraisal or formal valuation/i],
-    ['aiio-canada',/Outputs are scenarios, not forecasts/i],
-    ['programme-world-model',/static research overview.*unpublished.*no trained or empirically calibrated forecasting model/i],
-    ['alberta-tax-agent',/not professional tax advice/i],
-    ['competition-checker',/not legal advice/i],
+    ['programme-atlas',/frozen, partial document sample.*fictional scenarios/i,/schematic positions do not measure geography or influence.*neither forecasts nor validated causal predictions/i],
+    ['p3-vfm',/synthetic defaults/i,/not a full value-for-money assessment, official procurement decision or investment recommendation/i],
+    ['workforce-capacity',/fictional baseline/i,/does not establish calibrated staffing forecasts/i],
+    ['capital-employment-impact',/conditional gross job-years/i,/not permanent or net jobs/i],
+    ['project-completion-forecast',/fictional records/i,/does not provide calibrated probabilities or critical-path forecasts/i],
+    ['capital-needs',/fictional inputs/i,/not optimal or official rankings/i],
+    ['schedule-interdependencies',/deterministic fictional/i,/fixed fictional deterministic illustration/i],
+    ['project-appraisal',/fictional values/i,/not a full appraisal or formal valuation/i],
+    ['aiio-canada',/scenario pilot/i,/Outputs are scenarios, not forecasts/i],
+    ['programme-world-model',/static research overview.*unpublished/i,/no trained or empirically calibrated forecasting model/i],
+    ['alberta-tax-agent',/not professional tax advice/i,/filing accuracy/i],
+    ['competition-checker',/not legal advice/i,/not an application decision-maker/i],
   ];
-  for(const [id,pattern] of checks)assert.match(projects.find(p=>p.id===id).text,pattern,id);
+  for(const [id,description,scope] of checks){const p=projects.find(p=>p.id===id);assert.match(p.text,description,id);assert.match(p.scope,scope,id)}
+  const methods=[
+    ['p3-value-for-money',/not an official methodology, procurement recommendation, affordability assessment or benefit–cost analysis/],
+    ['workforce-capacity',/no local staffing standards, staffing forecasts or headcount recommendations/],
+    ['capital-employment-impact',/neither permanent jobs nor net new jobs/],
+    ['project-completion-forecast',/not calibrated probabilities or promised completion dates/],
+    ['capital-needs',/No optimality or social-welfare maximization is asserted/],
+    ['schedule-interdependencies',/deterministic planning exercise, not a live project model/],
+    ['project-appraisal',/does not establish a formal valuation, full appraisal, affordability approval or delivery recommendation/],
+  ];
+  for(const [id,pattern] of methods){const source=readFileSync(new URL('../src/pages/concepts/'+id+'.astro',import.meta.url),'utf8');assert.match(source.slice(source.search(/<section class="(?:section )?method(?:ology)?"/)),pattern,id)}
   for(const id of ['afrigent','akinke','gradient'])assert.doesNotMatch(projects.find(p=>p.id===id).text,/is asserted|not verified/i);
   const ref=readFileSync(new URL('../src/pages/reference.astro',import.meta.url),'utf8');
   assert.match(ref,/Interactive exhibit above/);
@@ -89,4 +99,9 @@ test('research and About practice prose avoids unnecessary emphasis and preserve
   assert.match(practice,/I study the relationship between technology, institutions, incentives and culture/);
   assert.doesNotMatch(practice,/—|<b>/);
   for(const href of ['/ledger','/methodology','#author-links'])assert.ok(practice.includes(`href="${href}"`));
+});
+
+
+test('concept illustration captions are concise while conceptual status remains visible',()=>{
+  for(const id of ['institutional-adaptation-lag','knowledge-gradient','consent-horizon']){const source=readFileSync(new URL('../src/pages/concepts/'+id+'.astro',import.meta.url),'utf8');assert.match(source,/<header>.*Conceptual (?:illustration|model)/);assert.doesNotMatch(source,/not measured rates|No measured scale|No measured time scale|no measured rates or actual institutional comparison/i)}
 });

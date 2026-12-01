@@ -51,7 +51,7 @@ const mapHeight=groups.length*52+35;
 <div class="wrap">
 <section class="atlas-head">
   <div><p class="kicker">The public prediction ledger</p><h1>Forecast atlas.</h1></div>
-  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Data as of {asOf} UTC; not a live feed.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger.brunochikeka.com/observatory.html">Ledger observatory</a> · <a class="accent" href="https://ledger.brunochikeka.com">Canonical record</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
+  <div class="atlas-asof"><p id="ledger-freshness" data-updated={asOf} role="status">Snapshot as of {asOf} UTC.</p>{meta.snapshot?.id&&<p>Snapshot ID: {meta.snapshot.id}</p>}{source?<p>Rendered from <a class="accent" href={source.url}>chiKeka/ledger@{source.commit_short}</a></p>:<p>Public commit provenance not verified.</p>}<p><a class="accent" href="https://ledger.brunochikeka.com/observatory.html">Ledger observatory</a> · <a class="accent" href="https://ledger.brunochikeka.com">Canonical record</a> · <a class="accent" href="/methodology">Methodology</a></p></div>
 </section>
 <div class="summary-strip">
  <div><b>{claims.length}</b><span>Forecast records</span></div><div><b>{scored.length}</b><span>Scored claims</span></div><div><b>{open.length}</b><span>Open</span></div><div><b>{brier.mean===null?'—':brier.mean.toFixed(3)}</b><span>Brier score · n={brier.n}</span></div>
@@ -63,16 +63,16 @@ const mapHeight=groups.length*52+35;
    <g id="visual-labels"></g>{marks.map(r=><a class="claim-mark" data-status={r.st} data-topic={r.c.frameworks?.[0]||"No framework tag"} data-confidence={r.c.confidence} data-date={Date.parse(r.date)} data-x={r.x} data-y={r.y} data-dx={r.dx} data-dy={r.dy} href={'/ledger/'+r.c.id} aria-label={statusLabels[r.st]+': '+r.c.claim}><g transform={'translate('+r.x+' '+r.y+')'}><circle r="5.5" fill={colors[r.st]} stroke="#f5f4ef" stroke-width="1"/><circle r="11" fill="transparent"/><title>{r.c.claim} · {r.date} · {r.p}%</title></g></a>)}
    <g id="date-axis" visibility="hidden"><text x={labelWidth} y={mapHeight-4} class="map-total">{new Date(minDate).toISOString().slice(0,10)}</text><text x="1015" text-anchor="end" y={mapHeight-4} class="map-total">{new Date(maxDate).toISOString().slice(0,10)}</text></g>
   </svg></div>
-  <div class="atlas-legend" aria-label="Disposition colour key">{groups.map(st=><span><i style={"background:"+colors[st]}></i>{statusLabels[st]}</span>)}</div><div class="atlas-caption"><span id="arrangement-caption">Colours and labels show recorded disposition, not forecast accuracy.</span><span>Registration dates are UTC.</span></div>
+  <div class="atlas-legend" aria-label="Disposition colour key">{groups.map(st=><span><i style={"background:"+colors[st]}></i>{statusLabels[st]}</span>)}</div><div class="atlas-caption"><span id="arrangement-caption">Grouped by recorded disposition.</span><span>Registration dates are UTC.</span></div>
 </section>
 <section class="records-section" aria-label="Forecast records">
  <div class="sec-rule"><h2>Records</h2><div class="ln"></div><span id="visible-count" class="more" aria-live="polite">{claims.length} forecast records</span></div>
- {ledger.experiments?.length>0&&<p>Separate methodology experiments: {ledger.experiments.length} (not included in forecast totals or score). <a class="accent" href="https://ledger.brunochikeka.com">View canonical ledger</a>.</p>}
+ {ledger.experiments?.length>0&&<p>Methodology experiments: {ledger.experiments.length}, excluded from forecast totals and scoring. <a class="accent" href="https://ledger.brunochikeka.com">View canonical ledger</a>.</p>}
  <div class="filters" aria-label="Filter records"><button class="fbtn on" data-f="all" aria-pressed="true">All</button>{statuses.map(st=><button class="fbtn" data-f={st} aria-pressed="false">{statusLabels[st]}</button>)}</div>
  <label class="search-label">Search by claim, ID or framework <input type="search" id="claim-search" placeholder="Search records…" autocomplete="off" /></label>
  <div class="records" id="records">{recs.map(({c,st,p,date,tier})=><a class="rec" data-status={st} data-claim={[c.claim,c.id,...(c.frameworks||[])].join(" ").toLowerCase()} data-topic={c.frameworks?.[0]||"No framework tag"} href={'/ledger/'+c.id}><div class="record-date"><span>{date}</span><span>{tier} · {attribution(c)}</span></div><div class="record-claim">{c.claim}</div><div class="record-prob"><span>{p}%</span><div class="bar-track"><i style={'width:'+p+'%'}></i></div></div><span class="status-badge" style={'--status-colour:'+colors[st]}>{statusLabels[st]}</span></a>)}</div>
 </section>
-<details class="record-disclosure"><summary>Scoring and calibration</summary><div class="exhibit-detail"><p>The Brier score is the mean of (probability − outcome)² across {brier.n} valid scored claims, including partial outcomes (0.5). Lower is better. Twin: {twin.mean?.toFixed(3)??'—'} (n={twin.n}); Bruno: {bruno.mean?.toFixed(3)??'—'} (n={bruno.n}).</p><p>Of {scored.length} scored claims, {confirmed} were confirmed, {partial} were partial and {scored.length-confirmed-partial} were disconfirmed. This is outcome frequency, not forecast accuracy.</p><p>Mean confidence: {meanConf===null?'—':meanConf.toFixed(2)} across {scored.length} valid scored claims.</p><p>{invalid.length} invalidated · {unresolvable.length} unresolvable · {withdrawn.length} withdrawn · {resolved.length-scored.length} resolved but unscored.</p><a href="/methodology" class="accent">How scoring works</a></div></details>
+<details class="record-disclosure"><summary>Scoring and calibration</summary><div class="exhibit-detail"><p>The Brier score is the mean of (probability − outcome)² across {brier.n} valid scored claims, including partial outcomes (0.5). Lower is better. Twin: {twin.mean?.toFixed(3)??'—'} (n={twin.n}); Bruno: {bruno.mean?.toFixed(3)??'—'} (n={bruno.n}).</p><p>Outcome frequencies among {scored.length} scored claims: {confirmed} confirmed, {partial} partial and {scored.length-confirmed-partial} disconfirmed.</p><p>Mean confidence: {meanConf===null?'—':meanConf.toFixed(2)} across {scored.length} valid scored claims.</p><p>{invalid.length} invalidated · {unresolvable.length} unresolvable · {withdrawn.length} withdrawn · {resolved.length-scored.length} resolved but unscored.</p><a href="/methodology" class="accent">How scoring works</a></div></details>
 </div>
 <script is:inline>
 (()=>{
@@ -104,14 +104,14 @@ function layout(){
    const fmt=d=>new Date(d).toISOString().slice(0,10);
    visual.append(S('text',{x:L,y:H-15,class:'map-total'},fmt(min)),S('text',{x:R,y:H-15,class:'map-total','text-anchor':'end'},fmt(max)));
    for(let m of marks){let d=Number(m.dataset.date),p=Number(m.dataset.confidence);if(!Number.isFinite(d))d=min;if(!Number.isFinite(p))p=0;move(m,L+(d-min)/Math.max(1,max-min)*(R-L),B-p*(B-T),small?4:6)}
-   document.getElementById('arrangement-caption').textContent='Dots show registration date and locked probability. Identical positions may overlap. All records remain accessible in the list.';
+   document.getElementById('arrangement-caption').textContent='Registration date and locked probability. Overlapping records appear separately in the list.';
  }else{
    let grouped=new Map();for(let m of marks){let k=mode==='status'?m.dataset.status:m.dataset.topic;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(m)}
    let groups=[...grouped];if(mode==='topic')groups.sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
    let cols=small?2:mode==='status'?4:5,gapX=W/cols,cellY=small?176:mode==='status'?255:245,H=Math.max(cellY,Math.ceil(groups.length/cols)*cellY)+10;
    svg.setAttribute('viewBox','0 0 '+W+' '+H);
    groups.forEach(([k,arr],i)=>{let cx=(i%cols+.5)*gapX,cy=Math.floor(i/cols)*cellY+cellY*.42,space=Math.min(small?6.8:10.3,(small?52:78)/Math.max(1,Math.sqrt(arr.length))),r=Math.max(12,space*Math.sqrt(Math.max(0,arr.length-1))+6);labelGroup(k,arr,cx,cy,r,mode,small);arr.forEach((m,j)=>{let a=j*2.3999632297,d=space*Math.sqrt(j);move(m,cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.max(2.7,Math.min(small?4.4:6.4,space*.57)))})});
-   document.getElementById('arrangement-caption').textContent=mode==='status'?'Groups show the recorded disposition, not forecasting accuracy.':'One dot per forecast, grouped by its first recorded framework tag. No duplicate counts; untagged claims are shown separately.';
+   document.getElementById('arrangement-caption').textContent=mode==='status'?'Grouped by recorded disposition.':'One dot per forecast, grouped by its first framework tag; untagged records are separate.';
  }
  filter();
 }
