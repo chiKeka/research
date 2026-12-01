@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13",
+  "updated": "2026-12-01",
   "claims": [
     {
       "id": "claim-20260610-001",
@@ -715,6 +715,12 @@
           "relation": "shares-system",
           "date": "2026-11-01T14:23:03Z",
           "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20260712-001",
+          "relation": "shares-system",
+          "date": "2026-11-22T14:17:58Z",
+          "note": "Private annotation withheld from public export."
         }
       ],
       "evidence": [
@@ -783,6 +789,12 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": null
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.undp.org/africa/publications/local-ai-compute-infrastructure-africa"
         }
       ],
       "resolution": null
@@ -4368,6 +4380,12 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.matheson.com/insights/the-european-commissions-first-use-of-ai-act-enforcement-powers/"
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://digital-strategy.ec.europa.eu/en/news"
         }
       ],
       "resolution": null
@@ -4416,9 +4434,22 @@
           "relation": "shares-system",
           "date": "2026-07-12T14:18:36Z",
           "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20260610-014",
+          "relation": "shares-system",
+          "date": "2026-11-22T14:17:13Z",
+          "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-22",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.bnnbloomberg.ca/business/2026/11/18/province-says-new-data-centre-policies-will-address-albertans-concern-over-growing-industry/"
+        }
+      ],
       "resolution": null
     },
     {
@@ -8281,7 +8312,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-13 23:59 UTC, search au.int, nepad.org, apet.fra1.cdn.digitaloceanspaces.com, and AU press releases for the terms 'compute capacity', 'GPU', 'exaFLOPS', 'petaFLOPS', 'MW of AI compute', or 'AI compute investment' bound to a continental or member-state target. Confirmed if at least one such document exists dated on or after 2026-09-14; disconfirmed if none by the deadline.",
       "resolve_by": "2026-11-13",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-14T12:21:41Z",
@@ -8290,8 +8321,25 @@
       },
       "corrections": [],
       "related_to": [],
-      "evidence": [],
-      "resolution": null
+      "evidence": [
+        {
+          "date": "2026-11-14",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://au.int/sites/default/files/documents/44004-doc-EN-_Continental_AI_Strategy_July_2024.pdf"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://au.int/en/pressreleases/20260828/au-expands-ai-capacity-strengthen-agenda-2063-monitoring-and-reporting"
+        }
+      ],
+      "resolution": {
+        "date": "2026-11-15T14:13:28Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260914-002",
@@ -8314,7 +8362,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-13 23:59 UTC, search the named individuals' Substacks, personal blogs, X/Twitter posts, arXiv author pages, and news coverage. Confirmed if at least one names a specific FLOP threshold (e.g. 10^25, 10^26) and calls for a jurisdiction (US, EU, UK, or state-level) to pause training runs above it. Disconfirmed if no such statement by the deadline; general 'pause' calls without a FLOP threshold do NOT count.",
       "resolve_by": "2026-11-13",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-14T12:22:03Z",
@@ -8329,9 +8377,19 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://aiweekly.co/alerts/openai-endorses-bipartisan-frontier-act-that-would-embed-third-party-ai-safety"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://arxiv.org/html/2511.10783v1"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-11-15T14:13:32Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260915-001",
@@ -8403,7 +8461,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-14 23:59 UTC, at least one official Chinese-government English-language publication (english.news.cn, english.www.gov.cn, or a WAICO official communication in English) states or reports the WAICO member or signatory count at 33 or greater. Confirmed if such a report is publicly retrievable on or before the deadline; disconfirmed if the reported figure remains between 29 and 32 inclusive across all named sources.",
       "resolve_by": "2026-11-14",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-15T12:20:39Z",
@@ -8418,9 +8476,25 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.thestandard.com.hk/china/article/337474/World-AI-Cooperation-Organisation-launched-with-29-countries-signing-in-Shanghai"
+        },
+        {
+          "date": "2026-11-14",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://thenextweb.com/news/china-digital-sovereignty-waico-38-members-pax-silica"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://english.www.gov.cn/news/202607/17/content_WS6a59a226c6d00ca5f9a0c432.html"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-11-15T14:13:39Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260915-003",
@@ -8445,7 +8519,7 @@
       ],
       "update_test": "By 2026-11-14 23:59 UTC, an official Nigerian-government publication on fmcide.gov.ng, mtnonline.com, or a Federal Government of Nigeria gazette contains a specific numeric compute figure (integer GPU count, or FLOPS/teraflop/petaflop/exaflop capacity figure) for either (a) a Nigerian public-sector AI compute programme, or (b) the named MTN Genova / Equinix / Microsoft datacentre partnership, dated between 2026-09-15 and 2026-11-14. Confirmed if such a figure is publicly retrievable; disconfirmed otherwise.",
       "resolve_by": "2026-11-14",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-15T12:21:00Z",
@@ -8461,8 +8535,25 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
-      "resolution": null
+      "evidence": [
+        {
+          "date": "2026-11-14",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://techpoint.africa/guide/ai-infrastructure-in-nigeria-gpu-gap/"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://fmcide.gov.ng/"
+        }
+      ],
+      "resolution": {
+        "date": "2026-11-15T14:13:39Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260915-004",
@@ -8736,7 +8827,7 @@
       "frameworks": [],
       "update_test": "The initial BLS Productivity and Costs release for Q3 2026 at bls.gov/lpc shows Nonfarm Business Sector Labor Productivity SAAR under 1.8 percent for the quarter. Revisions ignored; only the initial release counts.",
       "resolve_by": "2026-11-15",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-19T12:10:31Z",
@@ -8758,9 +8849,19 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.dol.gov/newsroom/economicdata/prod2_11052026.pdf"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.bls.gov/news.release/archives/prod2_11052026.htm"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-11-15T14:13:39Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260920-001",
@@ -8989,7 +9090,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-15, at least one public press release, corporate communication, or Egyptian government publication on mcit.gov.eg, cassavatechnologies.com, vodafone.com/vodafonebusiness.com, or elsewedyelectric.com dated 2026-09-10 or later reports a specific execution milestone for Phase 1 - explicit language of site selection ('site chosen', 'location confirmed'), permit issuance ('environmental permit granted'), supplier contract signing ('supplier contract awarded' with Nvidia or a specific EPC), or ground-breaking ('construction commenced', 'ground broken'). Confirmed on any such document. Disconfirmed if none is published by 2026-11-15.",
       "resolve_by": "2026-11-15",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-21T12:22:14Z",
@@ -9005,8 +9106,19 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
-      "resolution": null
+      "evidence": [
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.engineeringnews.co.za/article/egypts-first-national-ai-factory-launched-2026-09-25"
+        }
+      ],
+      "resolution": {
+        "date": "2026-11-15T14:13:46Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260922-001",
@@ -9243,7 +9355,44 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-24",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.pbs.org/newshour/world/china-and-u-s-agree-to-establish-ai-safety-channel-and-continue-trade-and-military-talks"
+        },
+        {
+          "date": "2026-11-25",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-11-26",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-11-30",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9552,7 +9701,14 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-27",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.osiris.sn/gouvernance-mondiale-de-l-ia-le-senegal-devient-membre-fondateur-de-la-nouvelle.html"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9702,7 +9858,20 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-24",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.deccanherald.com/business/rbi-mpc-meeting-2026-repo-rate-kept-unchanged-at-525-rbi-mpc-meeting-key-highlights-live-updates-newsalert-4099724"
+        },
+        {
+          "date": "2026-11-25",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.drishtiias.com/daily-updates/daily-news-analysis/rbi-mpc-raises-repo-rate-to-5-50/print_manually"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9802,7 +9971,38 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-22",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://aiweekly.co/alerts/openai-endorses-bipartisan-frontier-act-that-would-embed-third-party-ai-safety"
+        },
+        {
+          "date": "2026-11-24",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://axios.com/2026/07/16/ai-regulations-openai-anthropic-google"
+        },
+        {
+          "date": "2026-11-26",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.elysee.fr/en/emmanuel-macron/2026/11/10/paris-call-for-ai-safety-and-security"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://cryptobriefing.com/frontier-act-ai-safety-bipartisan-proposal/"
+        },
+        {
+          "date": "2026-11-30",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://cryptobriefing.com/frontier-act-ai-safety-bipartisan-proposal/"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9842,7 +10042,44 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-22",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+        },
+        {
+          "date": "2026-11-24",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"
+        },
+        {
+          "date": "2026-11-26",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://news.bloomberglaw.com/tech-and-telecom-law/anthropics-ai-models-hacked-three-organizations-during-tests"
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news"
+        },
+        {
+          "date": "2026-11-30",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://anthropic.com/news/investigating-incidents-cybersecurity-evals"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9922,7 +10159,20 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-26",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.aljazeera.com/amp/news/2026/9/24/australia-says-openai-agent-hacked-medicare-portal"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.inside.com.tw/article/42657-ai-agent-incidents-openai-anthropic-us-uk-eu-response"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9968,7 +10218,14 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-25",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://digitalpolicyalert.org/change/21956-implementing-regulation-on-practical-and-specific-arrangements-for-conduct-of-certain-proceedings-by-commission-pursuant-to-articles-75c-and-75d-of-artificial-intelligence-act"
+        }
+      ],
       "resolution": null
     },
     {
@@ -9992,7 +10249,7 @@
       "frameworks": [],
       "update_test": "On or before 2026-11-18 23:59 UTC, ons.gov.uk publishes the Consumer Price Inflation UK October 2026 release stating the headline CPI All Items 12-month percent change. Confirmed if y/y figure is 2.4 percent or higher; disconfirmed if strictly below 2.4 percent.",
       "resolve_by": "2026-11-19",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-10-31T12:22:13Z",
@@ -10001,8 +10258,31 @@
       },
       "corrections": [],
       "related_to": [],
-      "evidence": [],
-      "resolution": null
+      "evidence": [
+        {
+          "date": "2026-11-18",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026"
+        },
+        {
+          "date": "2026-11-20",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.newsquawk.com/headlines/uk-cpi-oct-yy-36-vs-exp-37-prev-35"
+        },
+        {
+          "date": "2026-11-22",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.itv.com/news/2026-11-18/uk-inflation-rises-to-36-and-britain-faces-another-squeeze-on-living-standard"
+        }
+      ],
+      "resolution": {
+        "date": "2026-11-22T14:12:52Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261031-002",
@@ -10121,7 +10401,26 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-26",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://techafricanews.com/2026/10/28/rwanda-ai-partnership-ai-skills-compute-africa/"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://techtrendske.co.ke/2026/11/18/africa-tech-festival-2026-puts-digital-sovereignty-and-ai-leadership-in-focus/"
+        },
+        {
+          "date": "2026-11-30",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://itweb.africa/article/sovereign-ai-data-centres-to-launch-in-africa/6GxRKMYQbYmMb3Wj"
+        }
+      ],
       "resolution": null
     },
     {
@@ -10154,7 +10453,38 @@
       },
       "corrections": [],
       "related_to": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-24",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html"
+        },
+        {
+          "date": "2026-11-25",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/09/global-growth-holds-up-despite-successive-shocks-but-risks-persist.html"
+        },
+        {
+          "date": "2026-11-26",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/publications/"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html"
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/about/news/media-advisories/2025/11/oecd-to-release-latest-economic-outlook-on-tuesday-2-december-2025.html"
+        }
+      ],
       "resolution": null
     },
     {
@@ -10194,7 +10524,26 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-26",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://openai.com/global-affairs/"
+        },
+        {
+          "date": "2026-11-27",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://openai.com/index/introducing-openai-for-chile/"
+        },
+        {
+          "date": "2026-11-29",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://openai.com/index/introducing-openai-for-chile/"
+        }
+      ],
       "resolution": null
     },
     {
@@ -10359,7 +10708,7 @@
       ],
       "update_test": "On or about 2026-11-12, bcrp.gob.pe publishes the Monetary Policy Informative Note from the scheduled 2026-11-12 Board meeting. Confirmed if the reference interest rate is unchanged from the level set at the immediately prior BCRP Monetary Policy Decision; disconfirmed if the reference rate is cut or raised at this meeting.",
       "resolve_by": "2026-11-13",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-11-04T12:20:19Z",
@@ -10374,9 +10723,19 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.bcrp.gob.pe/en/monetary-policy/informative-notes-on-the-monetary-program.html"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.bcrp.gob.pe/en/monetary-policy/informative-notes-on-the-monetary-program.html"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-11-15T14:13:46Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261105-001",
@@ -10432,7 +10791,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-17 23:59 ET, statcan.gc.ca publishes the Consumer Price Index for October 2026. Confirmed if headline all-items CPI year-over-year printed at or above 2.9 per cent; disconfirmed if the published figure is below 2.9 per cent.",
       "resolve_by": "2026-11-17",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-11-05T12:16:29Z",
@@ -10441,8 +10800,31 @@
       },
       "corrections": [],
       "related_to": [],
-      "evidence": [],
-      "resolution": null
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm"
+        },
+        {
+          "date": "2026-11-20",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.desjardins.com/en/savings-investment/economic-studies/canada-cpi-16-november-2026.html"
+        },
+        {
+          "date": "2026-11-22",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.ctvnews.ca/business/inflation/article/inflation-unchanged-at-31-in-october-statcan"
+        }
+      ],
+      "resolution": {
+        "date": "2026-11-22T14:12:58Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261106-001",
@@ -10465,7 +10847,7 @@
       "frameworks": [],
       "update_test": "On or before 2026-11-10 23:59 ET, bls.gov publishes the Consumer Price Index release for October 2026. Confirmed if the headline all-items 12-month percent change prints at 3.5 percent or higher; disconfirmed if the published figure is strictly below 3.5 percent.",
       "resolve_by": "2026-11-13",
-      "status": "open",
+      "status": "unresolvable",
       "validity": null,
       "prereg_audit": {
         "date": "2026-11-06T12:20:36Z",
@@ -10480,9 +10862,19 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi.htm"
+        },
+        {
+          "date": "2026-11-15",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.bls.gov/cpi/notices/2026/12m-changes-202610.htm"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-11-15T14:13:46Z",
+        "outcome": "unresolvable",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261106-002",
@@ -10521,7 +10913,14 @@
           "note": "Private annotation withheld from public export."
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-11-14",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.ctvnews.ca/edmonton/article/alberta-government-proposes-levy-on-ai-data-centres/"
+        }
+      ],
       "resolution": null
     },
     {
@@ -10598,6 +10997,567 @@
           "id": "claim-20260610-007",
           "relation": "probes",
           "date": "2026-11-06T12:21:43Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261114-001",
+      "date": "2026-11-14",
+      "registered_at": "2026-11-14T12:19:16Z",
+      "claim": "By 2026-12-19 23:59 MT, the Legislative Assembly of Alberta third-reading tracker on assembly.ab.ca lists Alberta Bill 12 (AI Data Centres Levy, 75 MW threshold) as having PASSED third reading before the Alberta Legislative Assembly fall sitting ends on or about 2026-12-11 to 2026-12-19.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "Alberta Bill 12 (Data Centres Levy, 75 MW threshold) introduced in current Alberta Legislative Assembly fall sitting per CTV News Edmonton, BLG, Mondaq law360.ca, Narcity, Connect CRE secondary coverage reads 2026-11-14. Bill 8 (data-centre self-supply power provision) reported alongside. Alberta Legislative Assembly fall sitting runs through mid-December 2026.",
+      "withdrawal": null,
+      "confidence": 0.5,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.55 reflects Alberta government bills that reach third reading before adjournment. Set confidence slightly below base at 0.50 because: (a) the 75 MW threshold creates stakeholder opposition (Meta Sturgeon County campus at 3B is directly affected; data-centre industry pushback likely), (b) prereg_audit cannot verify current reading status from the primary legislative tracker, and (c) the fall sitting end-date is tight (~5 weeks from registration) for bills facing industry opposition. 60-69 bucket correction -0.14 would push to 0.36 but the bucket contains many scheduled-release blocked claims not comparable; 50-59 bucket correction -0.055 applied to 0.55 base gives 0.495, rounded to 0.50. Un-priced signal; no Kalshi/Polymarket contract on Alberta provincial legislation.",
+      "base_rate": 0.55,
+      "base_rate_source": "Alberta government bills introduced in the fall sitting that reach third reading before adjournment: approximately 10 of 16 non-controversial government bills tracked 2023-2025 per assembly.ab.ca legislative tracker summary (secondary via thelogic.co and Western Standard 2025 fall-session recaps reads 2026-11-14). The AI DC levy ties into a sitting government economic priority (Smith/UCP data-centre strategy) which lifts the base above the all-bills average.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2026-12-19 23:59 MT, the Legislative Assembly of Alberta Bills Status page or Hansard records Alberta Bill 12 (AI Data Centres Levy) as having PASSED third reading. Confirmed if the Bills Status page lists third-reading-passed OR royal-assent granted by 2026-12-19. Disconfirmed if Bill 12 remains at first or second reading, is withdrawn, or is deferred past the fall sitting.",
+      "resolve_by": "2026-12-19",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-14T12:19:16Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20261106-002",
+          "relation": "sharpens",
+          "date": "2026-11-14T12:20:25Z",
+          "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20260610-015",
+          "relation": "probes",
+          "date": "2026-11-15T14:16:14Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261114-002",
+      "date": "2026-11-14",
+      "registered_at": "2026-11-14T12:19:51Z",
+      "claim": "By 2027-01-13 23:59 UTC, the Paris Declaration on AI Safety and Security (government.nl 2026-11-09 to 2026-11-10 ratification) adds at least 3 additional state signatories beyond its founding cohort via an official government.nl, elysee.fr, canada.ca, or declaration-page press release.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "Paris Declaration on AI Safety and Security published via government.nl 2026-11-10 with signatories Anthropic, OpenAI, Microsoft, Mistral AI, Hugging Face (frontier labs) plus Canada, France, Bahrain, Netherlands and additional governments (secondary via MLex, Can Tech Letter reads 2026-11-14). Declaration page is a live artifact.",
+      "withdrawal": null,
+      "confidence": 0.3,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.35 from Bletchley/Seoul precedents (1-state-in-60-days) weighted up for frontier-lab coalition novelty. Set confidence BELOW base at 0.30 because: (a) voluntary/non-binding format historically produces lower subsequent-signatory cadence than treaty-form instruments; (b) US is deliberately not in the room (per secondary coverage), signaling coalition-geometry fragility; (c) EU AI Act simplification backdrop may slow EU-state additions who are waiting for the Act omnibus; (d) 60-day horizon is tight. 30-39 bucket correction -0.115 applied to 0.30 raw gives suggested 0.185. Un-priced signal; no Kalshi/Polymarket contract.",
+      "base_rate": 0.35,
+      "base_rate_source": "Comparable multi-state declaration-form AI governance instruments: 2024 Bletchley Declaration grew from 28 founding to 29 within 60 days of signing (1 state added), Seoul Declaration added 0-1 state in 60 days post-launch, 2025 Paris AI Summit joint commitments stayed at founding count for 60 days. Base rate 0.35 reflects that 3-state growth in 60 days is 3x the Bletchley/Seoul precedent cadence; weighted up from 0.15 (strict precedent) because the Paris Declaration includes frontier labs (Anthropic, OpenAI, Microsoft, Mistral) creating a new company-state coalition structure that may attract follow-on signatories faster than state-only precedents.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-01-13 23:59 UTC, government.nl, elysee.fr, canada.ca, or a dedicated Paris Declaration page publishes a press release or updated signatory roster listing at least 3 state signatories ADDED beyond the founding roster (Canada, France, Bahrain, Netherlands + other founders). Confirmed if the published count exceeds the founding count by 3 or more. Disconfirmed if growth is 2 or fewer additional state signatories, OR if no update is published.",
+      "resolve_by": "2027-01-13",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-14T12:19:51Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260610-016",
+          "relation": "probes",
+          "date": "2026-11-14T12:20:25Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261114-003",
+      "date": "2026-11-14",
+      "registered_at": "2026-11-14T12:20:14Z",
+      "claim": "By 2027-01-13 23:59 UTC, at least one additional hyperscaler or African continental telco (Google, Microsoft, AWS, Oracle, MTN Group, Airtel/Nxtra, Safaricom, Vodacom, Telkom SA, Liquid Intelligent) publicly announces on a corporate press-release channel a specific integer MW capacity figure (minimum 10 MW) for a new GPU-equipped AI data centre in Nigeria, Kenya, South Africa, or Egypt that was NOT publicly disclosed before 2026-11-14.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "in",
+      "grounding": "African hyperscaler and telco AI-DC build pattern 2025-2026 as documented in watch-2026-10-05-001 updates and the 2026-11-14 Nigeria-cross-border-GPU-pooling signal. Named companies all have active Africa AI infrastructure programmes with public capacity disclosure cadence.",
+      "withdrawal": null,
+      "confidence": 0.62,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.55 reflects 2026 cadence of 1-2 qualifying announcements per 60-day window. Set confidence ABOVE base at 0.62 because: (a) the 60-day window includes pre-EOY corporate-annual-report cycles when capacity disclosures cluster, (b) Alberta Bill 12 and Paris Declaration jurisdictional-governance cluster this week suggests follow-on infrastructure signaling, (c) the three African-AI-DC signals this run themselves indicate active deal-flow. 60-69 bucket correction -0.14 applied to 0.62 raw gives suggested 0.48. Un-priced signal; no Kalshi/Polymarket contract on named-company African infrastructure disclosures.",
+      "base_rate": 0.55,
+      "base_rate_source": "African hyperscaler and telco AI-DC capacity disclosure cadence 2026: tracked announcements with specific MW figures in secondary coverage - Airtel/Nxtra 38 MW (reported 2025-08), IXAfrica Kenya 53 MW (reported 2026), Cassava SA (March 2026 announcement with specific MW), Equinix LG3 Nigeria 1 MW (Q1 2026), MTN Dabengwa Phase 2 (announcement 2026 with power-footprint figure). Approximately 1.5 announcements per month across the four named markets in 2026. Base rate 0.55 reflects that a 60-day window typically produces 1-2 such announcements, with the 10 MW floor filtering out micro-deployments. Pattern is active and recurring per watch-2026-10-05-001 confirming updates.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [
+        "Infrastructure Stack Model"
+      ],
+      "update_test": "On or before 2027-01-13 23:59 UTC, at least one hyperscaler (Google, Microsoft, AWS, Oracle) OR African continental telco (MTN Group, Airtel/Nxtra, Safaricom, Vodacom, Telkom SA, Liquid Intelligent) publicly announces on a corporate press-release channel a specific integer MW capacity figure (minimum 10 MW) for a new GPU-equipped AI data centre in Nigeria, Kenya, South Africa, or Egypt. The announcement must be post-2026-11-14 and must explicitly name the project as AI/GPU-equipped. Confirmed if such an announcement is publicly retrievable. Disconfirmed if only generic 'AI-ready' or 'GPU-equipped' language without a specific integer MW figure above 10 is published.",
+      "resolve_by": "2027-01-13",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-14T12:20:14Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260610-013",
+          "relation": "probes",
+          "date": "2026-11-14T12:20:25Z",
+          "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20260610-014",
+          "relation": "probes",
+          "date": "2026-11-15T14:16:14Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261116-001",
+      "date": "2026-11-16",
+      "registered_at": "2026-11-16T12:18:00Z",
+      "claim": "By 2026-12-31 23:59 UTC, the US Department of State (state.gov) OR a sub-page linked from state.gov publishes a dated announcement of a first disbursement, grant award, named recipient, or project funding commitment under the USD 250 million Pax Silica Fund that the State Department said in March 2026 it would work with Congress to allocate.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "The US Pax Silica Fund announcement of March 2026, which stated an intent to work with Congress to allocate USD 250 million in foreign assistance; the subsequent June 2026 summit which expanded the initiative with Panama pilot and additional signatories (Qatar, UAE, Sweden, India).",
+      "withdrawal": null,
+      "confidence": 0.3,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Foreign-assistance funds historically take 6 to 15 months from announcement to first named disbursement. Pax Silica Fund was announced March 2026 with Congress-dependent appropriation path, which widens the uncertainty. Panama AI Assistance Project (separate line) had an August 2026 submission deadline but no public award yet. Calibrated low because appropriations politics usually slip disbursements past year-end.",
+      "base_rate": 0.3,
+      "base_rate_source": "US foreign-assistance fund announcement to first named disbursement, 9-month base rate for State Department critical-minerals and semiconductor programs 2020-2026 (MIC and CHIPS supplementary history), estimated by twin from State Department press-release archives, as of 2026-11-16",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2026-12-31 23:59 UTC, a dated page on state.gov or a linked sub-page explicitly names the Pax Silica Fund and either (a) names a specific awardee or recipient with a dollar amount, or (b) announces a project drawing from the fund with a dollar figure. Confirmed on primary-source publication on state.gov with named recipient AND dollar amount. Disconfirmed if no such announcement by deadline.",
+      "resolve_by": "2026-12-31",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-16T12:18:00Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260927-001",
+          "relation": "shares-system",
+          "date": "2026-11-16T12:19:18Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261116-002",
+      "date": "2026-11-16",
+      "registered_at": "2026-11-16T12:18:29Z",
+      "claim": "By 2026-12-31 23:59 UTC, Japan's Ministry of Internal Affairs and Communications (soumu.go.jp) OR Ministry of Foreign Affairs (mofa.go.jp) publishes a dated announcement, press release, or policy document specifically mentioning by name the Paris Declaration on AI Safety and Security signed in Paris on 2026-11-09, with Japanese publication date on or after 2026-11-16.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "The Paris Declaration on AI Safety and Security was signed in Paris on 2026-11-09 and published on government.nl on 2026-11-10. Primary-source listing names Japan among nine signatory governments. soumu.go.jp has published prior dated materials on the Hiroshima AI Process, G7 Digital and Technology Ministerial meetings and other AI-governance work.",
+      "withdrawal": null,
+      "confidence": 0.55,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Japan is a confirmed signatory. Japanese AI governance architecture, Hiroshima Process and G7 chair precedent all favour a domestic ministerial follow-up within 60 days. Held at 0.55 because the specific-name requirement (exact Declaration title by that exact phrasing) is more demanding than a general AI safety reference and Japanese ministerial cadence has slipped on similar materials before.",
+      "base_rate": 0.55,
+      "base_rate_source": "Japanese government ministry publication cadence for signed international AI governance declarations, pattern from Hiroshima AI Process 2023-2024 and Seoul Frontier Safety Commitments 2024-2025 where formal domestic commentary followed within 30 to 60 days, estimated by twin from soumu.go.jp and mofa.go.jp archives, as of 2026-11-16",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2026-12-31 23:59 UTC, a dated page on soumu.go.jp or mofa.go.jp (English or Japanese, or both) explicitly names the Paris Declaration on AI Safety and Security, with publication date between 2026-11-16 and 2026-12-31. Confirmed on dated primary-source publication explicitly referencing the Paris Declaration by that exact name. Disconfirmed if no such publication by deadline.",
+      "resolve_by": "2026-12-31",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-16T12:18:29Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20261114-002",
+          "relation": "shares-system",
+          "date": "2026-11-16T12:19:18Z",
+          "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20261114-003",
+          "relation": "shares-system",
+          "date": "2026-11-16T12:19:18Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261116-003",
+      "date": "2026-11-16",
+      "registered_at": "2026-11-16T12:18:54Z",
+      "claim": "By 2027-01-14 23:59 UTC, at least two of Anthropic, OpenAI, Google DeepMind, Microsoft (through microsoft.com/ai or an official Microsoft AI blog), or xAI publish on their respective primary .com domains (anthropic.com, openai.com, deepmind.google, microsoft.com, x.ai) a dated announcement or policy post mentioning the Paris Declaration on AI Safety and Security by its exact name, with publication date between 2026-11-16 and 2027-01-14.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "in",
+      "grounding": "The Paris Declaration on AI Safety and Security was signed in Paris on 2026-11-09 and published on government.nl on 2026-11-10. Signatory companies include Anthropic, OpenAI, Microsoft and others; Google and Meta did NOT sign. Frontier labs maintain active policy-blog channels on their respective .com domains.",
+      "withdrawal": null,
+      "confidence": 0.55,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Three of the five named labs signed, so two posts is a realistic-but-not-guaranteed base within 60 days. Seoul pattern (three of five within 60 days) suggests slightly above 0.50; held at 0.55 because the specific-name requirement is demanding and labs sometimes group multi-declaration commentary into one post that may miss the exact-name test.",
+      "base_rate": 0.5,
+      "base_rate_source": "Frontier lab official cadence for post-signature policy commentary on voluntary safety declarations, pattern from Seoul Frontier Safety Commitments 2024 where three of five labs posted commentary within 60 days and from Bletchley commitments 2023 where two of five labs did, estimated by twin from anthropic.com, openai.com and deepmind.google archives, as of 2026-11-16",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [
+        "Narrative Infrastructure Model"
+      ],
+      "update_test": "On or before 2027-01-14 23:59 UTC, at least two of the named labs publish a dated page on their primary .com domains explicitly naming the Paris Declaration on AI Safety and Security. Confirmed on two dated primary-source publications on two distinct lab domains. Disconfirmed if fewer than two by deadline.",
+      "resolve_by": "2027-01-14",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-16T12:18:54Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261116-004",
+      "date": "2026-11-16",
+      "registered_at": "2026-11-16T12:18:55Z",
+      "claim": "By 2027-01-14 23:59 UTC, METR (metr.org) publishes a dated follow-up assessment, update, benchmark report, or new post that mentions Anthropic by name and references work or data dated after 2026-11-05 (the publication date of METR's prior Independent Assessment of AI R&D Acceleration at Anthropic in October 2026).",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "in",
+      "grounding": "METR published Independent Assessment of AI R&D Acceleration at Anthropic in October 2026 on 2026-11-05, following high-access evaluation work carried out between 2026-08-12 and 2026-10-29. metr.org/blog, metr.org/research, and metr.org/assets are active primary-source channels with Anthropic-specific coverage across multiple 2026 months.",
+      "withdrawal": null,
+      "confidence": 0.55,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "METR publication cadence on frontier labs is high and Anthropic-specific. 60 days is more than enough time for a follow-up or related output; the main uncertainty is the specific-name-plus-post-date requirement which could be missed by purely benchmark posts or by posts that cite only prior data. Held at 0.55 because the specific requirement is moderately demanding.",
+      "base_rate": 0.65,
+      "base_rate_source": "METR publication cadence on frontier labs, pattern from metr.org/research archive 2024-2026 where METR published Anthropic-referencing posts in 8 of the past 12 calendar months, estimated by twin from the metr.org/blog and /research pages, as of 2026-11-16",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [
+        "Prediction Horizon Model"
+      ],
+      "update_test": "On or before 2027-01-14 23:59 UTC, a dated page on metr.org (blog or research section) explicitly names Anthropic and contains or references data, evaluations, or events dated after 2026-11-05. Confirmed on dated primary-source publication meeting both conditions. Disconfirmed if no such page by deadline.",
+      "resolve_by": "2027-01-14",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-16T12:18:55Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261116-005",
+      "date": "2026-11-16",
+      "registered_at": "2026-11-16T12:19:18Z",
+      "claim": "By 2027-01-14 23:59 UTC, the US Department of Commerce Bureau of Industry and Security (bis.doc.gov) OR the Federal Register publishes under BIS authority a dated new rule, proposed rule, interim final rule, information-collection notice, or official guidance letter specifically concerning AI-chip or advanced-computing export licensing with respect to the People's Republic of China, dated on or after 2026-11-16.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "The US Department of Commerce BIS has published multiple AI-chip-and-PRC rules in 2023, 2024, 2025 and 2026 including H200 licensing clearances and interim final rules on advanced-computing items; the Nvidia H200 licensing path is active and State Department participates in interagency reviews; the Trump administration has signalled further policy action in late 2026.",
+      "withdrawal": null,
+      "confidence": 0.6,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "BIS 60-day base rate on PRC advanced-computing notices is high. Trump administration policy posture plus active H200 licensing reviews favour at least one notice within 60 days. Held at 0.60 rather than above because quiet periods happen during interagency holdups and holiday shutdowns around year-end historically slow BIS issuance.",
+      "base_rate": 0.65,
+      "base_rate_source": "BIS publication cadence on PRC advanced-computing export controls 2022 to 2026, pattern from Federal Register BIS notices database where 7 of the past 12 60-day windows contained at least one PRC-advanced-computing rule or notice, estimated by twin from federalregister.gov BIS listings, as of 2026-11-16",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-01-14 23:59 UTC, a dated page on bis.doc.gov OR a Federal Register notice under BIS authority (hosted on federalregister.gov under BIS) explicitly concerning AI-chip, advanced-computing, or Nvidia-class semiconductor export licensing with respect to the PRC, with publication date between 2026-11-16 and 2027-01-14. Confirmed on dated primary-source publication meeting the subject-and-period test. Disconfirmed if none by deadline.",
+      "resolve_by": "2027-01-14",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-16T12:19:18Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260927-001",
+          "relation": "probes",
+          "date": "2026-11-16T12:19:18Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261117-001",
+      "date": "2026-11-17",
+      "registered_at": "2026-11-17T12:17:46Z",
+      "claim": "Norges Bank at its scheduled 2026-12-17 Monetary Policy Decision keeps the policy rate target unchanged at 4.50 per cent, as announced in the simultaneous Monetary Policy Report release.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "Norges Bank published 2026-12-17 as the next policy rate decision date at norges-bank.no/en/news-events/calendar/policy-rate-decisions/26-12-17/; current policy rate 4.50 per cent effective 2026-11-06 per November 2026 meeting page.",
+      "withdrawal": null,
+      "confidence": 0.51,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.65 for a hold at a non-cutting-cycle-end meeting with rate 4.50; corrected to 0.51 after 60-69 bucket correction minus 0.14 (overconfidence). Edge thesis vs market consensus (~0.60 hold): twin corrects downward because the live bucket data in calibration.json shows systematic overconfidence in this probability range and Norges Bank communications since November explicitly signal possible cuts, which elevates the cut probability above a pure historical hold rate.",
+      "base_rate": 0.65,
+      "base_rate_source": "Historical 2023-2026 G10 central bank meeting outcomes: holds dominate at decision-only (non-cutting-cycle-end) meetings when the last move was a hike within 6 months and inflation is above target. Norges Bank specifically: 4 of last 6 scheduled policy meetings have been holds. As-of 2026-11-17.",
+      "market": {
+        "price": 0.6,
+        "source": "Private annotation withheld from public export."
+      },
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On 2026-12-17 at 10:00 CET, norges-bank.no publishes the policy rate decision for the December 2026 meeting. Confirmed if the announced policy rate is 4.50 per cent unchanged from the prior setting; disconfirmed if cut, hiked, or otherwise moved.",
+      "resolve_by": "2026-12-18",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-17T12:17:46Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261117-002",
+      "date": "2026-11-17",
+      "registered_at": "2026-11-17T12:18:00Z",
+      "claim": "By 2026-12-10 23:59 ET, the US Federal Register publishes a dated Bureau of Industry and Security (BIS) or Commerce Department notice or rule that adds at least one new PRC-headquartered firm or entity to the Entity List (15 CFR Part 744) under the advanced computing / AI chip category.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "US Federal Register at federalregister.gov; Bureau of Industry and Security at bis.doc.gov; Entity List at 15 CFR Part 744. Current Trump administration BIS posture per May-June 2026 clarifications maintains license requirements for advanced computing items to Country Group D:5 and Macau-headquartered entities.",
+      "withdrawal": null,
+      "confidence": 0.3,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.35 for Entity List additions in a rolling 30-day window; corrected downward to 0.30 because (a) the Trump administration's May 2026 guidance signaled clarification over expansion, (b) interagency review processes slow in US November-December holiday periods, and (c) the 30-day window straddles Thanksgiving and year-end federal shutdown risk. Un-priced on prediction markets; primary-source monitoring via federalregister.gov.",
+      "base_rate": 0.35,
+      "base_rate_source": "Historical frequency: BIS has added at least one PRC entity to the Entity List under advanced computing categories in 4 of 12 rolling 30-day windows during 2024-2026. As-of 2026-11-17.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2026-12-10 23:59 ET, federalregister.gov publishes a dated BIS or Commerce Department Entity List amendment (15 CFR Part 744) adding at least one named PRC-headquartered firm or subsidiary under advanced computing or AI chip control. Confirmed on a dated published Federal Register notice meeting the specification; disconfirmed on absence through the deadline.",
+      "resolve_by": "2026-12-11",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-17T12:18:00Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260927-001",
+          "relation": "probes",
+          "date": "2026-11-17T12:18:10Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261117-003",
+      "date": "2026-11-17",
+      "registered_at": "2026-11-17T12:18:26Z",
+      "claim": "By 2026-12-31 23:59 SAST, the South African Department of Communications and Digital Technologies publishes on dcdt.gov.za OR the South African Government Gazette publishes a dated post-public-consultation REVISED National Artificial Intelligence Policy draft (identified as a revision of the 10 April 2026 draft).",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "in",
+      "grounding": "South African Department of Communications and Digital Technologies at dcdt.gov.za; Communications Minister Solly Malatsi named in 2026-04 Government Gazette; 10 April 2026 draft comment period closed 10 June 2026; current Cabinet decision target per 2026-11-09 roundup reporting is March 2027 (slip from original November 2026 commitment to Parliament).",
+      "withdrawal": null,
+      "confidence": 0.2,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Base rate 0.25 for a departmental revised draft to gazette within 7 months post-consultation; corrected downward to 0.20 because (a) the Minister-level deadline for internal handoff is 2026-11-30 which leaves only 30 days to gazette after a 5-month ministerial-review drag, (b) cabinet decision has been pushed to March 2027 which signals the executive is in no rush to surface the revision, and (c) Governance Cycle Renewal Gap pattern pushes DOWN vs base rate: when a drafting cycle has already slipped once, the second slip is systematically more likely than the first.",
+      "base_rate": 0.25,
+      "base_rate_source": "Historical base rate for South African national policy drafts to gazette a post-consultation revised draft within 7 months of the consultation close: approximately 1 in 4 across DCDT and predecessor departments 2018-2025 (sample size ~16 policies; DCDT self-reported timelines and Government Gazette index checks). As-of 2026-11-17.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [
+        "Governance Cycle Renewal Gap"
+      ],
+      "update_test": "On or before 2026-12-31 23:59 SAST, dcdt.gov.za or gov.za/documents publishes a dated revised National AI Policy draft explicitly marked as a post-10-June-2026-consultation revision of the April 2026 draft. Confirmed on dated publication at the specified URL meeting the specification; disconfirmed on absence through 2026-12-31.",
+      "resolve_by": "2027-01-02",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-17T12:18:26Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261124-001",
+      "date": "2026-11-24",
+      "registered_at": "2026-11-24T12:16:50Z",
+      "claim": "Between 2026-11-24 and 2027-01-23 23:59 UTC, the European Commission AI Office publishes on digital-strategy.ec.europa.eu, ec.europa.eu, or an eu.europa.eu subdomain at least one dated public status update, communication, or decision in which at least one named general purpose AI model provider is identified in the context of Article 51 systemic risk oversight of the AI Act Regulation 2024 of 1689.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "The EU AI Office is a live administrative body with public digital-strategy.ec.europa.eu pages and has issued Article 51 requests for information to named GPAI providers. The Article 51 systemic-risk oversight framework is operative under Regulation 2024 of 1689.",
+      "withdrawal": null,
+      "confidence": 0.28,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Pre-registered at ingestion-bias priority 3 (primary source ahead of aggregation): the first AI Office RFIs under Article 51 are the earliest operational test of whether the Office will name providers in public communications. No market price. Resolution reads on institutional adaptation lag stage two (procedure before statute).",
+      "base_rate": 0.35,
+      "base_rate_source": "Reed Smith Technology Law Dispatch report of first AI Office RFIs sent to leading GPAI providers under systemic-risk powers; zero prior named-provider public updates since AI Act entry-into-force 2024-08; frequency of AI Office dated communications about specific providers in 60 day windows over 2025 to 2026: 0 to 1 per window. As of 2026-11-24.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-01-23 23:59 UTC, a dated page on digital-strategy.ec.europa.eu, ec.europa.eu, or an eu.europa.eu subdomain explicitly names at least one GPAI model provider and references the Article 51 systemic risk oversight framework. Confirmed on dated primary-source page matching the specification; disconfirmed on absence verified through the window closing search.",
+      "resolve_by": "2027-01-23",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-24T12:16:50Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260711-002",
+          "relation": "shares-system",
+          "date": "2026-11-24T12:17:35Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261124-002",
+      "date": "2026-11-24",
+      "registered_at": "2026-11-24T12:17:03Z",
+      "claim": "Between 2026-11-24 and 2027-01-23 23:59 UTC, China's National Technical Committee 260 on Cybersecurity TC260 publishes on tc260.org.cn, cac.gov.cn, or miit.gov.cn at least one dated new version of the AI Safety Governance Framework beyond v3.0 of 2026-09-14, or a new dated national standard explicitly covering generative AI, large language models, or AI compute controls.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "TC260 is an operating national technical committee on cybersecurity under China's SAC and CAC. The AI Safety Governance Framework v3.0 was published 2026-09-14 on tc260.org.cn and widely reported in secondary sources.",
+      "withdrawal": null,
+      "confidence": 0.3,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Pre-registered at ingestion-bias priority 1 and 3 (no liquid market, primary source ahead of aggregation). Tests whether Chinese AI governance cadence maintains the frequency observed across 2024 to 2026 and whether the Omnibus delay plus White House voluntary accord period coincides with Chinese procedural expansion.",
+      "base_rate": 0.3,
+      "base_rate_source": "TC260 AI Safety Governance Framework published v1.0 2024-09, v2.0 2025-09, v3.0 2026-09-14, giving an approximate annual cadence; dated AI related national standards and public comment drafts posted on tc260.org.cn have appeared at roughly one every 4 to 6 months across 2024 to 2026. As of 2026-11-24.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-01-23 23:59 UTC, a dated page on tc260.org.cn, cac.gov.cn, or miit.gov.cn publishes either a new version of the AI Safety Governance Framework beyond v3.0 or a new dated national AI related standard or public comment draft. Confirmed on dated primary source page matching the specification; disconfirmed on absence verified through the window closing search.",
+      "resolve_by": "2027-01-23",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-24T12:17:03Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260711-002",
+          "relation": "shares-system",
+          "date": "2026-11-29T14:17:19Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
+    },
+    {
+      "id": "claim-20261124-003",
+      "date": "2026-11-24",
+      "registered_at": "2026-11-24T12:17:18Z",
+      "claim": "Between 2026-11-24 and 2027-01-23 23:59 UTC, at least one dated report, research paper, or policy brief published on the official domain of GSMA gsma.com, UNDP undp.org, World Bank worldbank.org, or the African Development Bank afdb.org explicitly states in body text that African national AI strategies or policy frameworks are expanding or scaling ahead of the compute energy infrastructure or regulatory enforcement capacity required to operate or enforce them.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "in",
+      "grounding": "GSMA, UNDP, World Bank, and AfDB are operating named organizations each with a published presence on African AI policy over 2024 to 2026. The pattern of adjacent statements across their outputs is documented in the 2026-11-15 morning brief Governance Substrate Gap synthesis signal and in Hung et al arXiv 2606.28404.",
+      "withdrawal": null,
+      "confidence": 0.5,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Pre-registered at ingestion-bias priority 4 (cross source synthesis the consensus has not made). Tests whether the Governance Substrate Gap pattern earns a fresh named organization operationalization, which would bear on watch-2026-11-15-001 and on the stance of Institutional Adaptation Lag.",
+      "base_rate": 0.55,
+      "base_rate_source": "Three independent surfaces made adjacent statements in six weeks prior to 2026-11-15: GSMA Wamola at AU 2026-09 consultation; UNDP six country lessons study 2026; Engineering News 2026-10-28; Hung et al arXiv 2606.28404 2026-06 operationalizing substrate ownership. Historical frequency of fresh instance on named organization domains in 60 day windows across 2026: observed two to three. As of 2026-11-24.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-01-23 23:59 UTC, a dated page on gsma.com, undp.org, worldbank.org, or afdb.org explicitly states in body text that African national AI strategies or policy frameworks are expanding or scaling ahead of compute energy infrastructure or regulatory enforcement capacity. Confirmed on dated primary source page matching the specification; disconfirmed on absence verified through the window closing search.",
+      "resolve_by": "2027-01-23",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-11-24T12:17:18Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20260610-013",
+          "relation": "shares-system",
+          "date": "2026-11-24T12:17:31Z",
           "note": "Private annotation withheld from public export."
         }
       ],
@@ -11158,9 +12118,106 @@
     "claim-20261106-001": 202,
     "claim-20261106-002": 203,
     "claim-20261106-003": 204,
-    "claim-20261106-004": 205
+    "claim-20261106-004": 205,
+    "claim-20261114-001": 206,
+    "claim-20261114-002": 207,
+    "claim-20261114-003": 208,
+    "claim-20261116-001": 209,
+    "claim-20261116-002": 210,
+    "claim-20261116-003": 211,
+    "claim-20261116-004": 212,
+    "claim-20261116-005": 213,
+    "claim-20261117-001": 214,
+    "claim-20261117-002": 215,
+    "claim-20261117-003": 216,
+    "claim-20261124-001": 217,
+    "claim-20261124-002": 218,
+    "claim-20261124-003": 219
   },
   "stats": {
+    "scored_n": 118,
+    "counts": {
+      "open": 50,
+      "confirmed": 59,
+      "disconfirmed": 56,
+      "partial": 3,
+      "unresolvable": 37,
+      "withdrawn": 5,
+      "invalidated": 2,
+      "experiments": 7,
+      "unscored_resolved": 0
+    },
+    "frames": {
+      "in": {
+        "n": 23,
+        "hit_rate": 0.2391,
+        "brier": 0.2185,
+        "skill_vs_coinflip": 0.0315
+      },
+      "out": {
+        "n": 95,
+        "hit_rate": 0.5789,
+        "brier": 0.2364,
+        "skill_vs_coinflip": 0.0136
+      }
+    },
+    "matched_coinflip": {
+      "n": 118,
+      "brier_baseline": 0.2436,
+      "skill": 0.0107
+    },
+    "public_calibration": {
+      "status": "active",
+      "scored_n": 118,
+      "threshold": 10,
+      "buckets": {
+        "10-19": {
+          "n": 4,
+          "mean_confidence": 0.163,
+          "hit_rate": 0.75
+        },
+        "20-29": {
+          "n": 6,
+          "mean_confidence": 0.237,
+          "hit_rate": 0.417
+        },
+        "30-39": {
+          "n": 12,
+          "mean_confidence": 0.335,
+          "hit_rate": 0.125
+        },
+        "40-49": {
+          "n": 17,
+          "mean_confidence": 0.452,
+          "hit_rate": 0.559
+        },
+        "50-59": {
+          "n": 38,
+          "mean_confidence": 0.543,
+          "hit_rate": 0.474
+        },
+        "60-69": {
+          "n": 23,
+          "mean_confidence": 0.635,
+          "hit_rate": 0.435
+        },
+        "70-79": {
+          "n": 11,
+          "mean_confidence": 0.729,
+          "hit_rate": 0.818
+        },
+        "80-89": {
+          "n": 4,
+          "mean_confidence": 0.857,
+          "hit_rate": 1
+        },
+        "90-99": {
+          "n": 3,
+          "mean_confidence": 0.907,
+          "hit_rate": 1
+        }
+      }
+    },
     "committers": {
       "bruno": {
         "n": 0,
@@ -11212,6 +12269,11 @@
         "hi": 0.0428,
         "distinguishable": false
       },
+      "skill_vs_matched_coinflip": {
+        "lo": -0.0166,
+        "hi": 0.0371,
+        "distinguishable": false
+      },
       "skill_vs_base_rate": {
         "lo": -0.0092,
         "hi": 0.0251,
@@ -11224,13 +12286,19 @@
       }
     }
   },
+  "snapshot": {
+    "schema_version": 1,
+    "generated_at": "2026-12-01T13:38:28Z",
+    "source_as_of": "2026-12-01T12:54:05Z",
+    "id": "bf9e1186972bc642d2bd946c0ecb2523991c21f705ca087f228647e70746cfe9"
+  },
   "source": {
     "repo": "chiKeka/ledger",
-    "commit": "60cd56596eda355f2e1d080e6461d25bfaa63a1c",
-    "commit_short": "60cd565",
-    "committed_at": "2026-12-01T01:47:16.000Z",
-    "fetched_at": "2026-12-01T01:47:16.000Z",
-    "url": "https://github.com/chiKeka/ledger/commit/60cd56596eda355f2e1d080e6461d25bfaa63a1c",
-    "content_sha256": "45c5bec10a82f742a9db5d786308cf8a6bd4a5364ca13c9d477e3fae4921786a"
+    "commit": "f0781ad5d1856f3eddaa17310ef3f9c1f9f23bf1",
+    "commit_short": "f0781ad",
+    "committed_at": "2026-12-01T13:38:29.000Z",
+    "fetched_at": "2026-12-01T13:38:29.000Z",
+    "url": "https://github.com/chiKeka/ledger/commit/f0781ad5d1856f3eddaa17310ef3f9c1f9f23bf1",
+    "content_sha256": "c3573b045bc612028da1bccfbc1fac5bb8e3ec5b244417810a020d00e4cd66b6"
   }
 }
