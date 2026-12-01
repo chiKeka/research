@@ -170,8 +170,9 @@ body::before{display:none}
 .wrap{max-width:1480px;padding:0 3.6vw}
 header.site{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:50}
 .museum-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1480px;margin:auto;padding:17px 3.6vw}
-.museum-brand{font:800 18px Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
-.museum-brand b{color:var(--accent);font-weight:800}
+.museum-brand{display:flex;align-items:center;gap:7px;font:600 17px Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;color:#182c3d}
+.museum-brand img{display:block;width:30px;height:30px;flex:none}
+.museum-brand small{font-size:10px;font-weight:400;letter-spacing:.04em;border-left:1px solid var(--rule2);padding-left:7px}
 .museum-location{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
 .museum-nav{display:flex;gap:9px;align-items:center;font-size:13px}
 .museum-nav>a,.museum-menu>summary{border:1px solid var(--rule);padding:7px 12px;cursor:pointer}
@@ -231,3 +232,6 @@ html{scroll-padding-top:110px}
 @media(max-width:900px){.museum-top{gap:10px}.museum-primary a{font-size:12px;padding:7px 6px}}
 @media(max-width:760px){html{scroll-padding-top:130px}.museum-top{grid-template-columns:1fr auto;row-gap:7px;padding:9px 12px 5px}.museum-brand{font-size:15px}.museum-primary{grid-column:1/-1;grid-row:2;gap:1px;justify-content:space-between;width:100%}.museum-primary a{flex:1;min-width:0;padding:8px 3px;font-size:11px}.museum-primary .wide-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.museum-primary .short-label{display:inline}.museum-menu{grid-column:2;grid-row:1;font-size:12px}.museum-menu summary{padding:6px 9px}.museum-menu nav{min-width:190px}}
 @media(max-width:760px){.museum-primary a{min-height:40px;display:grid;place-items:center}.museum-menu summary{min-height:36px;display:flex;align-items:center;gap:5px}.museum-primary .wide-label{left:0}}
+
+@media(max-width:900px){.museum-brand{font-size:15px}.museum-brand small{display:none}}
+@media(max-width:760px){.museum-brand{font-size:15px}.museum-brand img{width:25px;height:25px}}

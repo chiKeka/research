@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#315c50"/><path d="M42 17c-4-4-8-5-13-5-12 0-21 9-21 20s9 20 21 20c5 0 9-1 13-5" fill="none" stroke="#f8faf3" stroke-width="6" stroke-linecap="round"/><path d="M43 15v34m0-17 13-15M43 32l13 15" stroke="#f8faf3" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bruno Chikeka monogram</title>
+  <rect width="64" height="64" rx="10" fill="#182C3D"/>
+  <g fill="none" stroke="#F5F3EA" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 48V16h11l9 8v4l-5 4 5 4v4l-9 8H12M12 32h15"/>
+    <path d="M52 17H45l-8 8v14l8 8h7"/>
+  </g>
+  <circle cx="52" cy="17" r="3.4" fill="#F5F3EA"/>
+</svg>
