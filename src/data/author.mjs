@@ -1,10 +1,10 @@
 export const author = {
   name:'Bruno Chikeka',
   jobTitle:'Major programme and infrastructure delivery practitioner',
-  bio:'Bruno Chikeka is a major programme and infrastructure delivery practitioner and independent researcher with over 12 years of experience. He is completing the MSc in Major Programme Management at Saïd Business School, University of Oxford; his dissertation has been submitted and the result is pending. His research explores how complex programmes can be represented, understood and governed through evidence-grounded tools, AI and institutional design.',
-  educationStatus:'Completing MSc in Major Programme Management at Saïd Business School, University of Oxford; dissertation submitted, result pending.',
+  bio:'Bruno Chikeka is a major programme and infrastructure delivery practitioner and independent researcher with over 12 years of experience. He is completing the MSc in Major Programme Management at Saïd Business School, University of Oxford. His research explores how complex programmes can be represented, understood and governed through evidence-grounded tools, AI and institutional design.',
+  educationStatus:'Completing MSc in Major Programme Management at Saïd Business School, University of Oxford.',
   credentials:[
-    {name:'MSc Major Programme Management',institution:'Saïd Business School, University of Oxford',status:'Completing; dissertation submitted, result pending'},
+    {name:'MSc Major Programme Management',institution:'Saïd Business School, University of Oxford',status:'Completing'},
     {name:'B.Eng Electrical & Electronics Engineering',institution:'Federal University of Technology Owerri',status:'2008–2013'},
     {name:'PMP',institution:'Project Management Institute',status:'Professional certification'},
     {name:'CompTIA Project+',institution:'CompTIA',status:'Professional certification'},
