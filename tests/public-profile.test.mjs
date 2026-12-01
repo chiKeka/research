@@ -13,7 +13,7 @@ test('public author records accurately qualify the Oxford degree and omit privat
   assert.equal(author.name,'Bruno Chikeka');
   assert.equal(author.socials.find(s=>s.label==='LinkedIn').href,'https://www.linkedin.com/in/brunochikeka/');
   assert.deepEqual(author.credentials.filter(c=>c.name==='PMP'||c.name==='CompTIA Project+').map(c=>c.name),['PMP','CompTIA Project+']);
-  assert.match(author.credentials.find(c=>c.name==='Major Programme Management Prize').status,/self-reported/);
+  assert.equal(author.credentials.find(c=>c.name==='Major Programme Management Prize').status,'For academic achievement');
   assert.doesNotMatch(JSON.stringify(author),/mailto:|@said\.oxford\.edu|\b\d{3}[- ]\d{3}[- ]\d{4}\b|acentrium\.com|PhD|Oxon/i);
 });
 
