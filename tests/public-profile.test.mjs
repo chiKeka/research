@@ -14,7 +14,9 @@ test('public author records accurately qualify the Oxford degree and omit privat
   assert.equal(author.socials.find(s=>s.label==='LinkedIn').href,'https://www.linkedin.com/in/brunochikeka/');
   assert.deepEqual(author.credentials.filter(c=>c.name==='PMP'||c.name==='CompTIA Project+').map(c=>c.name),['PMP','CompTIA Project+']);
   assert.equal(author.credentials.find(c=>c.name==='Major Programme Management Prize').status,'For academic achievement');
-  assert.doesNotMatch(JSON.stringify(author),/mailto:|@said\.oxford\.edu|\b\d{3}[- ]\d{3}[- ]\d{4}\b|acentrium\.com|PhD|Oxon/i);
+  assert.deepEqual(author.contact,{email:'Bruno.Chikeka.MMPM24@said.oxford.edu',mailto:'mailto:Bruno.Chikeka.MMPM24@said.oxford.edu',professionalChannel:'LinkedIn professional messaging'});
+  const {contact,...profile}=author;
+  assert.doesNotMatch(JSON.stringify(profile),/mailto:|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\b\d{3}[- ]\d{3}[- ]\d{4}\b|acentrium\.com|PhD|Oxon/i);
 });
 
 test('curated Substack entries are distinct dated source links; media remains qualified', () => {
