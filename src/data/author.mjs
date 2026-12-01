@@ -8,7 +8,7 @@ export const author = {
     {name:'B.Eng Electrical & Electronics Engineering',institution:'Federal University of Technology Owerri',status:'2008–2013'},
     {name:'PMP',institution:'Project Management Institute',status:'Professional certification'},
     {name:'CompTIA Project+',institution:'CompTIA',status:'Professional certification'},
-    {name:'Major Programme Management Prize',institution:'Saïd Business School, University of Oxford',status:'For academic achievement (self-reported)'},
+    {name:'Major Programme Management Prize',institution:'Saïd Business School, University of Oxford',status:'For academic achievement'},
   ],
   timeline:[
     {period:'Aug 2025 – present',title:'Public infrastructure delivery',role:'Reporting and integration manager',place:'Alberta, Canada',description:'Programme reporting, integration and decision support across public infrastructure delivery.',art:'infra'},
