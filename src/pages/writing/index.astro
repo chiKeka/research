@@ -1,13 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import MuseumGallery from '../../components/MuseumGallery.astro';
 import { archivedMedia } from '../../data/writing.mjs';
 import { sand, writingRecords } from '../../lib/content-catalog';
 const posts=await writingRecords();
-const items=[{...sand,label:'FILM & REFLECTION'},...posts.map(p=>({...p,label:p.platform?.toUpperCase()+' · '+p.medium.toUpperCase(),subtitle:p.date+(p.external?' · source date':' · UTC')}))];
+
 ---
 <Base title="Writing" description="Public films, essays and posts on AI infrastructure, agentic systems and governance.">
-<div class="wrap"><MuseumGallery title="The reading room." kicker="Room 04 / Writing" hint="Select an exhibit to watch or read." items={items}/><p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a> <a class="btn line" href="https://chikeka.substack.com/archive">Substack writing archive ↗</a></p><section class="archived-media"><h2>Archived public media</h2>{archivedMedia.map(m=><p><a href={m.href}>{m.name} ↗</a><br/><small>{m.description}</small></p>)}</section></div>
+<div class="wrap reading">
+<header class="reading-heading"><h1>Writing</h1><span>Essays, articles &amp; film</span></header>
+<section class="reading-feature" aria-label="Featured film"><a href={sand.href}><img src={sand.poster} alt="Opening title of Sand as a Stakeholder visual explainer" width="960" height="540"/></a><div><span>Film · {sand.durationLabel}</span><h2>{sand.name}</h2><p>{sand.question}</p><a href={sand.href}>Watch film ▶</a></div></section>
+<section aria-label="Essays and articles" class="article-list">
+{posts.map((p,i)=><a class="article-row" href={p.href}><span>{String(i+1).padStart(2,'0')}</span><div><span class="article-meta">{p.platform} · {p.date}</span><h2>{p.name}</h2><p>{p.description}</p></div><span aria-hidden="true">→</span></a>)}
+</section>
+<p style="margin:18px 0 30px"><a class="btn line" href="/concepts">Explore visual concepts →</a> <a class="btn line" href="https://chikeka.substack.com/archive">Substack writing archive →</a></p>
+<section class="archived-media"><h2>Archived public media</h2>{archivedMedia.map(m=><p><a href={m.href}>{m.name} →</a><br/><small>{m.description}</small></p>)}</section>
+</div>
 </Base>
 
-<style>.archived-media{margin:25px 0 45px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:#eef2e7}.archived-media h2{font:400 27px var(--read);margin-bottom:8px}.archived-media a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.archived-media small{color:var(--dim)}</style>
+<style>
+.reading-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:27px 0 15px;border-bottom:1px solid var(--rule)}.reading-heading h1{font-size:clamp(2.2rem,4vw,3.3rem);font-weight:550;line-height:1;letter-spacing:-.045em}.reading-heading span{font-size:.875rem;color:var(--dim)}.reading-feature{display:grid;grid-template-columns:1.4fr .6fr;margin:12px 0 28px;gap:10px;background:#efefec}.reading-feature img{width:100%;height:100%;object-fit:cover;display:block}.reading-feature>div{display:flex;flex-direction:column;justify-content:center;padding:24px;gap:12px}.reading-feature h2{font-size:clamp(1.5rem,3vw,2.7rem);font-weight:550;line-height:1.15;letter-spacing:-.04em}.reading-feature span,.reading-feature p{font-size:.875rem;color:var(--dim)}.reading-feature div a{font-size:.9rem;text-decoration:underline;text-underline-offset:4px}.article-list{max-width:1050px;margin:0 auto}.article-row{display:grid;grid-template-columns:45px 1fr 35px;gap:12px;padding:18px 0;border-top:1px solid var(--rule);align-items:center}.article-row>span{color:var(--dim);font-size:.8rem}.article-row h2{font-size:clamp(1.2rem,2vw,1.8rem);font-weight:550;letter-spacing:-.02em;line-height:1.25}.article-row:hover h2{text-decoration:underline;text-underline-offset:4px}.article-meta{font-size:.72rem;color:var(--dim)}.article-row p{font-size:.9rem;color:var(--dim);margin-top:4px}@media(max-width:660px){.reading-feature{grid-template-columns:1fr}.reading-feature>div{padding:18px}.article-row{grid-template-columns:24px 1fr 18px;gap:8px}}
+.archived-media{margin:25px 0 45px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:#eef2e7}.archived-media h2{font:400 27px var(--read);margin-bottom:8px}.archived-media a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.archived-media small{color:var(--dim)}</style>

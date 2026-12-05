@@ -79,14 +79,14 @@ const nav = [
   {href:'/concepts',label:'Ideas'},
   {href:'/projects',label:'Work'},
   {href:'/writing',label:'Writing'},
+  {href:'/laboratory',label:'Lab'},
+  {href:'/ledger',label:'Evidence'},
 ];
 const additional = [
-  {href:'/laboratory',label:'Decision Laboratory'},
-  {href:'/ledger',label:'Evidence'},
   {href:'/frameworks',label:'Framework canon'},
   {href:'/methodology',label:'Methodology'},
   {href:'/reference',label:'Research reference'},
-  {href:'https://ledger.brunochikeka.com/observatory.html',label:'Ledger observatory ↗'},
+  {href:'https://ledger.brunochikeka.com/observatory.html',label:'Ledger observatory →'},
 ];
 const isCurrent = (href:string) => href==='/laboratory' ? (path==='/laboratory'||path.startsWith('/laboratory/'))||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
 const year = new Date().getFullYear();

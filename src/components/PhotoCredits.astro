@@ -1,0 +1,11 @@
+---
+const { kind }=Astro.props as {kind:'cedar'|'hs2'|'data'};
+const photos={
+ cedar:{name:'California High-Speed Rail Authority, 2023',source:'https://commons.wikimedia.org/wiki/File:CAHSR_Cedar_viaduct.jpeg',license:'Public domain (US)',url:'https://commons.wikimedia.org/wiki/Template:PD-CAGov'},
+ hs2:{name:'42 Walkers, 2026',source:'https://commons.wikimedia.org/wiki/File:HS2_Wendover_Dean_Viaduct,_construction_Feb_2026.jpg',license:'CC BY 4.0',url:'https://creativecommons.org/licenses/by/4.0/'},
+ data:{name:'Carl Lender, 2015',source:'https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg',license:'CC BY 2.0',url:'https://creativecommons.org/licenses/by/2.0/'}
+};
+const p=photos[kind];
+---
+<small class="photocredit">Photo: <a href={p.source}>{p.name}</a> · <a href={p.url}>{p.license}</a> · resized/cropped</small>
+<style>.photocredit{font-size:.66rem;color:var(--dim);display:block;line-height:1.35}.photocredit a{text-decoration:underline;text-underline-offset:2px}</style>
