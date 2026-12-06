@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "claims": [
     {
       "id": "claim-20260610-001",
@@ -881,6 +881,12 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": null
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.datacentermap.com/africa/"
         }
       ],
       "resolution": null
@@ -4448,6 +4454,12 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.bnnbloomberg.ca/business/2026/11/18/province-says-new-data-centre-policies-will-address-albertans-concern-over-growing-industry/"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.alberta.ca/datacentres"
         }
       ],
       "resolution": null
@@ -9339,7 +9351,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-26 23:59 UTC, at least one identifiable public source hosted on state.gov, commerce.gov, whitehouse.gov, fmprc.gov.cn, or miit.gov.cn (or their official verified social channels) publishes a statement (readout, press release, or verified official post) explicitly naming the US-China SI Dialogue and confirming that its first session has been held. Confirmed if any such statement is publicly retrievable; disconfirmed if no such statement is publicly retrievable by 2026-11-26 23:59 UTC.",
       "resolve_by": "2026-11-26",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-09-27T12:20:26Z",
@@ -9391,9 +9403,25 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-12-03",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.scmp.com/economy/policy/article/3368653/china-us-hold-first-ai-dialogue-amid-mounting-tech-tensions-commerce-ministry"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.pbs.org/newshour/world/china-and-u-s-agree-to-establish-ai-safety-channel-and-continue-trade-and-military-talks"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-06T14:17:45Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20260930-001",
@@ -9685,7 +9713,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-30 23:59 UTC, a publicly retrievable document on a national .gov country-code domain or ministry site of Ghana, Senegal, Botswana, Uganda, Cote d'Ivoire, Tanzania, or Mozambique formally references WAICO as an input to the state's AI governance (strategy document, consultative paper, parliamentary motion, or official statement). Confirmed if such a document exists; disconfirmed if none.",
       "resolve_by": "2026-11-30",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-10-02T12:26:09Z",
@@ -9707,9 +9735,19 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.osiris.sn/gouvernance-mondiale-de-l-ia-le-senegal-devient-membre-fondateur-de-la-nouvelle.html"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.osiris.sn/gouvernance-mondiale-de-l-ia-le-senegal-devient-membre-fondateur-de-"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-06T14:18:06Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261004-001",
@@ -9870,6 +9908,24 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.drishtiias.com/daily-updates/daily-news-analysis/rbi-mpc-raises-repo-rate-to-5-50/print_manually"
+        },
+        {
+          "date": "2026-12-03",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.outlookbusiness.com/economy-and-policy/rbi-reduces-repo-rate-by-25-bps-to-525-maintains-neutral-stance-lifts-fy26-growth-forecast"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.outlookbusiness.com/economy-and-policy/rbi-reduces-repo-rate-by-25-bps-to-525-maintains-neutral-stance-lifts-fy26-growth-forecast"
         }
       ],
       "resolution": null
@@ -9955,7 +10011,7 @@
       "frameworks": [],
       "update_test": "By 2026-11-30 23:59 UTC, a publicly retrievable, on-record statement from a named CEO or VP-level officer of Anthropic, Google DeepMind, Meta AI, or xAI, OR an official policy document posted to anthropic.com, deepmind.google, ai.meta.com, or x.ai (not a journalist paraphrase, not an interview summary, not an unaffiliated researcher), endorses the FRONTIER Act (H.R. 9925), the Ban ASI Act (Sanders-Casar), or any US federal legislation that names a quantified training compute threshold for frontier model regulation.",
       "resolve_by": "2026-11-30",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-10-13T12:29:11Z",
@@ -10001,9 +10057,19 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://cryptobriefing.com/frontier-act-ai-safety-bipartisan-proposal/"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://aiweekly.co/alerts/openai-endorses-bipartisan-frontier-act-that-would-embed-third-party-ai-testing-and-steer-ai-safety-institute"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-06T14:18:22Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261024-001",
@@ -10078,6 +10144,18 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://anthropic.com/news/investigating-incidents-cybersecurity-evals"
+        },
+        {
+          "date": "2026-12-02",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"
         }
       ],
       "resolution": null
@@ -10143,7 +10221,7 @@
       "frameworks": [],
       "update_test": "On or before 2026-11-30 23:59 UTC, an identifiable public source on an official national government domain or ministerial Twitter/X with institutional handle, from any of G20 members ex-US/UK/France/Germany/Italy/EU, explicitly references the OpenAI/Anthropic autonomous-agent incidents and announces one of the three actions. Confirmed if such a statement exists; disconfirmed if no such statement is public by the deadline.",
       "resolve_by": "2026-11-30",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-10-24T12:18:01Z",
@@ -10171,9 +10249,25 @@
           "direction": "supports",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.inside.com.tw/article/42657-ai-agent-incidents-openai-anthropic-us-uk-eu-response"
+        },
+        {
+          "date": "2026-12-02",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.aljazeera.com"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.aljazeera.com/amp/news/2026/9/24/australia-says-openai-agent-hacked-medicare-portal"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-06T14:18:38Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261024-004",
@@ -10385,7 +10479,7 @@
       "frameworks": [],
       "update_test": "On or before 2026-12-07 23:59 UTC, two separate African governments publish on ccTLD .gov or official ministry sites a document meeting the specification. Confirmed on two independent dated primary-source announcements with event-window-timing and AI-infrastructure naming; disconfirmed on fewer than two meeting both tests by 2026-11-30 end-window.",
       "resolve_by": "2026-11-30",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-11-01T12:16:45Z",
@@ -10419,9 +10513,25 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://itweb.africa/article/sovereign-ai-data-centres-to-launch-in-africa/6GxRKMYQbYmMb3Wj"
+        },
+        {
+          "date": "2026-12-02",
+          "direction": "supports",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://techafricanews.com/2026/10/28/rwanda-ai-partnership-ai-skills-compute-africa/"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://techafricanews.com/2026/10/28/rwanda-ai-partnership-ai-skills-compute-africa/"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-06T14:18:55Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261101-003",
@@ -10483,6 +10593,24 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://www.oecd.org/en/about/news/media-advisories/2025/11/oecd-to-release-latest-economic-outlook-on-tuesday-2-december-2025.html"
+        },
+        {
+          "date": "2026-12-03",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/publications/oecd-compendium-of-productivity-indicators-2026_734a5e68-en/full-report/productivity-growth-in-a-challenging-global-environment_d888e417.html"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html"
+        },
+        {
+          "date": "2026-12-06",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.oecd.org/en/about/news/press-releases/2026/12/oecd-economic-outlook-growth-holds-but-buffers-are-wearing-thin.html"
         }
       ],
       "resolution": null
@@ -10508,7 +10636,7 @@
       "frameworks": [],
       "update_test": "On or before 2026-11-30 23:59 UTC, a dated post-2026-11-01 announcement on openai.com meeting the specification. Confirmed on dated openai.com direct publication with named African counterpart and new program/office/MoU; disconfirmed on absence through 2026-11-30.",
       "resolve_by": "2026-11-30",
-      "status": "open",
+      "status": "resolved",
       "validity": null,
       "prereg_audit": {
         "date": "2026-11-01T12:17:16Z",
@@ -10542,9 +10670,19 @@
           "direction": "against",
           "note": "Private annotation withheld from public export.",
           "source_url": "https://openai.com/index/introducing-openai-for-chile/"
+        },
+        {
+          "date": "2026-12-02",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://openai.com/news/global-affairs/"
         }
       ],
-      "resolution": null
+      "resolution": {
+        "date": "2026-12-02T12:11:44Z",
+        "outcome": "disconfirmed",
+        "note": "Private annotation withheld from public export."
+      }
     },
     {
       "id": "claim-20261102-001",
@@ -10682,7 +10820,14 @@
       },
       "corrections": [],
       "related_to": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-12-03",
+          "direction": "against",
+          "note": "Private annotation withheld from public export.",
+          "source_url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+        }
+      ],
       "resolution": null
     },
     {
@@ -11563,6 +11708,52 @@
       ],
       "evidence": [],
       "resolution": null
+    },
+    {
+      "id": "claim-20261206-001",
+      "date": "2026-12-06",
+      "registered_at": "2026-12-06T12:16:21Z",
+      "claim": "By 2027-02-01 23:59 UTC, at least one G7 central bank publishes on its primary domain (bankofengland.co.uk, federalreserve.gov, ecb.europa.eu, boj.or.jp, bankofcanada.ca, bancaditalia.it, or bundesbank.de) a dated speech, policy document, Monetary Policy Report, Financial Stability Report, or research note that explicitly cites by name or by quoted figure the OECD Economic Outlook December 2026 (Volume 2026 Issue 2) AI productivity gain estimate of 0.2 to 0.6 percentage points per year or its underlying survey of ~70,000 respondents across 62 countries.",
+      "committed_by": "twin",
+      "tier": "calibration",
+      "frame": "out",
+      "grounding": "OECD Economic Outlook Vol 2026 Issue 2 published 2026-12-04 at oecd.org/en/about/news/press-releases/2026/12/; G7 central-bank primary domains (bankofengland.co.uk, federalreserve.gov, ecb.europa.eu, boj.or.jp, bankofcanada.ca, bancaditalia.it, bundesbank.de) all host dated speeches, MPRs, and research notes; the Dec 2026 - Jan 2027 window contains scheduled Fed FOMC (Dec 10), ECB (Dec 11), BoE MPC (Feb 5), BoJ (Dec 18), BoC (Jan 28) policy meetings each of which produces citable dated primary-source material.",
+      "withdrawal": null,
+      "confidence": 0.42,
+      "confidence_source": "twin-estimated",
+      "confidence_rationale": "Bucket 40-49 correction +0.067 applied to raw 0.35 (calibration generated_at 2026-12-03 scored_n 119) suggests 0.417; rounded to 0.42. Un-priced (no prediction market on central-bank citation behaviour); genuinely uncertain (0.4-0.5 range); primary-source-ahead (central-bank primary domains carry the authoritative evidence that aggregator coverage will lag). Signal mode per ingestion-bias rule: tests the Narrative Infrastructure Model mechanism of multilateral-figure propagation into sovereign-grade policy stacks.",
+      "base_rate": 0.35,
+      "base_rate_source": "OECD biannual outlook figures are typically cited by multiple G7 central banks within 6 months of release when they bear on the central bank's active monetary analysis; specific AI productivity figures from multilateral bodies in the 2024-26 window (IMF WEO January 2024 AI chapter, OECD AI Policy Observatory tracker) show lower early-citation base rates (~25 percent within 60 days) because AI productivity is not yet standard macro-policy lexicon; adjusted upward for the Cormann launch speech directly tying the figure to growth upgrades, which increases citation incentive. Source: historical comparison of IMF AI productivity work and G7 MPR citation footnotes 2024-26.",
+      "market": null,
+      "bruno_confidence": null,
+      "bruno_confidence_at": null,
+      "frameworks": [],
+      "update_test": "On or before 2027-02-01 23:59 UTC, a dated page on one of the named G7 central-bank primary domains contains a direct textual citation of the OECD Economic Outlook December 2026 AI productivity figure (the 0.2-0.6 percentage point range) OR explicit mention of the ~70,000-respondent 62-country OECD Global Economic Survey on AI. Confirmed on any such dated citation retrievable via primary-source read; disconfirmed if no such citation exists by the deadline.",
+      "resolve_by": "2027-02-01",
+      "status": "open",
+      "validity": null,
+      "prereg_audit": {
+        "date": "2026-12-06T12:16:21Z",
+        "outcome_already_known": false,
+        "note": "Private annotation withheld from public export."
+      },
+      "corrections": [],
+      "related_to": [
+        {
+          "id": "claim-20261101-003",
+          "relation": "shares-system",
+          "date": "2026-12-06T12:16:25Z",
+          "note": "Private annotation withheld from public export."
+        },
+        {
+          "id": "claim-20261101-003",
+          "relation": "probes",
+          "date": "2026-12-06T14:24:05Z",
+          "note": "Private annotation withheld from public export."
+        }
+      ],
+      "evidence": [],
+      "resolution": null
     }
   ],
   "experiments": [
@@ -12132,14 +12323,15 @@
     "claim-20261117-003": 216,
     "claim-20261124-001": 217,
     "claim-20261124-002": 218,
-    "claim-20261124-003": 219
+    "claim-20261124-003": 219,
+    "claim-20261206-001": 220
   },
   "stats": {
-    "scored_n": 118,
+    "scored_n": 124,
     "counts": {
-      "open": 50,
+      "open": 45,
       "confirmed": 59,
-      "disconfirmed": 56,
+      "disconfirmed": 62,
       "partial": 3,
       "unresolvable": 37,
       "withdrawn": 5,
@@ -12149,26 +12341,26 @@
     },
     "frames": {
       "in": {
-        "n": 23,
-        "hit_rate": 0.2391,
-        "brier": 0.2185,
-        "skill_vs_coinflip": 0.0315
+        "n": 26,
+        "hit_rate": 0.2115,
+        "brier": 0.2118,
+        "skill_vs_coinflip": 0.0382
       },
       "out": {
-        "n": 95,
-        "hit_rate": 0.5789,
-        "brier": 0.2364,
-        "skill_vs_coinflip": 0.0136
+        "n": 98,
+        "hit_rate": 0.5612,
+        "brier": 0.2343,
+        "skill_vs_coinflip": 0.0157
       }
     },
     "matched_coinflip": {
-      "n": 118,
-      "brier_baseline": 0.2436,
-      "skill": 0.0107
+      "n": 124,
+      "brier_baseline": 0.244,
+      "skill": 0.0144
     },
     "public_calibration": {
       "status": "active",
-      "scored_n": 118,
+      "scored_n": 124,
       "threshold": 10,
       "buckets": {
         "10-19": {
@@ -12177,24 +12369,24 @@
           "hit_rate": 0.75
         },
         "20-29": {
-          "n": 6,
+          "n": 7,
           "mean_confidence": 0.237,
-          "hit_rate": 0.417
+          "hit_rate": 0.357
         },
         "30-39": {
-          "n": 12,
-          "mean_confidence": 0.335,
-          "hit_rate": 0.125
+          "n": 14,
+          "mean_confidence": 0.333,
+          "hit_rate": 0.107
         },
         "40-49": {
-          "n": 17,
-          "mean_confidence": 0.452,
-          "hit_rate": 0.559
+          "n": 19,
+          "mean_confidence": 0.453,
+          "hit_rate": 0.5
         },
         "50-59": {
-          "n": 38,
+          "n": 39,
           "mean_confidence": 0.543,
-          "hit_rate": 0.474
+          "hit_rate": 0.462
         },
         "60-69": {
           "n": 23,
@@ -12226,20 +12418,20 @@
         "skill_vs_coinflip": null
       },
       "twin": {
-        "n": 118,
-        "hit_rate": 0.5127,
-        "brier": 0.2329,
-        "skill_vs_coinflip": 0.0171
+        "n": 124,
+        "hit_rate": 0.4879,
+        "brier": 0.2296,
+        "skill_vs_coinflip": 0.0204
       }
     },
     "bruno_committed_twin_numbered": 0,
-    "brier": 0.2329,
-    "skill_vs_coinflip": 0.0171,
+    "brier": 0.2296,
+    "skill_vs_coinflip": 0.0204,
     "base_rate": {
-      "n": 118,
-      "brier_base": 0.2398,
-      "brier_twin": 0.2329,
-      "skill": 0.0069
+      "n": 124,
+      "brier_base": 0.236,
+      "brier_twin": 0.2296,
+      "skill": 0.0064
     },
     "market": {
       "n": 10,
@@ -12248,14 +12440,14 @@
       "skill": -0.042
     },
     "non_echo": {
-      "n": 37,
+      "n": 39,
       "floor": 30,
-      "brier": 0.246,
-      "skill_vs_base": 0.0053
+      "brier": 0.2465,
+      "skill_vs_base": 0.0058
     },
     "clusters": {
-      "effective_n": 90,
-      "brier_cluster_collapsed": 0.2333
+      "effective_n": 94,
+      "brier_cluster_collapsed": 0.231
     },
     "paired": {
       "n": 0,
@@ -12265,18 +12457,18 @@
     },
     "ci": {
       "skill_vs_coinflip": {
-        "lo": -0.0114,
-        "hi": 0.0428,
+        "lo": -0.0071,
+        "hi": 0.0479,
         "distinguishable": false
       },
       "skill_vs_matched_coinflip": {
-        "lo": -0.0166,
-        "hi": 0.0371,
+        "lo": -0.0122,
+        "hi": 0.0413,
         "distinguishable": false
       },
       "skill_vs_base_rate": {
-        "lo": -0.0092,
-        "hi": 0.0251,
+        "lo": -0.0089,
+        "hi": 0.0236,
         "distinguishable": false
       },
       "skill_vs_market": {
@@ -12288,17 +12480,17 @@
   },
   "snapshot": {
     "schema_version": 1,
-    "generated_at": "2026-12-01T13:38:28Z",
-    "source_as_of": "2026-12-01T12:54:05Z",
-    "id": "bf9e1186972bc642d2bd946c0ecb2523991c21f705ca087f228647e70746cfe9"
+    "generated_at": "2026-12-06T14:28:18Z",
+    "source_as_of": "2026-12-06T14:26:49Z",
+    "id": "a70ef70b2b084467f5b18a1c64d0848eb74df7456e7778a55a30400cd01ce684"
   },
   "source": {
     "repo": "chiKeka/ledger",
-    "commit": "f0781ad5d1856f3eddaa17310ef3f9c1f9f23bf1",
-    "commit_short": "f0781ad",
-    "committed_at": "2026-12-01T13:38:29.000Z",
-    "fetched_at": "2026-12-01T13:38:29.000Z",
-    "url": "https://github.com/chiKeka/ledger/commit/f0781ad5d1856f3eddaa17310ef3f9c1f9f23bf1",
-    "content_sha256": "c3573b045bc612028da1bccfbc1fac5bb8e3ec5b244417810a020d00e4cd66b6"
+    "commit": "f524d4594f434b657038ce7593b591ed3c569ae3",
+    "commit_short": "f524d45",
+    "committed_at": "2026-12-06T14:28:19.000Z",
+    "fetched_at": "2026-12-06T14:28:19.000Z",
+    "url": "https://github.com/chiKeka/ledger/commit/f524d4594f434b657038ce7593b591ed3c569ae3",
+    "content_sha256": "7af5b0f39736153162bd33fb6265e7baf9605cfd66d9b81ea6708dae13500dc5"
   }
 }
