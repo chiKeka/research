@@ -199,7 +199,7 @@ section.blk{padding:35px 0}
 footer.site{border-top:1px solid var(--rule);padding:16px 0 24px}
 .foot{font-size:11px;text-transform:none;letter-spacing:0}
 .prose{font-family:Arial,sans-serif;font-size:17px;line-height:1.75;overflow-wrap:anywhere}
-.prose h2,.prose h3{font-family:Georgia,serif}
+.prose h2,.prose h3{font-family:var(--read)}
 .record-disclosure{scroll-margin-top:90px;border-top:1px solid var(--rule);padding:0 0 16px}
 .record-disclosure summary{padding:16px 4px;cursor:pointer;color:var(--ink);font:400 24px Georgia,serif;letter-spacing:-.03em}
 .record-disclosure[open] summary{color:var(--accent)}
@@ -277,3 +277,66 @@ footer.gallery-footer{margin:0;padding:24px var(--gallery-pad) 27px}
 .gallery-primary{gap:clamp(13px,1.6vw,24px)}
 @media(max-width:1150px){.gallery-mast{grid-template-columns:1fr auto;row-gap:4px}.gallery-primary{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:15px}.gallery-about{grid-row:1;grid-column:2}}
 @media(max-width:420px){.gallery-primary{gap:7px;font-size:.75rem;flex-wrap:wrap;justify-content:space-between}}
+
+/* Destination-specific editorial treatment for the full site, including generated record pages.
+   These selectors target presentation only; retain all model controls, chart data, labels and methodology. */
+body[data-page-family="tool"] main>.wrap,
+body[data-page-family="validation"] main>.wrap,
+body[data-page-family="research-detail"] main>.wrap {
+  padding-top:clamp(14px,2vw,28px)
+}
+body[data-page-family="tool"] main>.wrap>header,
+body[data-page-family="validation"] main>.wrap>header,
+body[data-page-family="research-detail"] main>.wrap>header {
+  margin-block:14px 18px
+}
+body[data-page-family="tool"] main>.wrap>header h1,
+body[data-page-family="validation"] main>.wrap>header h1,
+body[data-page-family="research-detail"] main>.wrap>header h1 {
+  font:550 clamp(1.95rem,3.7vw,3.1rem)/1.12 var(--read) !important;
+  letter-spacing:-.035em;margin-block:6px 10px
+}
+body[data-page-family="tool"] main>.wrap>header p:not(.eyebrow):not(.mono),
+body[data-page-family="validation"] main>.wrap>header p:not(.eyebrow):not(.mono) {
+  max-width:75ch;line-height:1.5
+}
+body[data-page-family="tool"] main>.wrap>header+.guard{margin:6px 0 12px}
+body[data-page-family="tool"] main>.wrap :is(.board,.flow-board,.chart-panel,.exhibit,.panel,.diagram,.visual,.dashboard,.workbench),
+body[data-page-family="validation"] main>.wrap :is(.hero,.report-card,.hero-score,.phase-two,.steps,.ladder,.case,.chart,.panel,.future,.ops),
+body[data-page-family="research-detail"] main>.wrap :is(.witness,.comparisons article,.metrics>div,.roadmap li,.methodology) {
+  border-radius:0
+}
+/* The calculator's real charts are the main visual, not a decorative header. */
+body[data-page-family="tool"] main>.wrap :is(.board,.flow-board,.exhibit,.chart-panel,.dashboard,.workbench) {
+  background:var(--paper2);border-color:var(--rule)
+}
+body[data-page-family="tool"] main>.wrap .section-head h2,
+body[data-page-family="tool"] main>.wrap section>h2,
+body[data-page-family="tool"] main>.wrap section>.section-head h2,
+body[data-page-family="tool"] main>.wrap section>header h2,
+body[data-page-family="validation"] main>.wrap :is(.section-header,.section-heading) h2 {
+  font:550 clamp(1.4rem,2.6vw,2rem)/1.2 var(--read) !important;letter-spacing:-.025em
+}
+body[data-page-family="tool"] main>.wrap :is(.controls,.weights) label,
+body[data-page-family="tool"] main>.wrap :is(.controls,.weights) output {font-size:.8rem}
+body[data-page-family="tool"] main>.wrap .guard,
+body[data-page-family="tool"] main>.wrap .caption,
+body[data-page-family="validation"] main>.wrap .mini {line-height:1.55}
+body[data-page-family="tool"] main>.wrap :is(.room figure,.exhibit) svg{display:block}
+body[data-page-family="ledger"] main>.wrap .atlas-head h1 {
+ font:550 clamp(2rem,4vw,3.3rem)/1.12 var(--read);letter-spacing:-.035em
+}
+body[data-page-family="ledger"] main>.wrap .atlas-floor{border-radius:0}
+body[data-page-family="ledger"] main>.wrap .summary-strip{font-variant-numeric:tabular-nums}
+body[data-page-family="article"] main>.wrap .film-room header h1,
+body[data-page-family="article"] main>.wrap.film-room header h1 {
+ font:550 clamp(2rem,4vw,3.3rem)/1.12 var(--read);letter-spacing:-.035em
+}
+body[data-page-family="cv"] main>.wrap .cv{border-radius:0}
+@media(max-width:640px){
+ body[data-page-family="tool"] main>.wrap>header h1,
+ body[data-page-family="validation"] main>.wrap>header h1,
+ body[data-page-family="research-detail"] main>.wrap>header h1{font-size:1.95rem !important}
+ body[data-page-family="tool"] main>.wrap>header{margin-block:9px 11px}
+}
+@media print{body[data-page-family="cv"] header.gallery-header,body[data-page-family="cv"] footer.gallery-footer{display:none}}

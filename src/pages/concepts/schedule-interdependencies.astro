@@ -8,7 +8,7 @@ const ld={'@type':'WebApplication',name:scheduleProject.name,url:new URL(schedul
 <Base title={scheduleProject.name} description={scheduleProject.text} jsonLd={ld}>
 <div class="wrap schedule">
 <a href="/laboratory" class="back">← Decision laboratory</a>
-<header><p class="eyebrow">STAGE 03 / SCHEDULE INTERDEPENDENCIES</p><h1>One revision.<br/>A different opening date.</h1><p>Explore the sequence of a fictional museum exhibition.</p></header>
+<header><p class="eyebrow">STAGE 03 / SCHEDULE INTERDEPENDENCIES</p><h1>One revision. A different opening date.</h1><p>Explore the sequence of a fictional museum exhibition.</p></header>
 <div class="board">
  <div class="switch"><label>Preparation sequence<select id="sequence"><option value="parallel">Parallel illustration and editing</option><option value="serial">Sequential preparation</option></select></label><label>Illustration revision <output id="revision-value">2 weeks</output><input id="revision" type="range" min="0" max="20" value="2" /></label><button id="schedule-reset" class="btn line">Reset example</button></div>
  <div class="summary" aria-live="polite"><div><span>BASELINE OPENING</span><strong id="base-finish">—</strong></div><div><span>REVISED OPENING</span><strong id="new-finish">—</strong></div><div><span>ADDITIONAL COST · THOUSANDS CU</span><strong id="extra-cost">—</strong><small id="cost-split"></small></div></div>

@@ -128,7 +128,7 @@ const year = new Date().getFullYear();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={jsonLdString} is:inline />
   </head>
-  <body>
+  <body data-page-family={path.startsWith("/concepts/")?"tool":path.startsWith("/laboratory/")?"validation":path.startsWith("/ledger/")?"record":path.startsWith("/writing/")?"article":path.startsWith("/research/")?"research-detail":path==="/about/cv"?"cv":path==="/frameworks"?"frameworks":path==="/reference"?"reference":path==="/methodology"?"methodology":path==="/ledger"?"ledger":"collection"}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site gallery-header">
       <div class="gallery-mast">
