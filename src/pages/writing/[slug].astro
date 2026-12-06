@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import ledger from '../../data/ledger.json';
+import {recordStatus} from '../../lib/ledger-stats.mjs';
+const ledgerAsOf=ledger.snapshot?.source_as_of?.slice(0,10)??ledger.updated?.slice(0,10);
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing');
@@ -31,7 +34,7 @@ const articleLd = {
   publishedTime={post.data.date} modifiedTime={post.data.updated} jsonLd={articleLd}
   tagline="● Published on social media">
   <div class="wrap">
-    <article class="art"><a class="article-back" href="/writing">← Reading room</a><figure class="book-exhibit"><img src="/exhibits/book.svg" alt="" width="300" height="210"/><figcaption>Originally published on social media</figcaption></figure>
+    <article class="art"><a class="article-back" href="/writing">← Reading room</a><figure class="book-exhibit"><a href="/ledger" aria-label="Explore the current Public Ledger"><div class="article-dots" aria-hidden="true">{ledger.claims.map(c=><i data-status={recordStatus(c)}></i>)}</div><span>Public Ledger →</span></a><figcaption>Current public record · {ledgerAsOf}. Article originally published on social media.</figcaption></figure>
       <div class="art-head">
         <div class="src"><span>{platformLabel(post.data.platform)} · {post.data.platform==='linkedin'?'Social post':'Social article'} · {post.data.date} (UTC date)</span></div>
         <h1>{post.data.title}</h1>
@@ -62,6 +65,8 @@ const articleLd = {
 </Base>
 
 <style>
+.art .book-exhibit{background:var(--paper);border-radius:0;padding:0;align-items:stretch}.book-exhibit a{background:#172c3a;color:#e6efee;padding:24px;display:grid;gap:15px}.article-dots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:5px}.article-dots i{aspect-ratio:1;border-radius:50%;background:#83959d}.article-dots i[data-status=hit]{background:#9ad2bc}.article-dots i[data-status=miss]{background:#d98b70}.article-dots i[data-status=open]{background:#dce2de}.article-dots i[data-status=partial]{background:#e7b885}.article-dots i[data-status=invalid],.article-dots i[data-status=withdrawn]{opacity:.35}.book-exhibit a>span{font-size:1.05rem}.art .book-exhibit figcaption{font-size:.7rem;text-transform:none;letter-spacing:0;padding-top:7px}.art .art-head{border-bottom:1px solid var(--rule)}.art .art-head h1{font:550 clamp(1.9rem,4vw,2.75rem)/1.12 var(--read);letter-spacing:-.03em}@media(max-width:640px){.book-exhibit a{padding:15px}.article-dots{grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.art{padding-top:20px}}
+
   .art{max-width:760px;margin:0 auto;padding:48px 0 64px}
   .art-head{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:30px}
   .art-head .src{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}

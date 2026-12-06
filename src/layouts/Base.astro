@@ -75,19 +75,18 @@ const jsonLdString = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 const labPaths = new Set(labStages.flatMap(s=>s.tools.map(t=>t.href)).filter(p=>p.startsWith('/concepts/')));
 const nav = [
-  {href:'/laboratory',label:'Decision lab',short:'Lab'},
-  {href:'/research',label:'Research',short:'Research'},
-  {href:'/concepts',label:'Ideas',short:'Ideas'},
-  {href:'/projects',label:'Applied work',short:'Work'},
-  {href:'/ledger',label:'Evidence',short:'Evidence'},
-  {href:'/about',label:'About',short:'About'},
+  {href:'/research',label:'Research'},
+  {href:'/concepts',label:'Ideas'},
+  {href:'/projects',label:'Work'},
+  {href:'/writing',label:'Writing'},
+  {href:'/laboratory',label:'Lab'},
+  {href:'/ledger',label:'Evidence'},
 ];
 const additional = [
   {href:'/frameworks',label:'Framework canon'},
-  {href:'/writing',label:'Reading room'},
   {href:'/methodology',label:'Methodology'},
   {href:'/reference',label:'Research reference'},
-  {href:'https://ledger.brunochikeka.com/observatory.html',label:'Ledger observatory ↗'},
+  {href:'https://ledger.brunochikeka.com/observatory.html',label:'Ledger observatory →'},
 ];
 const isCurrent = (href:string) => href==='/laboratory' ? (path==='/laboratory'||path.startsWith('/laboratory/'))||labPaths.has(path) : href==='/concepts' ? (path==='/concepts'||path.startsWith('/concepts/'))&&!labPaths.has(path) : path===href || path.startsWith(href+'/');
 const year = new Date().getFullYear();
@@ -129,34 +128,42 @@ const year = new Date().getFullYear();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={jsonLdString} is:inline />
   </head>
-  <body>
+  <body data-page-family={path.startsWith("/concepts/")?"tool":path.startsWith("/laboratory/")?"validation":path.startsWith("/ledger/")?"record":path.startsWith("/writing/")?"article":path.startsWith("/research/")?"research-detail":path==="/about/cv"?"cv":path==="/frameworks"?"frameworks":path==="/reference"?"reference":path==="/methodology"?"methodology":path==="/ledger"?"ledger":"collection"}>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site">
-      <div class="museum-top">
-        <a class="museum-brand" href="/" aria-label="Bruno Chikeka research collection" aria-current={path==='/'?'page':undefined}><img src="/favicon.svg" alt="" width="30" height="30"/><span>Bruno Chikeka</span><small>Research</small></a>
-        <nav class="museum-primary" aria-label="Primary navigation">
-          {nav.map(n=><a href={n.href} class:list={[n.href==='/laboratory'&&'primary-lab',isCurrent(n.href)&&'selected']} aria-current={isCurrent(n.href)?'page':undefined}><span class="wide-label">{n.label}</span><span class="short-label" aria-hidden="true">{n.short}</span></a>)}
+    <header class="site gallery-header">
+      <div class="gallery-mast">
+        <a class="gallery-wordmark" href="/" aria-label="Bruno Chikeka research collection" aria-current={path==='/'?'page':undefined}><img src="/favicon.svg" alt="" width="34" height="34"/><span>Bruno Chikeka</span></a>
+        <nav class="gallery-primary" aria-label="Primary navigation">
+          {nav.map(n=><a href={n.href} aria-current={isCurrent(n.href)?'page':undefined}>{n.label}</a>)}
         </nav>
-        <details class="museum-menu"><summary>More <span aria-hidden="true">▾</span></summary><nav aria-label="More research navigation">
-          {additional.map(n=><a href={n.href} aria-current={isCurrent(n.href)?'page':undefined}>{n.label}</a>)}
-        </nav></details>
+        <div class="gallery-about">
+          <a href="/about" aria-current={path==='/about'?'page':undefined}>About</a>
+          <a class="cv" href="/about/cv" aria-current={path==='/about/cv'?'page':undefined}>CV</a>
+          <details class="gallery-more"><summary>More <span aria-hidden="true">▾</span></summary><nav aria-label="More research navigation">
+            {additional.map(n=><a href={n.href} aria-current={isCurrent(n.href)?'page':undefined}>{n.label}</a>)}
+          </nav></details>
+        </div>
       </div>
     </header>
     <main id="main-content">
     <slot />
     </main>
 
-    <footer class="site">
-      <div class="wrap foot">
-        <span>© {year} <a href="/about">Bruno Chikeka</a> · Open research</span>
-        <div class="footlinks">
-          <a href="https://github.com/chiKeka/research">Source</a>
-          <a href="https://github.com/chiKeka/ledger">Ledger repository</a>
-          <a href="/laboratory">Decision lab</a>
+    <footer class="site gallery-footer">
+      <div class="gallery-foot">
+        <span>© {year} <a href="/about">Bruno Chikeka</a> · Independent research</span>
+        <nav aria-label="Additional links">
+          <a href="/frameworks">Frameworks</a>
+          <a href="/projects#aiio-canada">AIIO Canada</a>
+          <a href="/methodology">Methodology</a>
           <a href="/reference">Reference</a>
           <a href="/rss.xml">RSS</a>
+          <a href="/laboratory">Decision Laboratory</a>
+          <a href="/ledger">Evidence</a>
+          <a href="https://github.com/chiKeka/research">Source</a>
+          <a href="https://github.com/chiKeka/ledger">Ledger repository</a>
           <a href="/about#author-links">Public profiles</a>
-        </div>
+        </nav>
       </div>
     </footer>
     <script is:inline defer src="/web-analytics.js"></script>

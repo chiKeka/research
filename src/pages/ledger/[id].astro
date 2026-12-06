@@ -27,16 +27,16 @@ const scored = brier !== null;
   <div class="wrap">
     <section class="page-intro" style="padding-bottom:30px">
       <div class="kicker"><a class="accent" href="/ledger">← The prediction ledger</a></div>
-      <h1 style="font-size:clamp(28px,4vw,52px)">{claim.claim}</h1>
+      <h1>{claim.claim}</h1>
     </section>
 
     <div class="rec-grid">
       <div>
-        <section class="claim-exhibit" aria-label="Forecast commitment">
+        <section class="claim-exhibit" aria-label="Forecast commitment" data-record-status={st}>
           <div class="commit-top"><span>{claim.id} · {fmtDate(claim.registered_at)}</span><b>{stLabel}</b></div>
           <div class="commit-prob"><strong>{p}%</strong><span>Locked probability</span></div>
           <div class="prob-track" aria-label={'Locked probability '+p+'%'}><i style={'width:'+p+'%'}></i></div>
-          <div class="prob-scale"><span>0%</span><span>100%</span></div>
+          <div class="prob-scale"><span>0%</span><span>100%</span></div>{typeof claim.confidence==="number"&&Number.isFinite(claim.confidence)&&claim.confidence>=0&&claim.confidence<=1&&<div class="prob-dots" aria-hidden="true">{Array.from({length:100},(_,i)=><i class:list={[i<p&&"filled"]}></i>)}</div>}
           <p><b>Resolve by:</b> {claim.resolve_by}</p><p><b>Resolution test:</b> {claim.update_test}</p>
           {['resolved','unresolvable'].includes(claim.status) && !isInvalid(claim) && !isWithdrawn(claim) && <p><b>Outcome:</b> {(claim.resolution?.outcome || 'resolved').toUpperCase()}</p>}
           {isInvalid(claim) && <p><b>Invalidated</b> (not scored)</p>}
@@ -116,6 +116,8 @@ const scored = brier !== null;
 </Base>
 
 <style>
+.page-intro h1{font:550 clamp(1.5rem,2.5vw,2.1rem)/1.25 var(--read);letter-spacing:-.02em;max-width:65ch;overflow-wrap:anywhere}.claim-exhibit[data-record-status]{background:#172c3a;color:#e9efee;border:0;border-radius:0}.claim-exhibit[data-record-status] .commit-top,.claim-exhibit[data-record-status] .commit-prob span,.claim-exhibit[data-record-status] .prob-scale{color:#b1c6cf}.claim-exhibit[data-record-status] .commit-prob strong{color:#e9efee;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.claim-exhibit[data-record-status] .prob-track{height:6px;background:#4a6474;border-radius:0}.claim-exhibit[data-record-status] .prob-track i{background:#a1d6c1}.prob-dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:500px;margin:14px 0 24px}.prob-dots i{display:block;aspect-ratio:1;background:#536a77;border-radius:50%;max-width:16px}.prob-dots i.filled{background:#a1d6c1}.claim-exhibit[data-record-status] p{color:#e4efef}.facts .card,.facts .fwtags{background:var(--paper);border-radius:0;border-width:1px 0 0}@media(max-width:480px){.prob-dots{grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.rec-grid{padding-top:22px}.claim-exhibit[data-record-status]{padding:18px}}
+
   .rec-grid{display:grid;grid-template-columns:1fr 320px;gap:48px;padding:40px 0 56px;align-items:start}
   @media(max-width:880px){.rec-grid{grid-template-columns:1fr;gap:30px}}
   .facts{display:flex;flex-direction:column;gap:18px;position:sticky;top:90px}
@@ -131,5 +133,5 @@ const scored = brier !== null;
   .stt.hit{color:var(--term-grn);border-color:var(--term-grn)}
   .stt.miss{color:var(--term-red);border-color:var(--term-red)}
   .stt.invalid,.stt.withdrawn{color:var(--term-dim);border-color:var(--term-dim)}
-.claim-exhibit{background:linear-gradient(145deg,#f5f7ef,#e3e9df);border:1px solid var(--rule);border-radius:15px;padding:25px;margin-bottom:25px}.commit-top{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:12px}.commit-prob{display:flex;align-items:baseline;gap:13px;margin:12px 0}.commit-prob strong{font:400 clamp(55px,7vw,88px)/1 Georgia,serif;color:var(--accent);letter-spacing:-.05em}.commit-prob span{font-size:13px;color:var(--dim)}.prob-track{height:14px;background:#c7d2c6;border-radius:3px;overflow:hidden}.prob-track i{height:100%;display:block;background:var(--accent)}.prob-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:5px 0 20px}.claim-exhibit p{font-size:15px;line-height:1.55;margin-top:13px}.page-intro h1{max-width:28ch}.rec-grid{overflow-wrap:anywhere}@media(max-width:880px){.facts{position:static}}
+.claim-exhibit{background:linear-gradient(145deg,#f5f7ef,#e3e9df);border:1px solid var(--rule);border-radius:15px;padding:25px;margin-bottom:25px}.commit-top{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:12px}.commit-prob{display:flex;align-items:baseline;gap:13px;margin:12px 0}.commit-prob strong{font:400 clamp(55px,7vw,88px)/1 var(--read);color:var(--accent);letter-spacing:-.05em}.commit-prob span{font-size:13px;color:var(--dim)}.prob-track{height:14px;background:#c7d2c6;border-radius:3px;overflow:hidden}.prob-track i{height:100%;display:block;background:var(--accent)}.prob-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:5px 0 20px}.claim-exhibit p{font-size:15px;line-height:1.55;margin-top:13px}.page-intro h1{max-width:65ch;overflow-wrap:anywhere}.rec-grid{overflow-wrap:anywhere}.rec-grid>div,.rec-grid>aside{min-width:0}@media(max-width:880px){.facts{position:static}}
 </style>

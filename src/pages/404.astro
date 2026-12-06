@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import MuseumGallery from '../components/MuseumGallery.astro';
 const items=[{name:'The collection',href:'/',art:'globe'},{name:'Research agenda',href:'/research',art:'research'},{name:'Prediction ledger',href:'/ledger',art:'ledger'},{name:'Reading room',href:'/writing',art:'book'}];
 ---
 <Base title="Not found" description="Page not found.">
-<div class="wrap"><MuseumGallery title="Find your way back." kicker="404 / Page not found" hint="Choose a room to continue." items={items}/></div>
+<div class="wrap missing"><div><span>404</span><h1>Find your way back.</h1><p>Choose a destination to continue.</p></div><nav aria-label="Return to site">{items.map(item=><a href={item.href}>{item.name}<span aria-hidden="true">→</span></a>)}</nav></div>
 </Base>
+
+<style>.missing{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;padding-block:60px;min-height:65vh}.missing>div{background:#172c3a;color:white;padding:28px}.missing>div>span{font-size:clamp(4rem,12vw,9rem);line-height:1.05;color:#a6c4ce;font-weight:480;letter-spacing:-.07em}.missing h1{font-weight:550;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15}.missing p{color:#b9cdd4;font-size:1rem;margin-top:12px}.missing nav a{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:18px 0}.missing nav a:hover{text-decoration:underline}@media(max-width:640px){.missing{grid-template-columns:1fr;gap:20px;padding-block:24px}}</style>
